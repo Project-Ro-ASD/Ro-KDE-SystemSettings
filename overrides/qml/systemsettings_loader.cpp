@@ -32,8 +32,6 @@
 #define RO_SYSTEMSETTINGS_LIB_DIR "/usr/lib64/ro-kde-systemsettings"
 #endif
 
-extern int qInitResources();
-extern int qCleanupResources();
 extern char *program_invocation_short_name;
 
 static bool is_target_process() {
@@ -73,23 +71,9 @@ static QString getQmlImportDir() {
     return QStringLiteral(RO_SYSTEMSETTINGS_LIB_DIR "/qml");
 }
 
-static void register_user_overrides() {
-    if (!is_target_process()) return;
-    qCleanupResources();
-    qInitResources();
-    QString rccPath = getDataDir() + QStringLiteral("/overrides.rcc");
-    if (QFile::exists(rccPath)) {
-        bool ok = QResource::registerResource(rccPath);
-        fprintf(stderr, "[OVERRIDE] registered %s: %d\n", rccPath.toUtf8().constData(), ok);
-    }
-}
-
-__attribute__((constructor)) static void loader_constructor() {
-    if (!is_target_process()) return;
-    unsetenv("LD_PRELOAD");
-    fprintf(stderr, "[OVERRIDE] loader_constructor called for %s\n", program_invocation_short_name);
-    register_user_overrides();
-}
+// qrc_overrides.cpp registers the embedded payload once, before main().
+// Keep that registration in place: unregister/re-register moves it behind
+// subsequently loaded KCM resources and loses the original Ro page layout.
 
 static void configure_engine(QQmlEngine *engine) {
     if (!engine || !is_target_process()) return;
@@ -116,7 +100,12 @@ static QUrl redirect_url_if_needed(const QUrl &url, QQmlEngine *engine) {
     configure_engine(engine);
     QString urlStr = url.toString();
     if (urlStr == QStringLiteral("qrc:/qt/qml/org/kde/systemsettings/Main.qml")) {
-        QString localMain = getDataDir() + QStringLiteral("/qml/Main.qml");
+        // Match the actual CMake/RPM layout. A resource alias alone can leave
+        // KDE's precompiled child QML types active instead of the Ro files.
+        QString localMain = getDataDir() + QStringLiteral("/qml/systemsettings/Main.qml");
+        if (!QFile::exists(localMain)) {
+            localMain = getDataDir() + QStringLiteral("/qml/Main.qml");
+        }
         if (QFile::exists(localMain)) {
             return QUrl::fromLocalFile(localMain);
         }
@@ -219,18 +208,6 @@ extern "C" void _ZN13QQmlComponentC2EP10QQmlEngineRK4QUrlP7QObject(
     QObject *parent)
 {
     _ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlP7QObject(self, engine, url, parent);
-}
-
-extern "C" void* dlopen(const char* filename, int flags) {
-    static void* (*real_dlopen)(const char*, int) = nullptr;
-    if (!real_dlopen) {
-        real_dlopen = (void* (*)(const char*, int))dlsym(RTLD_NEXT, "dlopen");
-    }
-    void* handle = real_dlopen(filename, flags);
-    if (handle && is_target_process()) {
-        register_user_overrides();
-    }
-    return handle;
 }
 
 // Hook QFormLayout::setFormAlignment to force left alignment
@@ -469,5 +446,4 @@ static void ro_kde_systemsettings_init() {
 
     QQuickStyle::setStyle(QStringLiteral("org.kde.breeze"));
 
-    register_user_overrides();
 }
