@@ -44,7 +44,9 @@ SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
                     implicitHeight: cardCol1.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -217,7 +219,9 @@ SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
                     implicitHeight: cardCol2.implicitHeight + Kirigami.Units.largeSpacing * 2

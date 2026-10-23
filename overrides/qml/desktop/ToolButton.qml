@@ -70,9 +70,9 @@ T.ToolButton {
 
         color: {
             if (!controlRoot.enabled) return "transparent";
-            if (controlRoot.down || controlRoot.checked) return "#e2e8f0";
-            if (controlRoot.hovered) return "#f1f5f9";
-            return "#ffffff";
+            if (controlRoot.down || controlRoot.checked) return Kirigami.Theme.alternateBackgroundColor;
+            if (controlRoot.hovered) return Kirigami.Theme.alternateBackgroundColor;
+            return Kirigami.Theme.backgroundColor;
         }
 
         border.color: {
@@ -81,13 +81,13 @@ T.ToolButton {
                 return Kirigami.Theme.highlightColor;
             }
             if (controlRoot.down || controlRoot.checked || controlRoot.hovered) {
-                return Qt.rgba(0, 0, 0, 0.28);
+                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.28);
             }
-            return Qt.rgba(0, 0, 0, 0.16);
+            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16);
         }
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus) ? 2 : 1
 
-        Behavior on color { ColorAnimation { duration: 120 } }
-        Behavior on border.color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 }

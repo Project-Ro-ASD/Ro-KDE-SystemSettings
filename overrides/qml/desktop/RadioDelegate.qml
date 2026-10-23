@@ -89,24 +89,24 @@ T.RadioDelegate {
             width: 20
             height: 20
             radius: 10
-            color: controlRoot.checked ? "#007aff" : "#ffffff"
-            border.color: controlRoot.checked ? "#007aff" : (controlRoot.hovered ? "#007aff" : "#c4cdd5")
+            color: controlRoot.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+            border.color: controlRoot.checked ? Kirigami.Theme.highlightColor : (controlRoot.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
             border.width: controlRoot.checked ? 0 : 1.5
 
-            Behavior on color { ColorAnimation { duration: 150 } }
-            Behavior on border.color { ColorAnimation { duration: 150 } }
+            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
             Rectangle {
                 anchors.centerIn: parent
                 width: 8
                 height: 8
                 radius: 4
-                color: "#ffffff"
+                color: Kirigami.Theme.highlightedTextColor
                 opacity: controlRoot.checked ? 1.0 : 0.0
                 scale: controlRoot.checked ? 1.0 : 0.3
 
-                Behavior on opacity { NumberAnimation { duration: 150 } }
-                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
             }
         }
     }

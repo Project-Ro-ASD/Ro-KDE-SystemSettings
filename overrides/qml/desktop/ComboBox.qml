@@ -76,26 +76,26 @@ T.ComboBox {
         radius: height / 2
 
         color: {
-            if (!controlRoot.enabled) return Qt.rgba(0, 0, 0, 0.04);
-            if (controlRoot.down || controlRoot.popup.visible) return "#f1f5f9";
-            if (controlRoot.hovered) return "#f8fafc";
-            return "#ffffff";
+            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04);
+            if (controlRoot.down || controlRoot.popup.visible) return Kirigami.Theme.alternateBackgroundColor;
+            if (controlRoot.hovered) return Kirigami.Theme.alternateBackgroundColor;
+            return Kirigami.Theme.backgroundColor;
         }
 
         border.color: {
-            if (!controlRoot.enabled) return Qt.rgba(0, 0, 0, 0.08);
+            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08);
             if (controlRoot.visualFocus || controlRoot.activeFocus || controlRoot.popup.visible) {
                 return Kirigami.Theme.highlightColor;
             }
             if (controlRoot.hovered) {
-                return Qt.rgba(0, 0, 0, 0.28);
+                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.28);
             }
-            return Qt.rgba(0, 0, 0, 0.16);
+            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16);
         }
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus || controlRoot.popup.visible) ? 2 : 1
 
-        Behavior on color { ColorAnimation { duration: 120 } }
-        Behavior on border.color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 
     popup: Desktop.Menu {

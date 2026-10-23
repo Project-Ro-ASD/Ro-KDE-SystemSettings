@@ -114,24 +114,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: primaryRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: primaryRadio.checked ? "#007aff" : (primaryRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: primaryRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: primaryRadio.checked ? Kirigami.Theme.highlightColor : (primaryRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: primaryRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: primaryRadio.checked ? 1.0 : 0.0
                             scale: primaryRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -249,15 +249,15 @@ ColumnLayout {
                         width: scaleSlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, scaleSlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: scaleSlider.enabled ? "#007aff" : "#94a3b8"
+                            color: scaleSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -267,8 +267,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: scaleSlider.pressed ? "#007aff" : (scaleSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: scaleSlider.pressed ? Kirigami.Theme.highlightColor : (scaleSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: scaleSlider.pressed || scaleSlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -276,15 +276,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: scaleSlider.pressed ? 0.25 : (scaleSlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: scaleSlider.pressed ? 1.08 : (scaleSlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
                 }
 
@@ -660,15 +660,15 @@ ColumnLayout {
                         width: brightnessSlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, brightnessSlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: brightnessSlider.enabled ? "#007aff" : "#94a3b8"
+                            color: brightnessSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -678,8 +678,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: brightnessSlider.pressed ? "#007aff" : (brightnessSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: brightnessSlider.pressed ? Kirigami.Theme.highlightColor : (brightnessSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: brightnessSlider.pressed || brightnessSlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -687,15 +687,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: brightnessSlider.pressed ? 0.25 : (brightnessSlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: brightnessSlider.pressed ? 1.08 : (brightnessSlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
                 }
 

@@ -24,8 +24,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: colorCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -72,7 +74,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
             }
 
@@ -120,7 +122,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
             }
 
@@ -160,15 +162,15 @@ ColumnLayout {
                         width: intensitySlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, intensitySlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: intensitySlider.enabled ? "#007aff" : "#94a3b8"
+                            color: intensitySlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -178,8 +180,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: intensitySlider.pressed ? "#007aff" : (intensitySlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: intensitySlider.pressed ? Kirigami.Theme.highlightColor : (intensitySlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: intensitySlider.pressed || intensitySlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -187,15 +189,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: intensitySlider.pressed ? 0.25 : (intensitySlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: intensitySlider.pressed ? 1.08 : (intensitySlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
 
                     KCM.SettingStateBinding {
@@ -222,8 +224,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: previewCol.implicitHeight + Kirigami.Units.largeSpacing * 2
         visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection

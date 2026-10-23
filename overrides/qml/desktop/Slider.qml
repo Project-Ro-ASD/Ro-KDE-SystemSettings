@@ -38,8 +38,8 @@ T.Slider {
             ? Math.round(controlRoot.topPadding + (controlRoot.availableHeight - height) / 2)
             : Math.round(controlRoot.topPadding + (1.0 - controlRoot.visualPosition) * (controlRoot.availableHeight - height))
 
-        color: "#ffffff"
-        border.color: controlRoot.pressed ? "#007aff" : (controlRoot.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+        color: Kirigami.Theme.backgroundColor
+        border.color: controlRoot.pressed ? Kirigami.Theme.highlightColor : (controlRoot.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
         border.width: controlRoot.pressed || controlRoot.hovered ? 2 : 1
 
         // Yumuşak gölge / vurgu efekti
@@ -48,15 +48,15 @@ T.Slider {
             width: parent.width + 6
             height: parent.height + 6
             radius: width / 2
-            color: "#007aff"
+            color: Kirigami.Theme.highlightColor
             opacity: controlRoot.pressed ? 0.25 : (controlRoot.hovered ? 0.12 : 0)
             z: -1
-            Behavior on opacity { NumberAnimation { duration: 150 } }
+            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
         }
 
         scale: controlRoot.pressed ? 1.08 : (controlRoot.hovered ? 1.04 : 1.0)
-        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
-        Behavior on border.color { ColorAnimation { duration: 150 } }
+        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutQuad } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 
     background: Item {
@@ -74,7 +74,7 @@ T.Slider {
             width: parent.width
             height: bgItem.trackThickness
             radius: bgItem.trackRadius
-            color: "#e2e8f0"
+            color: Kirigami.Theme.alternateBackgroundColor
 
             Rectangle {
                 anchors.left: parent.left
@@ -82,9 +82,9 @@ T.Slider {
                 anchors.bottom: parent.bottom
                 width: Math.max(0, Math.min(parent.width, controlRoot.visualPosition * parent.width))
                 radius: bgItem.trackRadius
-                color: controlRoot.enabled ? "#007aff" : "#94a3b8"
+                color: controlRoot.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
             }
         }
 
@@ -95,7 +95,7 @@ T.Slider {
             width: bgItem.trackThickness
             height: parent.height
             radius: bgItem.trackRadius
-            color: "#e2e8f0"
+            color: Kirigami.Theme.alternateBackgroundColor
 
             Rectangle {
                 anchors.bottom: parent.bottom
@@ -103,9 +103,9 @@ T.Slider {
                 anchors.right: parent.right
                 height: Math.max(0, Math.min(parent.height, (1.0 - controlRoot.visualPosition) * parent.height))
                 radius: bgItem.trackRadius
-                color: controlRoot.enabled ? "#007aff" : "#94a3b8"
+                color: controlRoot.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
             }
         }
 

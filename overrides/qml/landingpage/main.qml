@@ -33,7 +33,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: heroContent.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -107,7 +107,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: themeCardCol.implicitHeight + Kirigami.Units.largeSpacing * 2.5
@@ -265,7 +265,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: behaviorCardCol.implicitHeight + Kirigami.Units.largeSpacing * 2.5
@@ -334,15 +334,15 @@ KCMUtils.SimpleKCM {
                             width: slider.availableWidth
                             height: 6
                             radius: 3
-                            color: "#e2e8f0"
+                            color: Kirigami.Theme.alternateBackgroundColor
 
                             Rectangle {
                                 width: Math.max(0, Math.min(parent.width, slider.visualPosition * parent.width))
                                 height: parent.height
                                 radius: 3
-                                color: slider.enabled ? "#007aff" : "#94a3b8"
+                                color: slider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                             }
                         }
 
@@ -352,8 +352,8 @@ KCMUtils.SimpleKCM {
                             implicitWidth: 18
                             implicitHeight: 18
                             radius: 9
-                            color: "#ffffff"
-                            border.color: slider.pressed ? "#007aff" : (slider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                            color: Kirigami.Theme.backgroundColor
+                            border.color: slider.pressed ? Kirigami.Theme.highlightColor : (slider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                             border.width: slider.pressed || slider.hovered ? 2 : 1
 
                             Rectangle {
@@ -361,15 +361,15 @@ KCMUtils.SimpleKCM {
                                 width: parent.width + 6
                                 height: parent.height + 6
                                 radius: width / 2
-                                color: "#007aff"
+                                color: Kirigami.Theme.highlightColor
                                 opacity: slider.pressed ? 0.25 : (slider.hovered ? 0.12 : 0)
                                 z: -1
-                                Behavior on opacity { NumberAnimation { duration: 150 } }
+                                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                             }
 
                             scale: slider.pressed ? 1.08 : (slider.hovered ? 1.04 : 1.0)
-                            Behavior on scale { NumberAnimation { duration: 150 } }
-                            Behavior on border.color { ColorAnimation { duration: 150 } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         onMoved: kcm.globalsSettings.animationDurationFactor = valueMapping[value]
@@ -428,24 +428,24 @@ KCMUtils.SimpleKCM {
                                 implicitWidth: 20
                                 implicitHeight: 20
                                 radius: 10
-                                color: doubleClick.checked ? "#007aff" : "#ffffff"
-                                border.color: doubleClick.checked ? "#007aff" : (doubleClick.hovered ? "#007aff" : "#cbd5e1")
+                                color: doubleClick.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                                border.color: doubleClick.checked ? Kirigami.Theme.highlightColor : (doubleClick.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                                 border.width: doubleClick.checked ? 0 : 1.5
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
-                                Behavior on border.color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                                 Rectangle {
                                     anchors.centerIn: parent
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: "#ffffff"
+                                    color: Kirigami.Theme.highlightedTextColor
                                     opacity: doubleClick.checked ? 1.0 : 0.0
                                     scale: doubleClick.checked ? 1.0 : 0.3
 
-                                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                                 }
                             }
 
@@ -467,24 +467,24 @@ KCMUtils.SimpleKCM {
                                 implicitWidth: 20
                                 implicitHeight: 20
                                 radius: 10
-                                color: singleClick.checked ? "#007aff" : "#ffffff"
-                                border.color: singleClick.checked ? "#007aff" : (singleClick.hovered ? "#007aff" : "#cbd5e1")
+                                color: singleClick.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                                border.color: singleClick.checked ? Kirigami.Theme.highlightColor : (singleClick.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                                 border.width: singleClick.checked ? 0 : 1.5
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
-                                Behavior on border.color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                                 Rectangle {
                                     anchors.centerIn: parent
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: "#ffffff"
+                                    color: Kirigami.Theme.highlightedTextColor
                                     opacity: singleClick.checked ? 1.0 : 0.0
                                     scale: singleClick.checked ? 1.0 : 0.3
 
-                                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                                 }
                             }
 
@@ -514,7 +514,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             visible: recentlyUsedRepeater.count > 0

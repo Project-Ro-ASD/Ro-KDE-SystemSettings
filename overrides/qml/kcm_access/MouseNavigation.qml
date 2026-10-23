@@ -25,8 +25,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: mouseCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -73,7 +75,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.mouseSettings.mouseKeys
             }
 
@@ -115,7 +117,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.mouseSettings.mouseKeys
             }
 
@@ -157,7 +159,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.mouseSettings.mouseKeys
             }
 

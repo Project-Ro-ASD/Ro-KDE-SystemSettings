@@ -15,7 +15,7 @@ Impl.StandardRectangle {
 
     // Segmented button control group properties
     property T.ButtonGroup buttonGroup: control.T.ButtonGroup.group
-    property bool zeroOrLessSpacing: control.parent.hasOwnProperty("spacing") && control.parent.spacing <= 0
+    property bool zeroOrLessSpacing: control.parent !== null && control.parent.hasOwnProperty("spacing") && control.parent.spacing <= 0
     property bool isInButtonGroup: Boolean(buttonGroup)
     property bool isFirstInButtonGroup: isInButtonGroup && buttonGroup.buttons[0] == control
     property bool isLastInButtonGroup: isInButtonGroup && buttonGroup.buttons[buttonGroup.buttons.length-1] == control

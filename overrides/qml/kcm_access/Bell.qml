@@ -42,8 +42,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: audibleCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -90,7 +92,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.systemBell
             }
 
@@ -162,8 +164,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: visualCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -210,7 +214,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.visibleBell
             }
 
@@ -250,24 +254,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: invertRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: invertRadio.checked ? "#007aff" : (invertRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: invertRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: invertRadio.checked ? Kirigami.Theme.highlightColor : (invertRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: invertRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: invertRadio.checked ? 1.0 : 0.0
                             scale: invertRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -276,7 +280,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.visibleBell
             }
 
@@ -325,24 +329,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: flashRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: flashRadio.checked ? "#007aff" : (flashRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: flashRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: flashRadio.checked ? Kirigami.Theme.highlightColor : (flashRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: flashRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: flashRadio.checked ? 1.0 : 0.0
                             scale: flashRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -351,7 +355,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.visibleBell
             }
 

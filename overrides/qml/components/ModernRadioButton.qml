@@ -22,12 +22,12 @@ QQC2.RadioButton {
         x: control.leftPadding
         y: Math.round(control.topPadding + (control.availableHeight - height) / 2)
         radius: 10
-        color: control.checked ? "#007aff" : "#ffffff"
-        border.color: control.checked ? "#007aff" : (control.hovered ? "#007aff" : "#cbd5e1")
+        color: control.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+        border.color: control.checked ? Kirigami.Theme.highlightColor : (control.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
         border.width: control.checked ? 0 : 1.5
 
-        Behavior on color { ColorAnimation { duration: 150 } }
-        Behavior on border.color { ColorAnimation { duration: 150 } }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
         // Saf beyaz iç nokta (siyah nokta yerine modern görünüm)
         Rectangle {
@@ -35,12 +35,12 @@ QQC2.RadioButton {
             width: 8
             height: 8
             radius: 4
-            color: "#ffffff"
+            color: Kirigami.Theme.highlightedTextColor
             opacity: control.checked ? 1.0 : 0.0
             scale: control.checked ? 1.0 : 0.3
 
-            Behavior on opacity { NumberAnimation { duration: 150 } }
-            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
         }
     }
 }

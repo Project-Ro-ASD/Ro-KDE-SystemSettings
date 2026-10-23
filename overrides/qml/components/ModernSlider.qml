@@ -23,15 +23,15 @@ QQC2.Slider {
         width: control.availableWidth
         height: 6
         radius: 3
-        color: "#e2e8f0"
+        color: Kirigami.Theme.alternateBackgroundColor
 
         Rectangle {
             width: Math.max(0, Math.min(parent.width, control.visualPosition * parent.width))
             height: parent.height
             radius: 3
-            color: control.enabled ? "#007aff" : "#94a3b8"
+            color: control.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-            Behavior on color { ColorAnimation { duration: 150 } }
+            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
         }
     }
 
@@ -41,8 +41,8 @@ QQC2.Slider {
         implicitWidth: 18
         implicitHeight: 18
         radius: 9
-        color: "#ffffff"
-        border.color: control.pressed ? "#007aff" : (control.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+        color: Kirigami.Theme.backgroundColor
+        border.color: control.pressed ? Kirigami.Theme.highlightColor : (control.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
         border.width: control.pressed || control.hovered ? 2 : 1
 
         Rectangle {
@@ -50,14 +50,14 @@ QQC2.Slider {
             width: parent.width + 6
             height: parent.height + 6
             radius: width / 2
-            color: "#007aff"
+            color: Kirigami.Theme.highlightColor
             opacity: control.pressed ? 0.25 : (control.hovered ? 0.12 : 0)
             z: -1
-            Behavior on opacity { NumberAnimation { duration: 150 } }
+            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
         }
 
         scale: control.pressed ? 1.08 : (control.hovered ? 1.04 : 1.0)
-        Behavior on scale { NumberAnimation { duration: 150 } }
-        Behavior on border.color { ColorAnimation { duration: 150 } }
+        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 }

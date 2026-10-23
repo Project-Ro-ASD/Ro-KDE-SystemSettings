@@ -70,24 +70,24 @@ T.Button {
         radius: height / 2
 
         color: {
-            if (!controlRoot.enabled) return Qt.rgba(0, 0, 0, 0.04);
+            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04);
             if (controlRoot.highlighted || controlRoot.Accessible.defaultButton) {
                 if (controlRoot.down) return Qt.darker(Kirigami.Theme.highlightColor, 1.15);
                 if (controlRoot.hovered) return Qt.lighter(Kirigami.Theme.highlightColor, 1.08);
                 return Kirigami.Theme.highlightColor;
             }
             if (controlRoot.flat) {
-                if (controlRoot.down) return Qt.rgba(0, 0, 0, 0.12);
-                if (controlRoot.hovered) return Qt.rgba(0, 0, 0, 0.06);
+                if (controlRoot.down) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12);
+                if (controlRoot.hovered) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06);
                 return "transparent";
             }
-            if (controlRoot.down) return "#e2e8f0";
-            if (controlRoot.hovered) return "#f1f5f9";
-            return "#ffffff";
+            if (controlRoot.down) return Kirigami.Theme.alternateBackgroundColor;
+            if (controlRoot.hovered) return Kirigami.Theme.alternateBackgroundColor;
+            return Kirigami.Theme.backgroundColor;
         }
 
         border.color: {
-            if (!controlRoot.enabled) return Qt.rgba(0, 0, 0, 0.08);
+            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08);
             if (controlRoot.highlighted || controlRoot.Accessible.defaultButton) {
                 return Qt.darker(Kirigami.Theme.highlightColor, 1.15);
             }
@@ -98,13 +98,13 @@ T.Button {
                 return Kirigami.Theme.highlightColor;
             }
             if (controlRoot.hovered) {
-                return Qt.rgba(0, 0, 0, 0.28);
+                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.28);
             }
-            return Qt.rgba(0, 0, 0, 0.16);
+            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16);
         }
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus) ? 2 : 1
 
-        Behavior on color { ColorAnimation { duration: 120 } }
-        Behavior on border.color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 }

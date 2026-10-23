@@ -62,7 +62,7 @@ FT.FormEntry {
         opacity: root.clickEnabled && mouseArea.containsMouse ? (mouseArea.pressed ? 0.08 : 0.04) : 0
         radius: 8
         Behavior on opacity {
-            NumberAnimation { duration: 150 }
+            NumberAnimation { duration: Kirigami.Units.shortDuration }
         }
     }
 

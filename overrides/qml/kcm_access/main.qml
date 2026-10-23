@@ -151,7 +151,7 @@ KCMUtils.AbstractKCM {
             Layout.fillHeight: true
             Kirigami.Theme.colorSet: Kirigami.Theme.Window
             Kirigami.Theme.inherit: false
-            color: "#f6f8fa"
+            color: Kirigami.Theme.alternateBackgroundColor
 
             QQC2.ScrollView {
                 id: scrollView

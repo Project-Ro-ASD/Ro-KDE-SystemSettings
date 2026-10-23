@@ -5,14 +5,14 @@ QTabBar {
     margin: 6px 12px;
 }
 QTabBar::tab {
-    background: rgba(128, 128, 128, 0.12);
+    background: palette(button);
     color: palette(text);
     border-radius: 16px;
     padding: 7px 20px;
     margin: 4px 6px;
     font-weight: 600;
     font-size: 13px;
-    border: 1px solid rgba(128, 128, 128, 0.15);
+    border: 1px solid palette(mid);
 }
 QTabBar::tab:selected {
     background: palette(highlight);
@@ -20,7 +20,7 @@ QTabBar::tab:selected {
     border: 1px solid palette(highlight);
 }
 QTabBar::tab:hover:!selected {
-    background: rgba(128, 128, 128, 0.22);
+    background: palette(button);
     color: palette(text);
 }
 QTabWidget::pane {
@@ -32,7 +32,7 @@ QTabWidget::pane {
 /* Modern Card Layout for QGroupBox in QWidget KCMs */
 QGroupBox {
     background: palette(base);
-    border: 1px solid rgba(128, 128, 128, 0.2);
+    border: 1px solid palette(mid);
     border-radius: 12px;
     margin-top: 16px;
     margin-bottom: 12px;
@@ -55,14 +55,14 @@ QGroupBox::title {
 /* Modern Card Layout for single-form tab pages */
 QWidget[singleCard="true"] {
     background: palette(base);
-    border: 1px solid rgba(128, 128, 128, 0.2);
+    border: 1px solid palette(mid);
     border-radius: 12px;
 }
 
 /* Modern Oval / Pill Buttons for QWidgets and Footer Bar */
 QPushButton {
     background-color: palette(button);
-    border: 1px solid rgba(128, 128, 128, 0.25);
+    border: 1px solid palette(mid);
     border-radius: 16px;
     padding: 6px 18px;
     font-size: 13px;
@@ -74,19 +74,19 @@ QPushButton {
 
 QPushButton:hover {
     background-color: palette(midlight);
-    border-color: rgba(128, 128, 128, 0.4);
+    border-color: palette(mid);
     color: palette(button-text);
 }
 
 QPushButton:pressed {
     background-color: palette(mid);
-    border-color: rgba(128, 128, 128, 0.5);
+    border-color: palette(mid);
 }
 
 QPushButton:disabled {
-    background-color: rgba(128, 128, 128, 0.08);
-    border-color: rgba(128, 128, 128, 0.15);
-    color: rgba(128, 128, 128, 0.6);
+    background-color: palette(button);
+    border-color: palette(mid);
+    color: palette(button-text);
 }
 
 /* Primary / Highlight button (e.g. Uygula / default) */
@@ -108,9 +108,9 @@ QPushButton:default:pressed, QPushButton[default="true"]:pressed {
 }
 
 QPushButton:default:disabled, QPushButton[default="true"]:disabled {
-    background-color: rgba(128, 128, 128, 0.3);
+    background-color: palette(button);
     border-color: transparent;
-    color: rgba(128, 128, 128, 0.7);
+    color: palette(button-text);
 }
 
 /* Footer dialog button box */
@@ -129,7 +129,7 @@ QDialogButtonBox QPushButton {
 /* Modern Pill QToolButton */
 QToolButton {
     background-color: palette(button);
-    border: 1px solid rgba(128, 128, 128, 0.25);
+    border: 1px solid palette(mid);
     border-radius: 16px;
     padding: 6px 16px;
     font-size: 13px;
@@ -140,7 +140,7 @@ QToolButton {
 
 QToolButton:hover {
     background-color: palette(midlight);
-    border-color: rgba(128, 128, 128, 0.4);
+    border-color: palette(mid);
     color: palette(button-text);
 }
 
@@ -149,15 +149,15 @@ QToolButton:pressed {
 }
 
 QToolButton:disabled {
-    background-color: rgba(128, 128, 128, 0.08);
-    border-color: rgba(128, 128, 128, 0.15);
-    color: rgba(128, 128, 128, 0.6);
+    background-color: palette(button);
+    border-color: palette(mid);
+    color: palette(button-text);
 }
 
 /* Modern Pill QComboBox */
 QComboBox {
     background-color: palette(base);
-    border: 1px solid rgba(128, 128, 128, 0.25);
+    border: 1px solid palette(mid);
     border-radius: 16px;
     padding: 5px 28px 5px 14px;
     min-height: 22px;
@@ -167,7 +167,7 @@ QComboBox {
 
 QComboBox:hover {
     background-color: palette(midlight);
-    border-color: rgba(128, 128, 128, 0.4);
+    border-color: palette(mid);
 }
 
 QComboBox:on {

@@ -39,7 +39,9 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: panelView.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -86,7 +88,9 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: cardCol2.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -147,15 +151,15 @@ ColumnLayout {
                                     width: globalScaleSlider.availableWidth
                                     height: 6
                                     radius: 3
-                                    color: "#e2e8f0"
+                                    color: Kirigami.Theme.alternateBackgroundColor
 
                                     Rectangle {
                                         width: Math.max(0, Math.min(parent.width, globalScaleSlider.visualPosition * parent.width))
                                         height: parent.height
                                         radius: 3
-                                        color: globalScaleSlider.enabled ? "#007aff" : "#94a3b8"
+                                        color: globalScaleSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                                        Behavior on color { ColorAnimation { duration: 150 } }
+                                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                                     }
                                 }
 
@@ -165,8 +169,8 @@ ColumnLayout {
                                     implicitWidth: 18
                                     implicitHeight: 18
                                     radius: 9
-                                    color: "#ffffff"
-                                    border.color: globalScaleSlider.pressed ? "#007aff" : (globalScaleSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                                    color: Kirigami.Theme.backgroundColor
+                                    border.color: globalScaleSlider.pressed ? Kirigami.Theme.highlightColor : (globalScaleSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                                     border.width: globalScaleSlider.pressed || globalScaleSlider.hovered ? 2 : 1
 
                                     Rectangle {
@@ -174,15 +178,15 @@ ColumnLayout {
                                         width: parent.width + 6
                                         height: parent.height + 6
                                         radius: width / 2
-                                        color: "#007aff"
+                                        color: Kirigami.Theme.highlightColor
                                         opacity: globalScaleSlider.pressed ? 0.25 : (globalScaleSlider.hovered ? 0.12 : 0)
                                         z: -1
-                                        Behavior on opacity { NumberAnimation { duration: 150 } }
+                                        Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                                     }
 
                                     scale: globalScaleSlider.pressed ? 1.08 : (globalScaleSlider.hovered ? 1.04 : 1.0)
-                                    Behavior on scale { NumberAnimation { duration: 150 } }
-                                    Behavior on border.color { ColorAnimation { duration: 150 } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                                 }
                             }
 

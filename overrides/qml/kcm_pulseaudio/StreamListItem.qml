@@ -24,8 +24,8 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 10
-        color: "#f8fafc"
-        border.color: Qt.rgba(0, 0, 0, 0.06)
+        color: Kirigami.Theme.alternateBackgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
         border.width: 1
         implicitHeight: delegateColumn.implicitHeight + Kirigami.Units.mediumSpacing * 2
 
