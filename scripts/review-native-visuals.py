@@ -20,8 +20,8 @@ p.add_argument('--loader', type=Path)
 p.add_argument('--observer', type=Path)
 p.add_argument('--measure', action='store_true', help='uninstrumented native PID memory and idle CPU; no screenshots')
 p.add_argument('--actions', action='store_true', help='test native Fonts save/reset/defaults and 100 navigation transitions in temporary HOME')
-p.add_argument('--unsaved-route', choices=('close', 'search'), help='exercise native unsaved-changes resolution in temporary HOME')
-p.add_argument('--unsaved-choice', choices=('apply', 'discard', 'cancel'))
+p.add_argument('--unsaved-route', choices=('close', 'search', 'category', 'history'), help='exercise native unsaved-changes resolution in temporary HOME')
+p.add_argument('--unsaved-choice', choices=('apply', 'discard', 'cancel', 'retain'))
 p.add_argument('--unsaved-activation', choices=('pointer', 'keyboard'), default='pointer')
 p.add_argument('--cycles', type=int, default=100)
 p.add_argument('--scheme', type=Path, required=True)
@@ -43,6 +43,10 @@ if bool(a.unsaved_route) != bool(a.unsaved_choice):
     p.error('--unsaved-route and --unsaved-choice must be used together')
 if a.unsaved_route and (a.measure or a.actions or a.module != 'kcm_fonts'):
     p.error('unsaved tests require kcm_fonts and cannot combine actions or measurement')
+if a.unsaved_route and ((a.unsaved_route == 'history') != (a.unsaved_choice == 'retain')):
+    p.error('history requires retain; other routes require apply/discard/cancel')
+if a.unsaved_route == 'history' and not a.loader:
+    p.error('history tests the Ro Back/Forward controls and requires the review loader')
 if not 1 <= a.cycles <= 100 or a.runs < 1:
     p.error('cycles must be 1..100 and runs must be positive')
 out = a.output.resolve()

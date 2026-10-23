@@ -42,6 +42,44 @@ alt sayfanın korunması ve 100/100 navigasyon indeksi de yeniden geçti.
 
 ## Kapsam ve gerçek etkileşim
 
+### Kategori ve bekleyen ayarla geri/ileri — 2026-10-24
+
+Genişletilmiş matris **31/31 PASS**: önceki 18 vaka + kategori seçiminde
+Uygula/Vazgeç/İptal × fare/Return × stock/Ro (12 vaka) + Ro'da bekleyen Fonts
+ayarıyla Back/Forward (1 vaka). Aynı backend, bekleyen font ve dosya byte'ları
+her iki yön değişiminde korunur; beklenmeyen diyalog sayısı sıfırdır.
+[Komutlar, kaynak/stage hash'leri ve sonuçlar](evidence/ro-ui-quality/category-navigation.json).
+
+Bu test iki ek hata buldu:
+
+- KDE'nin İptal kararı sonrası Ro `CategoriesPage.qml` yine hedef kategorinin
+  başlığını ve sayfasını seçiyordu. Artık `loadModule()` dönüşünden sonra
+  native `activeCategoryRow` hedefle eşleşmeden Ro kategori durumunu değiştirmez.
+- Ro'nun ek grup seviyesiyle Apps & Windows açılışı, geçerli plugin metadata'sı
+  olmayan ara kategori üzerinden “Could not find plugin” gösteriyordu.
+  `settings-applications.desktop` içindeki mevcut KDE
+  `X-KDE-System-Settings-Category-Module=kcm_componentchooser` anahtarı gerçek
+  sağlayıcıyı bağlar. Anahtarın okunması System Settings v6.7.5 `MenuItem.cpp` ve
+  `SettingsBase.cpp` üzerinde doğrulandı. Yeni yükleyici veya KCM backend'i yoktur.
+
+Stock modelinde Apps & Windows bir bölüm başlığıdır; aynı native Default
+Applications KCM'sine stock'ta Default Applications kategorisi, Ro'da Apps &
+Windows grubu seçilerek gidilir. Stock İptal sonrası özgün Fonts alt sayfasını
+gösterebilir; ortak koşul eski kategori/backend, bekleyen ayar ve dosyanın
+korunmasıdır. Ro için ek koşul yanlış hedef başlığına geçmeyip ana listede
+kalmasıdır. Test bu görsel farkı veri güvenliğiyle karıştırmaz.
+
+Default Applications sağlayıcısı test hostunda
+`plasma-workspace-libs-6.7.5-1.fc44` paketindedir (KDE plasma-workspace).
+Gerçek KCM, uygulama seçenekleri ve dört Ro kartıyla ayrıca render edildi;
+Defaults/Reset/Apply ile bu KCM'nin ayarlarını kaydetme testi yapılmadı.
+
+![Native Default Applications ve Ro kartları](evidence/ro-ui-quality/default-applications.png)
+
+Bu dar kapsam tüm kategori ağacını, tüm KCM'leri, donanım servislerini veya
+Polkit'i kapatmaz. Sidebar başlığı/taşma gibi bütün görsel durumlar için genel
+FULL UI PASS verilmez. Önceki 18-vaka ve hata kayıtları korunur.
+
 Orijinal `/usr/bin/systemsettings`, gerçek Fonts KCM backend'i ve KDE'nin
 `KMessageDialog` diyaloğu kullanılır. Yeni bir kayıt/yetkilendirme yolu yazılmaz.
 Her vaka ayrı geçici HOME/config ve özel D-Bus oturumunda çalışır; hosta RPM
@@ -98,14 +136,15 @@ python3 tests/run-unsaved-matrix.py \
   --output .work/unsaved-review/new-matrix
 ```
 
-Çıktı dizini yeni olmalıdır. Matris: iki görünüm × (üç kapatma vakası + üç
-arama seçeneği × iki giriş yöntemi) = **18 vaka**. Her vakanın komutu,
+Çıktı dizini yeni olmalıdır. Güncel varsayılan matris **31 vaka** içerir.
+Eski 18-vaka alt kümesi `--routes close search`, yeni 13-vaka alt kümesi
+`--routes category history` ile çalıştırılabilir. Her vakanın komutu,
 çıkış durumu ve assertion sonuçları kaydedilir; başarısız vaka üstünden atlanmaz.
 
 ## Açık sınırlar
 
 Bu testler gerçek Plasma kullanıcı D-Bus'unu paylaşmaz. Polkit onay/ret,
-donanım/oturum servisleri, bütün KCM'ler, kategori tıklaması, bütün tema/ölçekler
-ve uzun günlük kullanım kabulünü sağlamaz. İleri/geriyle aynı KCM'ye dönüşteki
-bütün kaydedilmemiş ayar senaryoları ayrıca test edilmelidir. Yeni release
+donanım/oturum servisleri, bütün KCM'ler, bütün kategori yolları, bütün tema/ölçekler
+ve uzun günlük kullanım kabulünü sağlamaz. İleri/geriyle diğer KCM'lerdeki
+kaydedilmemiş ayar senaryoları ayrıca test edilmelidir. Yeni release
 attestation hâlâ **BLOCKED / NOT VERIFIED** kalır.

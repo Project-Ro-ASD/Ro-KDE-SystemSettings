@@ -183,7 +183,9 @@ Kirigami.ScrollablePage {
                 if (isKCM || mainColumn.searchMode || systemsettings.activeCategoryRow !== index) {
                     systemsettings.loadModule(categoryView.model.index(index, 0));
                 }
-                if (!mainColumn.searchMode && (showArrow || isCategory)) {
+                // loadModule() may return after native unsaved-changes Cancel.
+                // Follow the category only once KDE confirms it became active.
+                if (!mainColumn.searchMode && (showArrow || isCategory) && systemsettings.activeCategoryRow === index) {
                     SettingsNav.level1Title = model.display;
                     SettingsNav.activeCategoryIndex = index;
                     SettingsNav.maxReachedLevel = 1;

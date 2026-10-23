@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(description=__doc__)
 for name in ('stage', 'loader', 'observer', 'scheme', 'output'):
     p.add_argument('--' + name, type=Path, required=True)
+p.add_argument('--routes', nargs='+', choices=('close', 'search', 'category', 'history'), default=['close', 'search', 'category', 'history'])
 a = p.parse_args()
 out = a.output.resolve()
 if not out.is_relative_to(ROOT / '.work') or out.exists():
@@ -30,17 +31,23 @@ report = {
     'files_sha256': {name: sha(ROOT / name) for name in (
         'tests/quality-observer.cpp', 'tests/quality-unsaved.h',
         'tests/run-unsaved-matrix.py', 'scripts/review-native-visuals.py',
-        'overrides/qml/systemsettings/SideBarItem.qml')},
+        'overrides/qml/systemsettings/SideBarItem.qml',
+        'overrides/qml/systemsettings/CategoriesPage.qml',
+        'overrides/metadata/categories/settings-applications.desktop')},
     'observer_binary_sha256': sha(a.observer),
     'review_loader_sha256': sha(a.loader),
     'packages': subprocess.check_output(['rpm', '-q', 'plasma-systemsettings', 'plasma-pa',
         'pulseaudio-qt-qt6', 'qt6-qtbase', 'qt6-qtdeclarative'], text=True).splitlines(),
     'cases': [],
-    'not_verified': ['real-session services/hardware', 'Polkit', 'category selection',
+    'not_verified': ['real-session services/hardware', 'Polkit', 'all category paths',
         'all KCMs', 'all scale/theme combinations', 'new release attestation'],
 }
-for skin, route, choice in itertools.product(('stock', 'ro'), ('close', 'search'), ('cancel', 'discard', 'apply')):
-    for activation in (('pointer', 'keyboard') if route == 'search' else ('pointer',)):
+for skin, route in itertools.product(('stock', 'ro'), a.routes):
+    if route == 'history' and skin == 'stock':
+        continue  # Custom Ro Back/Forward controls have no stock equivalent.
+    for choice, activation in itertools.product(
+            ('retain',) if route == 'history' else ('cancel', 'discard', 'apply'),
+            ('pointer', 'keyboard') if route in ('search', 'category') else ('pointer',)):
         name = f'{skin}-{route}-{choice}-{activation}'
         cmd = ['python3', str(ROOT / 'scripts/review-native-visuals.py'),
                '--stage', str(a.stage.resolve()), '--observer', str(a.observer.resolve()),

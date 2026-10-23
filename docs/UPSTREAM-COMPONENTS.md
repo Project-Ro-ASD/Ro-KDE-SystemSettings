@@ -11,6 +11,7 @@ Initial upstream buckets:
 | Network KCMs | KDE plasma-nm | `patches/plasma-nm/` |
 | Power KCMs | KDE powerdevil | `patches/powerdevil/` |
 | Display KCMs | KDE kscreen | `patches/kscreen/` |
+| Default Applications KCM | KDE plasma-workspace | Provider unchanged; System Settings category mapping in `overrides/metadata/categories/settings-applications.desktop` |
 
 Do not add a patch until its real upstream owner is confirmed.
 

@@ -122,6 +122,12 @@ Uygula/Vazgeç/İptal ile **18/18 PASS**. Testin yakaladığı sidebar arama say
 geri kayması, public `ColumnView.FixedColumns` ayarıyla düzeltildi.
 [Ayrıntılar ve kapsam sınırı](UNSAVED-CHANGES-TEST.md).
 
+İkinci ek: kategori seçimi ve bekleyen Fonts ayarıyla Back/Forward dahil
+**31/31 PASS**. Ro'nun İptal sonrası hedef kategoriye geçmesi engellendi;
+Apps & Windows mevcut KDE metadata anahtarıyla `kcm_componentchooser`'a
+bağlandı ve gerçek Default Applications arayüzü kaydedildi.
+[Yeni kategori/navigasyon kanıtı](evidence/ro-ui-quality/category-navigation.json).
+
 - Ses KCM'i önceki gözlemcinin doğrudan `qApp->exit()` yolunda 134 ile çıktı.
   Yeni GDB karşılaştırmasında stock ve Ro aynı `PulseAudioQt::Context`
   statik temizliği → QML Loader → QQuickPane → QPixmap SIGABRT zincirini
@@ -136,7 +142,7 @@ geri kayması, public `ColumnView.FixedColumns` ayarıyla düzeltildi.
 - Mouse geçici oturumunda “No pointing devices found” gösterir. Powerdevil ve
   ses gibi oturum servislerine bağımlı sayfaların açılması donanım işlevi PASS
   değildir. Yeni testler hostun kullanıcı D-Bus'unu paylaşmaz.
-- Gerçek Polkit parola/onay/reddetme, kategori seçimiyle ve ileri/geriyle bütün
+- Gerçek Polkit parola/onay/reddetme, diğer kategorilerde ve diğer KCM'lerle bütün
   kaydedilmemiş ayar yolları, bütün kontrollerin aktif/pasif/hover/focus durumları, ekran okuyucu,
   uzun günlük kullanım ve oturum yeniden başlatma **NOT VERIFIED**.
 - PSS kısa ölçümü ve sınırlı render izleme, “animasyon takılmaz” garantisi

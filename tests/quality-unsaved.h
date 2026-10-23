@@ -39,6 +39,25 @@ static QByteArray configBytes()
     return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
+static QObject *navigationStack(QQuickWidget *quick)
+{
+    auto *item = findQuickItem(quick->rootObject(), [](QQuickItem *item) {
+        return QByteArray(item->metaObject()->className()).startsWith("SideBarItem_");
+    });
+    return item ? item->property("pageStack").value<QObject *>() : nullptr;
+}
+
+static QQuickItem *navigationButton(QQuickWidget *quick, const QString &symbol, const QString &label = {})
+{
+    auto *item = findQuickItem(quick->rootObject(), [&](QQuickItem *item) {
+        const auto center = item->mapToScene(QPointF(item->width() / 2, item->height() / 2));
+        return item->isVisible() && item->isEnabled() && QRectF(quick->rect()).contains(center)
+            && (item->property("symbol").toString() == symbol || (!label.isEmpty() && item->property("text").toString() == label));
+    });
+    while (item && item->metaObject()->indexOfSignal("clicked()") < 0) item = item->parentItem();
+    return item;
+}
+
 static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
 {
     QJsonObject result;
@@ -61,11 +80,88 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
         if (auto *apply = box->button(QDialogButtonBox::Apply)) dirty = apply->isEnabled();
     result["dirty_before_action"] = dirty;
 
+    if (route == "history") {
+        auto *stack = navigationStack(quick);
+        int dialogs = 0;
+        QTimer guard;
+        QObject::connect(&guard, &QTimer::timeout, window, [&] {
+            if (auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
+                ++dialogs;
+                dialog->reject();
+            }
+        });
+        guard.start(40);
+        result["initial_page"] = stack ? stack->property("currentIndex").toInt() : -1;
+        auto *back = navigationButton(quick, "<");
+        if (!stack || !back) return QJsonObject{{"verified", false}, {"error", "History controls unavailable"}};
+        clickQuickItem(quick, back);
+        QTest::qWait(300);
+        result["back_page"] = stack->property("currentIndex").toInt();
+        result["pending_after_back"] = setting && setting->property("font").value<QFont>() == changed;
+        result["same_backend_after_back"] = setting && fontsSetting(window) == setting.data();
+        result["file_unchanged_after_back"] = configBytes() == before;
+        auto *forward = navigationButton(quick, ">");
+        if (!forward) return QJsonObject{{"verified", false}, {"error", "Forward control unavailable"}};
+        clickQuickItem(quick, forward);
+        QTest::qWait(300);
+        result["forward_page"] = stack->property("currentIndex").toInt();
+        result["pending_after_forward"] = setting && setting->property("font").value<QFont>() == changed;
+        result["same_backend_after_forward"] = setting && fontsSetting(window) == setting.data();
+        auto *page = stack->property("currentItem").value<QQuickItem *>();
+        result["forward_page_in_viewport"] = page && page->isVisible()
+            && QRectF(quick->rect()).contains(page->mapToScene(QPointF(page->width() / 2, page->height() / 2)));
+        result["file_unchanged_after_forward"] = configBytes() == before;
+        result["unexpected_dialogs"] = dialogs;
+        result["verified"] = dirty && result["initial_page"].toInt() == 1
+            && result["back_page"].toInt() == 0 && result["forward_page"].toInt() == 1
+            && result["pending_after_back"].toBool() && result["pending_after_forward"].toBool()
+            && result["same_backend_after_back"].toBool() && result["same_backend_after_forward"].toBool()
+            && result["forward_page_in_viewport"].toBool()
+            && result["file_unchanged_after_back"].toBool() && result["file_unchanged_after_forward"].toBool() && dialogs == 0;
+        return result;
+    }
+
     auto *sidebar = quick->rootContext()->contextProperty("systemsettings").value<QObject *>();
     auto *model = sidebar ? qobject_cast<QAbstractItemModel *>(sidebar->property("searchModel").value<QObject *>()) : nullptr;
     QQuickItem *search = nullptr;
     QModelIndex target;
     QQuickItem *targetDelegate = nullptr;
+    const int originalCategory = sidebar ? sidebar->property("activeCategoryRow").toInt() : -1;
+    if (route == "category") {
+        const QString targetName = qEnvironmentVariable("RO_SYSTEMSETTINGS_DATA_DIR").isEmpty()
+            ? QStringLiteral("Default Applications") : QStringLiteral("Apps & Windows");
+        auto *back = navigationButton(quick, "<", "Back");
+        if (back) { clickQuickItem(quick, back); QTest::qWait(300); }
+        auto *stack = navigationStack(quick);
+        model = sidebar ? qobject_cast<QAbstractItemModel *>(sidebar->property("categoryModel").value<QObject *>()) : nullptr;
+        if (!model || !stack || stack->property("currentIndex").toInt() != 0)
+            return QJsonObject{{"verified", false}, {"error", "Category page unavailable"}};
+        QJsonArray names;
+        for (int row = 0; row < model->rowCount(); ++row) {
+            const auto index = model->index(row, 0);
+            names.append(index.data().toString());
+            if (index.data().toString() == targetName) target = index;
+        }
+        result["category_names"] = names;
+        if (!target.isValid() || target.row() == originalCategory) {
+            result["verified"] = false;
+            result["error"] = "Different target category not found";
+            return result;
+        }
+        result["target_category_row"] = target.row();
+        result["target_category_name"] = targetName;
+        result["original_category_row"] = originalCategory;
+        targetDelegate = findQuickItem(quick->rootObject(), [&](QQuickItem *item) {
+            return item->isVisible() && item->isEnabled() && item->property("text").toString() == target.data().toString()
+                && item->metaObject()->indexOfSignal("clicked()") >= 0;
+        });
+        if (!targetDelegate) return QJsonObject{{"verified", false}, {"error", "Category delegate unavailable"}};
+        targetDelegate->forceActiveFocus();
+        QTest::qWait(150);
+        const auto center = targetDelegate->mapToScene(QPointF(targetDelegate->width() / 2, targetDelegate->height() / 2));
+        if (!QRectF(quick->rect()).contains(center)) return QJsonObject{{"verified", false}, {"error", "Category delegate clipped"}};
+        result["activation"] = qEnvironmentVariable("RO_REVIEW_UNSAVED_ACTIVATION", "pointer");
+    }
     for (auto *item : quick->rootObject()->findChildren<QQuickItem *>())
         if (QByteArray(item->metaObject()->className()).startsWith("SearchField_")) { search = item; break; }
     if (route == "search") {
@@ -230,8 +326,18 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
     result["window_visible"] = trackedWindow && trackedWindow->isVisible();
     result["window_title"] = trackedWindow ? trackedWindow->windowTitle() : QString();
     const bool cancelled = choice == "cancel";
-    const bool routeCorrect = route == "close" ? accepted == !cancelled && result["window_visible"].toBool() == cancelled
+    bool routeCorrect = route == "close" ? accepted == !cancelled && result["window_visible"].toBool() == cancelled
         : accepted && (cancelled ? bool(setting) : setting.isNull() && result["window_title"].toString().contains("Notifications"));
+    if (route == "category") {
+        auto *stack = navigationStack(quick);
+        const bool roNavigation = !qEnvironmentVariable("RO_SYSTEMSETTINGS_DATA_DIR").isEmpty();
+        result["active_category_after_action"] = sidebar->property("activeCategoryRow").toInt();
+        result["sidebar_page_after_action"] = stack ? stack->property("currentIndex").toInt() : -1;
+        routeCorrect = accepted && (cancelled ? bool(setting) && result["active_category_after_action"].toInt() == originalCategory
+            && (!roNavigation || result["sidebar_page_after_action"].toInt() == 0) : setting.isNull()
+            && result["active_category_after_action"].toInt() == target.row()
+            && result["window_title"].toString().contains("Default Applications"));
+    }
     result["verified"] = dirty && dialogSeen && clicked && routeCorrect
         && (choice == "apply" ? persisted : configBytes() == before)
         && (!cancelled || result["pending_font_retained"].toBool());
