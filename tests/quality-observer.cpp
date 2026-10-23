@@ -225,9 +225,17 @@ static void observe()
                 && tested.value("native_search_fonts_rows").toInt() > 0 && tested.value("native_search_no_match_rows").toInt(-1) == 0;
             result["actions_verified"] = passed;
         }
+        const int status = !saved ? 21 : (result.contains("actions_verified") && !result.value("actions_verified").toBool() ? 22 : 0);
+        // Exercise KDE's closeEvent before QApplication teardown. Exiting the
+        // event loop directly leaves the Audio KCM alive during static cleanup.
+        const bool closed = window->close();
+        result["shutdown_mode"] = "native_window_close";
+        result["native_close_accepted"] = closed;
         QFile file(output + ".json");
         if (file.open(QIODevice::WriteOnly)) file.write(QJsonDocument(result).toJson());
-        qApp->exit(!saved ? 21 : (result.contains("actions_verified") && !result.value("actions_verified").toBool() ? 22 : 0));
+        // A successful close uses Qt's normal last-window shutdown. Keep test
+        // failure codes explicit; all runs use a disposable configuration.
+        if (!closed || status) qApp->exit(!closed ? 23 : status);
     });
 }
 

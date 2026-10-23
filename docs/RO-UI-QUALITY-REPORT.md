@@ -106,9 +106,18 @@ yalnız ilk erişime kadar ertelenir.
 
 ## Kalan hatalar ve doğrulanamayanlar
 
-- Ses KCM'i geçici oturumda kapanırken 134 ile çıktı. Stock KDE, özgün
-  geliştirici yükleyicisi ve iyileştirilmiş yükleyiciyle aynı koşulda gözlendi.
-  Ro'ya özgü olduğu söylenemez; kök neden ve gerçek günlük oturum kabulü açık.
+Adım adım çözüm sırası ve kapanış ölçütleri
+[kalan işler kaydındadır](REMAINING-WORK.md).
+
+- Ses KCM'i önceki gözlemcinin doğrudan `qApp->exit()` yolunda 134 ile çıktı.
+  Yeni GDB karşılaştırmasında stock ve Ro aynı `PulseAudioQt::Context`
+  statik temizliği → QML Loader → QQuickPane → QPixmap SIGABRT zincirini
+  gösterdi. Gözlemci KDE'nin normal `window->close()` yoluna düzeltildi;
+  stock 3/3 ve Ro 3/3 geçici profil temiz kapandı. Yeni gözlemciyle Fonts
+  Apply/Reset/Defaults ve 100 gerçek navigasyon geçişi tekrar geçti.
+  [Ek tanı kanıtı](evidence/ro-ui-quality/audio-shutdown-triage.json) ayrı tutulur;
+  önceki sonuç dosyası tarihsel kayıttır ve eski gözlemciye aittir.
+  Bu ürün/backend düzeltmesi veya gerçek ses oturumu işlev kabulü değildir.
 - Önceki stock touchpad çöküşü bağımsız kalır. Önceki stack kaydı PR #8'in
   `7b35b08` commit'indeki kanıtlarında korunur. Bu turda host/provider silinmedi.
 - Mouse geçici oturumunda “No pointing devices found” gösterir. Powerdevil ve

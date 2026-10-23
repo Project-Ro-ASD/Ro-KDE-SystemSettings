@@ -1,0 +1,290 @@
+{
+  "date": "2026-10-23",
+  "source_base": "f61e855740aa8fcffcbd908f532fae8afa5441b2",
+  "scope": "Wayland, private D-Bus, temporary HOME; test observer loaded, no production install or real-session functional acceptance",
+  "packages": [
+    "plasma-systemsettings-6.7.5-1.fc44.x86_64",
+    "plasma-pa-6.7.5-1.fc44.x86_64",
+    "pulseaudio-qt-qt6-1.8.1-1.fc44.x86_64",
+    "qt6-qtbase-6.11.2-3.fc44.x86_64",
+    "qt6-qtdeclarative-6.11.2-2.fc44.x86_64"
+  ],
+  "observer_sha256": "9551b059d105992639a68519c94bb3dfe8502649aedd67b7ff423fe976dcf017",
+  "observer_binary_sha256": "be09c066359e6931f389b9ec6ed9f4583ae915f6d5b40f191e8de0addd48ab4d",
+  "review_loader_sha256": "6af3f6048e205880d3b3f89c36720dddbd0c6a2c7aac10e193c40316e68656f1",
+  "previous_direct_exit_observer_binary_sha256": "4dde66aece16914ff78f3cc431b4798febf5e15aa3900f690959584b9bdca7ab",
+  "direct_exit_debugger_evidence": {
+    "stock": {
+      "debugger_exit_code": 0,
+      "inferior_received_signal": "SIGABRT",
+      "debugger_exit_is_not_application_pass": true,
+      "main_thread_backtrace": "Thread 1 (Thread 0x7fffeddd5380 (LWP 324797) \"systemsettings\"):\n#0  0x00007ffff427bd0c in __pthread_kill_implementation () at /lib64/libc.so.6\n#1  0x00007ffff4220e8e in raise () at /lib64/libc.so.6\n#2  0x00007ffff42087b3 in abort () at /lib64/libc.so.6\n#3  0x00007ffff481b86e in qAbort() () at /lib64/libQt6Core.so.6\n#4  0x00007ffff4877a31 in qt_message(QtMsgType, QMessageLogContext const&, char const*, __va_list_tag*) () at /lib64/libQt6Core.so.6\n#5  0x00007ffff481d015 in QMessageLogger::fatal(char const*, ...) const () at /lib64/libQt6Core.so.6\n#6  0x00007ffff502db63 in QPixmap::QPixmap() [clone .cold] () at /lib64/libQt6Gui.so.6\n#7  0x00007ffff50db6e8 in QCursor::QCursor(Qt::CursorShape) () at /lib64/libQt6Gui.so.6\n#8  0x00007fffdee78ef3 in QQuickPanePrivate::init() () at /lib64/libQt6QuickTemplates2.so.6\n#9  0x00007fffdeef1837 in void QQmlPrivate::createInto<QQuickPane>(void*, void*) () at /lib64/libQt6QuickTemplates2.so.6\n#10 0x00007ffff6faaac0 in QQmlType::create(void**, unsigned long) const () at /lib64/libQt6Qml.so.6\n#11 0x00007ffff6faab91 in QQmlType::createWithQQmlData() const () at /lib64/libQt6Qml.so.6\n#12 0x00007ffff6f4d55b in QQmlObjectCreator::createInstance(int, QObject*, bool) () at /lib64/libQt6Qml.so.6\n#13 0x00007ffff6f54733 in QQmlObjectCreator::create(int, QObject*, QQmlInstantiationInterrupt*, int) () at /lib64/libQt6Qml.so.6\n#14 0x00007ffff6f4d235 in QQmlObjectCreator::createInstance(int, QObject*, bool) () at /lib64/libQt6Qml.so.6\n#15 0x00007ffff6f54733 in QQmlObjectCreator::create(int, QObject*, QQmlInstantiationInterrupt*, int) () at /lib64/libQt6Qml.so.6\n#16 0x00007ffff6f06e8f in QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt&) () at /lib64/libQt6Qml.so.6\n#17 0x00007ffff6f07d42 in QQmlEnginePrivate::incubate(QQmlIncubator&, QQmlRefPointer<QQmlContextData> const&) () at /lib64/libQt6Qml.so.6\n#18 0x00007ffff6eaf811 in QQmlComponent::create(QQmlIncubator&, QQmlContext*, QQmlContext*) () at /lib64/libQt6Qml.so.6\n#19 0x00007ffff74debdc in QQuickLoaderPrivate::_q_sourceLoaded() () at /lib64/libQt6Quick.so.6\n#20 0x00007ffff6e8a381 in QQmlPropertyData::writeProperty(QObject*, void*, QFlags<QQmlPropertyData::WriteFlag>) const [clone .isra.0] () at /lib64/libQt6Qml.so.6\n#21 0x00007ffff6e93f90 in QObjectPointerBinding::write(QV4::Value const&, bool, QFlags<QQmlPropertyData::WriteFlag>) () at /lib64/libQt6Qml.so.6\n#22 0x00007ffff6e8e951 in QQmlBinding::doUpdate(QQmlJavaScriptExpression::DeleteWatcher const&, QFlags<QQmlPropertyData::WriteFlag>, QV4::Scope&) () at /lib64/libQt6Qml.so.6\n#23 0x00007ffff6e8f139 in QQmlBinding::update(QFlags<QQmlPropertyData::WriteFlag>) () at /lib64/libQt6Qml.so.6\n#24 0x00007ffff6f43920 in QQmlNotifier::emitNotify(QQmlNotifierEndpoint*, void**) () at /lib64/libQt6Qml.so.6\n#25 0x00007ffff4981aaa in void doActivate<false>(QObject*, int, void**) () at /lib64/libQt6Core.so.6\n#26 0x00007fffcf0e512a in PulseAudioQt::ContextPrivate::~ContextPrivate() () at /lib64/libKF6PulseAudioQt.so.5\n#27 0x00007fffcf0e5fa3 in PulseAudioQt::Context::~Context() () at /lib64/libKF6PulseAudioQt.so.5\n#28 0x00007fffcf0eead0 in std::unique_ptr<PulseAudioQt::Context, std::default_delete<PulseAudioQt::Context> >::~unique_ptr() () at /lib64/libKF6PulseAudioQt.so.5\n#29 0x00007ffff42236b1 in __run_exit_handlers () at /lib64/libc.so.6\n#30 0x00007ffff422378e in exit () at /lib64/libc.so.6\n#31 0x00007ffff420a688 in __libc_start_call_main () at /lib64/libc.so.6\n#32 0x00007ffff420a798 in __libc_start_main_impl () at /lib64/libc.so.6\n#33 0x000055555555aa85 in _start ()",
+      "full_log_sha256": "badeaf4e944579416a1495301162bf022a3ae0ee61bd0c39b7f65afdc9e59c2d"
+    },
+    "ro": {
+      "debugger_exit_code": 0,
+      "inferior_received_signal": "SIGABRT",
+      "debugger_exit_is_not_application_pass": true,
+      "main_thread_backtrace": "Thread 1 (Thread 0x7fffedaa1380 (LWP 324447) \"systemsettings\"):\n#0  0x00007ffff407bd0c in __pthread_kill_implementation () at /lib64/libc.so.6\n#1  0x00007ffff4020e8e in raise () at /lib64/libc.so.6\n#2  0x00007ffff40087b3 in abort () at /lib64/libc.so.6\n#3  0x00007ffff461b86e in qAbort() () at /lib64/libQt6Core.so.6\n#4  0x00007ffff4677a31 in qt_message(QtMsgType, QMessageLogContext const&, char const*, __va_list_tag*) () at /lib64/libQt6Core.so.6\n#5  0x00007ffff461d015 in QMessageLogger::fatal(char const*, ...) const () at /lib64/libQt6Core.so.6\n#6  0x00007ffff4e2db63 in QPixmap::QPixmap() [clone .cold] () at /lib64/libQt6Gui.so.6\n#7  0x00007ffff4edb6e8 in QCursor::QCursor(Qt::CursorShape) () at /lib64/libQt6Gui.so.6\n#8  0x00007ffff2278ef3 in QQuickPanePrivate::init() () at /lib64/libQt6QuickTemplates2.so.6\n#9  0x00007ffff22f1837 in void QQmlPrivate::createInto<QQuickPane>(void*, void*) () at /lib64/libQt6QuickTemplates2.so.6\n#10 0x00007ffff6faaac0 in QQmlType::create(void**, unsigned long) const () at /lib64/libQt6Qml.so.6\n#11 0x00007ffff6faab91 in QQmlType::createWithQQmlData() const () at /lib64/libQt6Qml.so.6\n#12 0x00007ffff6f4d55b in QQmlObjectCreator::createInstance(int, QObject*, bool) () at /lib64/libQt6Qml.so.6\n#13 0x00007ffff6f54733 in QQmlObjectCreator::create(int, QObject*, QQmlInstantiationInterrupt*, int) () at /lib64/libQt6Qml.so.6\n#14 0x00007ffff6f4d235 in QQmlObjectCreator::createInstance(int, QObject*, bool) () at /lib64/libQt6Qml.so.6\n#15 0x00007ffff6f54733 in QQmlObjectCreator::create(int, QObject*, QQmlInstantiationInterrupt*, int) () at /lib64/libQt6Qml.so.6\n#16 0x00007ffff6f06e8f in QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt&) () at /lib64/libQt6Qml.so.6\n#17 0x00007ffff6f07d42 in QQmlEnginePrivate::incubate(QQmlIncubator&, QQmlRefPointer<QQmlContextData> const&) () at /lib64/libQt6Qml.so.6\n#18 0x00007ffff6eaf811 in QQmlComponent::create(QQmlIncubator&, QQmlContext*, QQmlContext*) () at /lib64/libQt6Qml.so.6\n#19 0x00007ffff74debdc in QQuickLoaderPrivate::_q_sourceLoaded() () at /lib64/libQt6Quick.so.6\n#20 0x00007ffff6e8a381 in QQmlPropertyData::writeProperty(QObject*, void*, QFlags<QQmlPropertyData::WriteFlag>) const [clone .isra.0] () at /lib64/libQt6Qml.so.6\n#21 0x00007ffff6e93f90 in QObjectPointerBinding::write(QV4::Value const&, bool, QFlags<QQmlPropertyData::WriteFlag>) () at /lib64/libQt6Qml.so.6\n#22 0x00007ffff6e8e951 in QQmlBinding::doUpdate(QQmlJavaScriptExpression::DeleteWatcher const&, QFlags<QQmlPropertyData::WriteFlag>, QV4::Scope&) () at /lib64/libQt6Qml.so.6\n#23 0x00007ffff6e8f139 in QQmlBinding::update(QFlags<QQmlPropertyData::WriteFlag>) () at /lib64/libQt6Qml.so.6\n#24 0x00007ffff6f43920 in QQmlNotifier::emitNotify(QQmlNotifierEndpoint*, void**) () at /lib64/libQt6Qml.so.6\n#25 0x00007ffff4781aaa in void doActivate<false>(QObject*, int, void**) () at /lib64/libQt6Core.so.6\n#26 0x00007fffceec312a in PulseAudioQt::ContextPrivate::~ContextPrivate() () at /lib64/libKF6PulseAudioQt.so.5\n#27 0x00007fffceec3fa3 in PulseAudioQt::Context::~Context() () at /lib64/libKF6PulseAudioQt.so.5\n#28 0x00007fffceeccad0 in std::unique_ptr<PulseAudioQt::Context, std::default_delete<PulseAudioQt::Context> >::~unique_ptr() () at /lib64/libKF6PulseAudioQt.so.5\n#29 0x00007ffff40236b1 in __run_exit_handlers () at /lib64/libc.so.6\n#30 0x00007ffff402378e in exit () at /lib64/libc.so.6\n#31 0x00007ffff400a688 in __libc_start_call_main () at /lib64/libc.so.6\n#32 0x00007ffff400a798 in __libc_start_main_impl () at /lib64/libc.so.6\n#33 0x000055555555aa85 in _start ()",
+      "full_log_sha256": "9e3d18f4ddd5f1111f414d714368e427e535f126d557e25473aa2a6382d6b7a2"
+    }
+  },
+  "native_close_stock": [
+    {
+      "run": 0,
+      "exit_code": 0,
+      "process_lifetime_seconds": 3.3218819620014983,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "card_geometry": [],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 1,
+      "exit_code": 0,
+      "process_lifetime_seconds": 3.221518867998384,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "card_geometry": [],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "process_lifetime_seconds": 3.3718268880002142,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "card_geometry": [],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "native_close_ro": [
+    {
+      "run": 0,
+      "exit_code": 0,
+      "process_lifetime_seconds": 3.3208846839988837,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 98,
+          "radius": 12,
+          "width": 893
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_165",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 1,
+      "exit_code": 0,
+      "process_lifetime_seconds": 3.3718429189975723,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 98,
+          "radius": 12,
+          "width": 893
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_165",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "process_lifetime_seconds": 3.221456159997615,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 98,
+          "radius": 12,
+          "width": 893
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "fonts_regression": [
+    {
+      "run": 0,
+      "exit_code": 0,
+      "process_lifetime_seconds": 28.879447297997103,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "actions": {
+        "apply_enabled_by_real_setting": true,
+        "apply_persisted_temporary_font": true,
+        "defaults_restored_original": true,
+        "native_search_fonts_rows": 4,
+        "native_search_no_match_rows": 0,
+        "navigation_level_transitions": 100,
+        "navigation_page_index_matches": 100,
+        "navigation_pss_samples": [
+          {
+            "Pss_KiB": 137529,
+            "cycle": 10
+          },
+          {
+            "Pss_KiB": 137669,
+            "cycle": 20
+          },
+          {
+            "Pss_KiB": 137804,
+            "cycle": 30
+          },
+          {
+            "Pss_KiB": 136888,
+            "cycle": 40
+          },
+          {
+            "Pss_KiB": 136888,
+            "cycle": 50
+          },
+          {
+            "Pss_KiB": 136888,
+            "cycle": 60
+          },
+          {
+            "Pss_KiB": 136888,
+            "cycle": 70
+          },
+          {
+            "Pss_KiB": 136892,
+            "cycle": 80
+          },
+          {
+            "Pss_KiB": 136892,
+            "cycle": 90
+          },
+          {
+            "Pss_KiB": 136892,
+            "cycle": 100
+          }
+        ],
+        "navigation_trace": [
+          {
+            "depth": 3,
+            "page_index": 0,
+            "requested": 0,
+            "singleton_level": 0
+          },
+          {
+            "depth": 3,
+            "page_index": 1,
+            "requested": 1,
+            "singleton_level": 1
+          },
+          {
+            "depth": 3,
+            "page_index": 0,
+            "requested": 0,
+            "singleton_level": 0
+          },
+          {
+            "depth": 3,
+            "page_index": 1,
+            "requested": 1,
+            "singleton_level": 1
+          },
+          {
+            "depth": 3,
+            "page_index": 0,
+            "requested": 0,
+            "singleton_level": 0
+          },
+          {
+            "depth": 3,
+            "page_index": 1,
+            "requested": 1,
+            "singleton_level": 1
+          }
+        ],
+        "observed_sidebar_render_frames": 1449,
+        "original_navigation_singleton_loaded": true,
+        "presentation_frame_p95": "NOT VERIFIED: afterRendering is not compositor presentation timing",
+        "real_fonts_backend_and_native_buttons": true,
+        "requested_cycles": 100,
+        "reset_reloads_setting": true,
+        "sidebar_render_interval_p95_ms": 22.457173999398947,
+        "sidebar_render_interval_samples": 1349,
+        "third_level_deferred_before_use": true,
+        "third_level_opens": true,
+        "third_level_retained_after_back_forward": true
+      },
+      "actions_verified": true,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_165",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "temporary_config_save_test_performed": true,
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "conclusion": "Direct event-loop exit reproduces the same PulseAudioQt static-cleanup SIGABRT with stock and Ro. Normal native window close succeeds in three runs of each. Observer corrected; no product/backend patch made.",
+  "real_plasma_audio_functional_acceptance": "NOT VERIFIED",
+  "stock_touchpad": "Separate earlier issue, not retested",
+  "new_attestation": "BLOCKED / NOT VERIFIED"
+}
