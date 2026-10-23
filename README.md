@@ -69,9 +69,14 @@ GitHub Actions aynı component sözleşmesini pull request ve `main` değişikli
 
 ## Durum
 
-**Bootstrap / architecture phase**
+**Özgün Ro görünümü üzerinde izole geliştirme; production kabulü yok.**
 
-Henüz production KDE patch'i veya RPM paketi yoktur. İlk gerçek iş, Ro-ASD için değiştirmek istediğimiz System Settings öğelerini tek tek upstream sahibine eşleyip ilk küçük customization setini oluşturmaktır.
+`tugbadmrr`'ın `4a0f33a` sürümünün görünümü korunarak açık/koyu tema ve
+navigasyon düzeltmeleri hazırlanıyor. Eski yükleyici yalnız görsel inceleme
+aracıdır; normal başlatıcıda etkinleştirilmez. Native güncelleme mimarisi,
+lisans/köken ve eksik gerçek oturum kontrolleri nedeniyle SOURCE READY ve
+RO-REPO ADMISSION READY verilmemiştir. Kanıtlar ve sınırlar:
+[Türkçe teslim raporu](docs/RO-UI-QUALITY-REPORT.md).
 
 ## Lisans
 

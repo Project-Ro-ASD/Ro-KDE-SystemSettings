@@ -1,0 +1,235 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Test-only observer, loaded into the original KDE application. Never installed.
+#include <QApplication>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QQuickWidget>
+#include <QTimer>
+#include <QQmlComponent>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QDialogButtonBox>
+#include <QPushButton>
+#include <QFont>
+#include <QElapsedTimer>
+#include <QJsonArray>
+#include <QQmlEngine>
+#include <QQmlContext>
+#include <QAbstractItemModel>
+#include <QtTest/QTest>
+#include <QMutex>
+#include <QMutexLocker>
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <memory>
+#include <vector>
+
+static qint64 pss()
+{
+    QFile f("/proc/self/smaps_rollup");
+    if (!f.open(QIODevice::ReadOnly)) return -1;
+    for (const auto &line : f.readAll().split('\n'))
+        if (line.startsWith("Pss:")) return line.simplified().split(' ').value(1).toLongLong();
+    return -1;
+}
+
+static QJsonObject actions(QWidget *window, QQuickWidget *quick)
+{
+    QJsonObject result;
+    QObject *setting = nullptr;
+    for (auto *object : window->findChildren<QObject *>()) {
+        const auto candidate = object->property("fontsSettings");
+        if (candidate.isValid()) { setting = candidate.value<QObject *>(); break; }
+    }
+    QPushButton *apply = nullptr, *reset = nullptr, *defaults = nullptr;
+    for (auto *box : window->findChildren<QDialogButtonBox *>()) {
+        if (box->button(QDialogButtonBox::Apply)) {
+            apply = box->button(QDialogButtonBox::Apply);
+            reset = box->button(QDialogButtonBox::Reset);
+            defaults = box->button(QDialogButtonBox::RestoreDefaults);
+        }
+    }
+    result["real_fonts_backend_and_native_buttons"] = bool(setting && apply && reset && defaults);
+    if (setting && apply && reset && defaults) {
+        const auto original = setting->property("font").value<QFont>();
+        auto changed = original;
+        changed.setPointSizeF(original.pointSizeF() + 1);
+        setting->setProperty("font", changed);
+        QTest::qWait(120);
+        result["apply_enabled_by_real_setting"] = apply->isEnabled();
+        QTest::mouseClick(reset, Qt::LeftButton);
+        QTest::qWait(120);
+        result["reset_reloads_setting"] = setting->property("font").value<QFont>() == original;
+        setting->setProperty("font", changed);
+        QTest::qWait(120);
+        QTest::mouseClick(apply, Qt::LeftButton);
+        QTest::qWait(250);
+        QFile config(qEnvironmentVariable("XDG_CONFIG_HOME") + "/kdeglobals");
+        const bool opened = config.open(QIODevice::ReadOnly);
+        result["apply_persisted_temporary_font"] = opened && config.readAll().contains(changed.toString().toUtf8());
+        QTest::mouseClick(defaults, Qt::LeftButton);
+        QTest::qWait(120);
+        result["defaults_restored_original"] = setting->property("font").value<QFont>() == original;
+        if (apply->isEnabled()) QTest::mouseClick(apply, Qt::LeftButton);
+    }
+    QQmlComponent helper(quick->engine());
+    helper.setData("import QtQuick\nimport org.kde.kirigami as Kirigami\nimport org.kde.systemsettings.nav 1.0\nQtObject { property int level: SettingsNav.navLevel; property int duration: Kirigami.Units.longDuration; function step() { SettingsNav.goToLevel(level === 0 ? 1 : 0); } function access() { SettingsNav.goToLevel(2); } function back() { SettingsNav.goBack(); } function forward() { SettingsNav.goForward(); } }", QUrl());
+    QObject *nav = helper.create();
+    result["original_navigation_singleton_loaded"] = nav != nullptr;
+    if (nav) {
+        struct Frames {
+            QMutex mutex;
+            std::atomic<int> phase{-1};
+            int previousPhase = -1;
+            double previousTime = 0;
+            int total = 0;
+            std::vector<double> intervals;
+        };
+        const auto frames = std::make_shared<Frames>();
+        const auto connection = QObject::connect(quick->quickWindow(), &QQuickWindow::afterRendering, quick, [frames] {
+            const double now = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count();
+            QMutexLocker lock(&frames->mutex);
+            const int phase = frames->phase.load();
+            if (phase >= 0) {
+                ++frames->total;
+                if (phase == frames->previousPhase) frames->intervals.push_back(now - frames->previousTime);
+            }
+            frames->previousTime = now;
+            frames->previousPhase = phase;
+        }, Qt::DirectConnection);
+        int successful = 0;
+        int pageTransitions = 0;
+        QObject *stack = nullptr;
+        QQuickItem *sidebarItem = nullptr;
+        for (auto *item : quick->rootObject()->findChildren<QQuickItem *>()) {
+            if (QByteArray(item->metaObject()->className()).startsWith("SideBarItem_")) {
+                stack = item->property("pageStack").value<QObject *>();
+                sidebarItem = item;
+                break;
+            }
+        }
+        if (sidebarItem) {
+            result["third_level_deferred_before_use"] = sidebarItem->metaObject()->indexOfProperty("subSubCategoryColumn") >= 0
+                && sidebarItem->property("subSubCategoryColumn").value<QObject *>() == nullptr;
+            QMetaObject::invokeMethod(nav, "access");
+            QTest::qWait(300);
+            QObject *page = sidebarItem->property("subSubCategoryColumn").value<QObject *>();
+            result["third_level_opens"] = page && stack && stack->property("currentIndex").toInt() == 2;
+            QMetaObject::invokeMethod(nav, "back");
+            QTest::qWait(300);
+            QMetaObject::invokeMethod(nav, "forward");
+            QTest::qWait(300);
+            result["third_level_retained_after_back_forward"] = page && sidebarItem->property("subSubCategoryColumn").value<QObject *>() == page
+                && stack && stack->property("currentIndex").toInt() == 2;
+        }
+        QJsonArray memory;
+        QJsonArray trace;
+        const int cycles = qEnvironmentVariableIsSet("RO_REVIEW_CYCLES") ? qBound(1, qEnvironmentVariableIntValue("RO_REVIEW_CYCLES"), 100) : 100;
+        result["requested_cycles"] = cycles;
+        for (int i = 0; i < cycles; ++i) {
+            frames->phase.store(i);
+            const int previous = nav->property("level").toInt();
+            QMetaObject::invokeMethod(nav, "step");
+            QTest::qWait(qBound(20, nav->property("duration").toInt() + 30, 500));
+            successful += nav->property("level").toInt() != previous;
+            pageTransitions += stack && stack->property("currentIndex").toInt() == nav->property("level").toInt();
+            if (i < 6) trace.append(QJsonObject{{"requested", previous == 0 ? 1 : 0},
+                {"singleton_level", nav->property("level").toInt()},
+                {"page_index", stack ? stack->property("currentIndex").toInt() : -99},
+                {"depth", stack ? stack->property("depth").toInt() : -99}});
+            if (i % 10 == 9) memory.append(QJsonObject{{"cycle", i + 1}, {"Pss_KiB", pss()}});
+        }
+        result["navigation_level_transitions"] = successful;
+        result["navigation_page_index_matches"] = pageTransitions;
+        result["navigation_trace"] = trace;
+        result["navigation_pss_samples"] = memory;
+        frames->phase.store(-1);
+        QObject::disconnect(connection);
+        {
+            QMutexLocker lock(&frames->mutex);
+            result["observed_sidebar_render_frames"] = frames->total;
+            if (!frames->intervals.empty()) {
+                std::sort(frames->intervals.begin(), frames->intervals.end());
+                const auto index = static_cast<size_t>((frames->intervals.size() - 1) * 0.95);
+                result["sidebar_render_interval_p95_ms"] = frames->intervals[index];
+                result["sidebar_render_interval_samples"] = static_cast<int>(frames->intervals.size());
+            }
+        }
+        result["presentation_frame_p95"] = "NOT VERIFIED: afterRendering is not compositor presentation timing";
+        delete nav;
+    }
+    auto *sidebar = quick->rootContext()->contextProperty("systemsettings").value<QObject *>();
+    auto *model = sidebar ? qobject_cast<QAbstractItemModel *>(sidebar->property("searchModel").value<QObject *>()) : nullptr;
+    QQuickItem *search = nullptr;
+    for (auto *item : quick->rootObject()->findChildren<QQuickItem *>())
+        if (QByteArray(item->metaObject()->className()).startsWith("SearchField_")) { search = item; break; }
+    if (search && model) {
+        search->setProperty("text", "Fonts");
+        QTest::qWait(250);
+        result["native_search_fonts_rows"] = model->rowCount();
+        search->setProperty("text", "ro-no-such-module-8f5903");
+        QTest::qWait(250);
+        result["native_search_no_match_rows"] = model->rowCount();
+        search->setProperty("text", "");
+    } else {
+        result["native_search"] = "NOT VERIFIED: search object or model not located";
+    }
+    return result;
+}
+
+static void cards(QQuickItem *item, QJsonArray &result)
+{
+    if (!item) return;
+    if (item->property("radius").toDouble() == 12 && item->width() >= 300 && item->property("color").canConvert<QColor>())
+        result.append(QJsonObject{{"width", item->width()}, {"height", item->height()},
+                                  {"radius", 12}, {"color", item->property("color").value<QColor>().name()}});
+    for (auto *child : item->childItems()) cards(child, result);
+}
+
+static void observe()
+{
+    const QString output = qEnvironmentVariable("RO_REVIEW_OUTPUT");
+    if (output.isEmpty()) return;
+    QWidget *window = nullptr;
+    QQuickWidget *quick = nullptr;
+    for (auto *widget : QApplication::topLevelWidgets()) {
+        if (widget->isVisible() && widget->findChild<QQuickWidget *>()) {
+            window = widget;
+            quick = widget->findChild<QQuickWidget *>();
+            break;
+        }
+    }
+    if (!window || !quick) { qApp->exit(20); return; }
+    window->resize(1200, 850);
+    QTimer::singleShot(600, window, [window, quick, output] {
+        const bool saved = window->grab().save(output + ".png");
+        QJsonObject result{{"screenshot_saved", saved}, {"platform", QGuiApplication::platformName()},
+                           {"root_type", quick->rootObject() ? quick->rootObject()->metaObject()->className() : "null"},
+                           {"test_observer", true}, {"user_configuration_modified", false}, {"privileged_action_performed", false}};
+        if (quick->rootObject())
+            result["root_base_url"] = QQmlEngine::contextForObject(quick->rootObject())->baseUrl().toString();
+        QJsonArray cardGeometry;
+        for (auto *widget : window->findChildren<QQuickWidget *>()) cards(widget->rootObject(), cardGeometry);
+        result["card_geometry"] = cardGeometry;
+        if (qEnvironmentVariableIsSet("RO_REVIEW_ACTIONS")) {
+            result["temporary_config_save_test_performed"] = true;
+            const auto tested = actions(window, quick);
+            result["actions"] = tested;
+            bool passed = true;
+            for (const auto *key : {"real_fonts_backend_and_native_buttons", "apply_enabled_by_real_setting", "reset_reloads_setting", "apply_persisted_temporary_font", "defaults_restored_original", "third_level_deferred_before_use", "third_level_opens", "third_level_retained_after_back_forward"})
+                passed = passed && tested.value(key).toBool();
+            passed = passed && tested.value("navigation_level_transitions").toInt() == tested.value("requested_cycles").toInt()
+                && tested.value("navigation_page_index_matches").toInt() == tested.value("requested_cycles").toInt()
+                && tested.value("native_search_fonts_rows").toInt() > 0 && tested.value("native_search_no_match_rows").toInt(-1) == 0;
+            result["actions_verified"] = passed;
+        }
+        QFile file(output + ".json");
+        if (file.open(QIODevice::WriteOnly)) file.write(QJsonDocument(result).toJson());
+        qApp->exit(!saved ? 21 : (result.contains("actions_verified") && !result.value("actions_verified").toBool() ? 22 : 0));
+    });
+}
+
+static void startObserver() { QTimer::singleShot(2400, qApp, observe); }
+Q_COREAPP_STARTUP_FUNCTION(startObserver)

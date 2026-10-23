@@ -1,0 +1,1620 @@
+{
+  "recorded_utc": "2026-10-23T19:17:31.544728+00:00",
+  "base_commit": "4a0f33ad2b6689307dc3bc67e0ff937f0212b809",
+  "scope": "isolated review; legacy loader not enabled by installed launcher; no production approval",
+  "decisions": {
+    "source_ready": "NO",
+    "ro_repo_admission_ready": "NO / BLOCKED",
+    "full_ui_pass": "NOT GIVEN",
+    "new_attestation": "BLOCKED / NOT VERIFIED",
+    "fedora_update_visual_persistence": "BLOCKED: supported native interface not available in stock Fedora"
+  },
+  "baseline_full_compat_adjustments": [
+    "qInitResources/qCleanupResources symbol names mapped by compiler flags",
+    "Main.qml path corrected in temporary source copy; original visuals unchanged"
+  ],
+  "environment": {
+    "packages": "plasma-systemsettings-6.7.5-1.fc44.x86_64\nplasma-workspace-libs-6.7.5-1.fc44.x86_64\nplasma-desktop-6.7.5-1.fc44.x86_64\npowerdevil-6.7.5-3.fc44.x86_64\nplasma-pa-6.7.5-1.fc44.x86_64\nqt6-qtbase-6.11.2-3.fc44.x86_64\nqt6-qtdeclarative-6.11.2-2.fc44.x86_64\nkf6-kirigami-6.31.0-1.fc44.x86_64\nqqc2-breeze-style-6.7.5-1.fc44.x86_64\n",
+    "kernel": "7.2.11-200.fc44.x86_64",
+    "host_rpm_verification": {
+      "returncode": 0,
+      "output": "",
+      "binary_owner_uid": 0,
+      "binary_sha256": "5be16da62b00710e1daf03a0f3e489856ebdc9488e0b03c00bddd653e73c727e",
+      "context": "host verification outside sandbox UID mapping"
+    },
+    "host_ro_resource_directory_exists": false
+  },
+  "visual_source_sha256": {
+    "overrides/README.md": "2e040ca31fb9328a199d6f1b2a5c0ea0247405770dd70b3fd19d9977513f00db",
+    "overrides/qml/overrides.qrc": "5bb8772805eab9e7c97aba49ae528411300644526a65325b2a62ca295587159d",
+    "overrides/qml/systemsettings_loader.cpp": "b0381482b0567580fcf336ddea311911697fa3147b3f3dc18c73dba4ee45cc1d",
+    "overrides/theme/tabs.qss": "d08c4d20ce163ee83b901804bbaa5d52359161f4d918768c6c6022f6dbb02668",
+    "overrides/translations/kcm_landingpage.po": "4c68c50e56e25c327b490284906fef13237fdd1940aeb287157d8fdccec70a5d",
+    "overrides/translations/kcm_nighttime.po": "66e34476c5d47c08058363e6deebed2b4bfba41d27dd7820b07c763db7bcd20a",
+    "overrides/translations/kcmqtquicksettings.po": "050546e97753364d2286d6a6400b6b914bd3393d40875b6cce4ed69324e0ec31",
+    "overrides/translations/systemsettings.po": "c8ec8ef6477c1005a23dc2020f5c8d0e778f6dd3357eda1e01a11f57c96112aa",
+    "overrides/qml/components/ModernRadioButton.qml": "07d803e62cda234f208746fd0f80b7b445beec3f6a775b4ca1691694e9d088e7",
+    "overrides/qml/components/ModernSlider.qml": "c2b4bee9f7ba886cd15b8e223b51c92f42885e02efb52ea9a24eae4d2a2a5c21",
+    "overrides/qml/desktop/Button.qml": "3c23b66132997f633c16c28b9594e989511b409a86b0978fcf991b9b597f3473",
+    "overrides/qml/desktop/ComboBox.qml": "7cc4156c337a7b56cfed3430ba792bbd66d8201540dfee19fca3a9fb4a2ab7a5",
+    "overrides/qml/desktop/RadioButton.qml": "59f680004e8c4e358508f09a6487d3b38af4341a34901933648ac81b0d7555ab",
+    "overrides/qml/desktop/RadioDelegate.qml": "c38401d4840877353c49d2a8f67b5d0f45a38b49735bd5645f61a3eb68a10416",
+    "overrides/qml/desktop/Slider.qml": "74633aa4621f43e233c166c3cf0e8024ab894926d6b4e0b729c3faa1993d8500",
+    "overrides/qml/desktop/ToolButton.qml": "ea5e03d97ad8d7134ea285a3c4a1b598843823996a4e125bcff1b14f121fca50",
+    "overrides/qml/kcm_about-distro/main.qml": "d7bd4c40adabde7a4bc909e88090b4d47bc6f336b63f228d4f28a058f6baa2cc",
+    "overrides/qml/kcm_access/ActivationShortcuts.qml": "ae73c42e5e70320a2d9d03e913f0b6f795218b4dc1be056d9413f6cd2280631d",
+    "overrides/qml/kcm_access/Bell.qml": "cbc600adfc66ecb924a47f1eba31bc6c9191fbc42f3ab3919618482c7fa145f6",
+    "overrides/qml/kcm_access/ColorblindnessCorrection.qml": "9857093d77ad39b427c3349c3b47c475f066784bb16825ebb2c8350346eb2b25",
+    "overrides/qml/kcm_access/Invert.qml": "c0a2467872ae1ada1490f9bdb76633fbf90df83291e1615b90ab2421764c6955",
+    "overrides/qml/kcm_access/KeyboardFilters.qml": "6d9397fb044289b9493cdf186fc2907e4d8603bac136381a0d0534b9e3cce1bd",
+    "overrides/qml/kcm_access/ModifierKeys.qml": "13f55c7fea63f4dfaf6ba9ba06add1b06360ed12d05c58a7ff6d6bfbb55cda40",
+    "overrides/qml/kcm_access/MouseNavigation.qml": "ded173b5e5a80254a67fe3aa101a21ab7d8e7f10001c19115327a48970e32ebd",
+    "overrides/qml/kcm_access/ScreenReader.qml": "f255795265e5a8167598ad235ea935c7508a70f45747aa7824a736b9b64de0db",
+    "overrides/qml/kcm_access/ShakeCursor.qml": "372dcc88d10431986460c838be2deceaed17da07762d486309cb17c597ba6ecc",
+    "overrides/qml/kcm_access/ZoomMagnifier.qml": "87f089834fbaae932a8760a116983be9d13d125ace2f8dd0f3275e51b039f565",
+    "overrides/qml/kcm_access/main.qml": "2b88c2f9f8d0f5f2ecdd7a86741eaca3af97fc0511fcb6f5b02c88b698889407",
+    "overrides/qml/kcm_animations/AnimationCheckBox.qml": "287c266b8170b5481a4b75da6bf75debc5328e2ff9224b945b96858b7acb2546",
+    "overrides/qml/kcm_animations/AnimationComboBox.qml": "199008e21c59acd29e8fd030a8958d7bcbfded2bef19b4088a21a45abfb45312",
+    "overrides/qml/kcm_animations/main.qml": "7c72caf7e61c68cb11c36a476593cb428aa694dcbc9d6ad8e4d9c2bd14cff1c8",
+    "overrides/qml/kcm_componentchooser/main.qml": "0b3bc8384df3a980c74bfd72df1dc75f2c9e11b017cbcbb5fc9af46c855c7457",
+    "overrides/qml/kcm_fonts/FontWidget.qml": "51867118f5c8e9e177c83615150dca04f95b06c6eae9d2abc3a4ed3002acf8ed",
+    "overrides/qml/kcm_fonts/main.qml": "7f3b234db01c70d4a209c901c822e17e5201a1af9767ee0e38355d7f3d0314fe",
+    "overrides/qml/kcm_kscreen/OutputPanel.qml": "3fe293f8e9dd1f28149996279301934a2635e8152a862b444877965314002ddc",
+    "overrides/qml/kcm_kscreen/Panel.qml": "2811a06667c2b451458c2fdb576c3cf5949421b022250983b1a16d8ebfce33c5",
+    "overrides/qml/kcm_kscreen/main.qml": "68c081eac611d6835dbb6f929a321f364d70bd6dae9f51d3dea5f18e95574213",
+    "overrides/qml/kcm_mouse/main.qml": "ca7ee57a53f855228b5adfac9ec207f77d4daa7ddb8f0ff9680305b631fbc4ee",
+    "overrides/qml/kcm_notifications/main.qml": "cce35c65e47b2e4edd0528b5985f426f6e017ce0ad6e14de0f456e1a450dc070",
+    "overrides/qml/kcm_plasmalogin/main.qml": "7450dd806b07b1b7743b410bd3aa93a1c299159166153b9910c52c9402f9f190",
+    "overrides/qml/kcm_pulseaudio/DeviceListItem.qml": "53fa663d51c317a34b96dbc7cd390674613ca1c68ce6692ee0605e16e22cb8bc",
+    "overrides/qml/kcm_pulseaudio/StreamListItem.qml": "32b6ce6fb0b2eb9b9ad7becf704b38ef422ef0f747a3729c8e430b5dd8e8374c",
+    "overrides/qml/kcm_pulseaudio/main.qml": "ec8e7f131ef3a857e3f88a72352274492d8970e04c7c1402cf42f0e52d0d96fe",
+    "overrides/qml/kcm_updates/main.qml": "616337345fbbc152be965e7c991db963db2fa7002294f4b9e371e3d52ab421bf",
+    "overrides/qml/kcm_workspace/main.qml": "4320a6958007886d3469781cd0b769506708a4d7f0a4d8629939a1bcc6b0cf76",
+    "overrides/qml/landingpage/main.qml": "16d9ac6d9881eeffc914da652f9b46f417b1d6b8a46926305f66ffb4991e31b2",
+    "overrides/qml/layouts/FormLayout.qml": "5ef3958a12d30b797490b2e3e17a1570c6627d376cf02351bdb12495296ed6bd",
+    "overrides/qml/layouts/qmldir": "04a5197869dbe2a7ff02c9664e8598e4148bfa3b8341ecfcd9965dcb3d7cb706",
+    "overrides/qml/powerdevil/ProfileConfig.qml": "178cd850fe6be4285c1232343526807f06ee50c10f53898c0c7dffae2d5422e0",
+    "overrides/qml/powerdevil/main.qml": "11a3538425038dcccf0e6f7870eabc7ac210e4143616eff304c3c4f17729bc29",
+    "overrides/qml/systemsettings/CategoriesPage.qml": "c29a26859dfb6ca7778a7afe52f969f2de42fcecc4c374569cdcd38cea75b0ca",
+    "overrides/qml/systemsettings/CategoryItem.qml": "8b91335dff69da49d721bc5cb8dc141d8ec6a2b0f51b029231b5ac64a5989a38",
+    "overrides/qml/systemsettings/HamburgerMenuButton.qml": "b365f8da663f988996e30e60948f4c2d9fba4e06a863d40f4977ffed8bf98025",
+    "overrides/qml/systemsettings/Main.qml": "e6150ba12d41bb3159c88b82c9e23e8cf4809e1d9f54f4dfa4deb6149008da2b",
+    "overrides/qml/systemsettings/NavButton.qml": "e6eec430d3cee292ab69b472aba7c4bd350f138c862d1fc4a7e66b4979401873",
+    "overrides/qml/systemsettings/SideBarItem.qml": "ca565933597c89b8d583c61616d74eb2195c06deaf8894bff9c5e941a811ca7a",
+    "overrides/qml/systemsettings/SubCategoryPage.qml": "cde8213c7b8956dd318e53bf9e6efe646010f32846144a0aca264d52610d0028",
+    "overrides/qml/systemsettings/SubSubCategoryPage.qml": "81865a099e02b23ab91a8d5d020ee3870e5c1671b031e3cb6cc36836a57d04a2",
+    "overrides/qml/imports/org/kde/systemsettings/nav/SettingsNav.qml": "adcb1e5cd7c67112e46bcd2fb71840fbe0dc1f3aa168fe896df26bd0552d2eaa",
+    "overrides/qml/imports/org/kde/systemsettings/nav/qmldir": "e3e13707010544d77e46378f5d4b7df51aace4d94c660326ad54b8df880a2599",
+    "overrides/qml/imports/org/kde/kirigami/layouts/FormLayout.qml": "5ef3958a12d30b797490b2e3e17a1570c6627d376cf02351bdb12495296ed6bd",
+    "overrides/qml/imports/org/kde/kirigami/layouts/KirigamiLayouts.qmltypes": "4109339a90ecc1c113e36d60cb6b2e197ec265905186e2ba39ea933701d17260",
+    "overrides/qml/imports/org/kde/kirigami/layouts/kde-qmlmodule.version": "68b411c3af603c04cc3765b55c26145e55172fb770cb679338e87e1b5d06c48b",
+    "overrides/qml/imports/org/kde/kirigami/layouts/qmldir": "04a5197869dbe2a7ff02c9664e8598e4148bfa3b8341ecfcd9965dcb3d7cb706",
+    "overrides/qml/imports/org/kde/kirigami/layouts/private/ColumnViewSeparator.qml": "ad6a3f8be59d339ad01726416df1db95dc223d3142602701bc57c6ddbee488d5",
+    "overrides/qml/imports/org/kde/kirigami/layouts/private/KirigamiLayoutsPrivate.qmltypes": "a96c7bf5832767bdc9d91e2290a3920aec3abfbf2e3814bce38b49483f16f84a",
+    "overrides/qml/imports/org/kde/kirigami/layouts/private/kde-qmlmodule.version": "68b411c3af603c04cc3765b55c26145e55172fb770cb679338e87e1b5d06c48b",
+    "overrides/qml/imports/org/kde/kirigami/layouts/private/qmldir": "7ef5da9a35ca691fa6b3c8b0c9cf99950c64f7aee697799381ecdb43c517cb0b",
+    "overrides/qml/forms/private/cards/Form.qml": "98c132a432ccaa5d59d1b598437e73b82b43c1f9aa65b38e54b454eb295fabf1",
+    "overrides/qml/forms/private/cards/FormEntry.qml": "c414ecd703bcea39b826ffca43fc3ed87fd97ed414949e3e1f0d37f015ba4687",
+    "overrides/qml/forms/private/cards/FormGroup.qml": "b0386b4859ea5e3c7d7310c371edbc6aac4b54bf75f44efd209b0378c72fca4a",
+    "overrides/qml/forms/private/cards/FormSeparator.qml": "0cdc53a9fcb5a55f7d2984e7a0f528640f3eb0cfeb207facc5b7d774e19e98da",
+    "overrides/qml/forms/private/flat/Form.qml": "98c132a432ccaa5d59d1b598437e73b82b43c1f9aa65b38e54b454eb295fabf1",
+    "overrides/qml/forms/private/flat/FormEntry.qml": "c414ecd703bcea39b826ffca43fc3ed87fd97ed414949e3e1f0d37f015ba4687",
+    "overrides/qml/forms/private/flat/FormGroup.qml": "b0386b4859ea5e3c7d7310c371edbc6aac4b54bf75f44efd209b0378c72fca4a",
+    "overrides/qml/forms/private/flat/FormSeparator.qml": "0cdc53a9fcb5a55f7d2984e7a0f528640f3eb0cfeb207facc5b7d774e19e98da",
+    "overrides/qml/breeze/impl/ButtonBackground.qml": "162230f60e4e4b7d0a0bc1dec24ba789807f5e8bbf6d973175f10357baed43c8",
+    "overrides/qml/breeze/impl/ComboBoxBackground.qml": "a50ad91ba1155af7cbe1e7fc5bfa944710c854963098e20345a8db223a0ba9a9",
+    "overrides/qml/breeze/impl/Units.qml": "b3122857b5463d25e462a70344443f7f285d5bbeb0b734a8563b93a8007b2471",
+    "overrides/metadata/categories/settings-appearance-font.desktop": "5c14001ca70a1697e365d8aad853e149d65dab08d1b7892ede0daa106edb1852",
+    "overrides/metadata/categories/settings-appearance-themes.desktop": "70a66c220930794b24fd075433c61d0a7bdb7900399b3f867398368f639bea20",
+    "overrides/metadata/categories/settings-appearance.desktop": "da6d050e00c52311a589749f271eacdcb4716fd831b9f66c94dd364125c893bb",
+    "overrides/metadata/categories/settings-applications-defaults.desktop": "88cabfeb1dcf9f309004aa04322ad45af1b204ba881d527726eec51c35d72081",
+    "overrides/metadata/categories/settings-applications-permissions.desktop": "255966250b766f62b90507f504bea4f5b2d48b669de12a318f01caa33026ff88",
+    "overrides/metadata/categories/settings-applications.desktop": "03a403095878e523ab90d268a773b7a0c49e2b7fdc701d7b4aa8bfafb5865bb4",
+    "overrides/metadata/categories/settings-hardware-display.desktop": "a8a37e980f74019201a25cdaec947ccdf9a9b47f0e77c87f1963a1acf33c9d21",
+    "overrides/metadata/categories/settings-hardware-input-pointing-devices.desktop": "02ddbecc324c77c70ecd85720592bbf6c9d357aec06df543e08c05289e826da1",
+    "overrides/metadata/categories/settings-hardware-input-touchscreen.desktop": "d7f88a7c7c20756b5995186cf5b0f2e0b6bd64d973ad0614076119e27db4d550",
+    "overrides/metadata/categories/settings-hardware-input.desktop": "071b82069094d233e5ce2b9064396d612f6804bf40e40a55af11854c43000754",
+    "overrides/metadata/categories/settings-hardware-keyboard.desktop": "961a83d5d02d9adb00a9f00a8956a19d0c15a3da5a5e42e33935536f551b17b6",
+    "overrides/metadata/categories/settings-hardware-multimedia.desktop": "39ab2262e1d6b0b6098b10382781246285761c703c6f056ec3467d7a6d16f8b5",
+    "overrides/metadata/categories/settings-hardware-removable-storage.desktop": "62fc3def031db9876db2c0301b06052fcdb3f5edcafe8677fe6b50b2b785d635",
+    "overrides/metadata/categories/settings-hardware.desktop": "68a43ab2cc7f923669a6ac7731cccdd1a60698445721444a3892a8ed681f85df",
+    "overrides/metadata/categories/settings-network-networksettings.desktop": "d59be951e341ee65b3ade9db3fc4db694d2c2c5d2a10fad563d2f7d4b1be0dfc",
+    "overrides/metadata/categories/settings-network.desktop": "a99df73d7c5ff6423c86d14a2ffa3163b8871eaf5cda42f8598109baefb44326",
+    "overrides/metadata/categories/settings-personalization.desktop": "2ac73092c995a3958e962905e3a774a634262b22ba194b53eb1f725818a6cdb9",
+    "overrides/metadata/categories/settings-regionalsettings.desktop": "eb460e3098c9689ebdfab93b8bf57425a867559a912f29139ec77a659560d7c6",
+    "overrides/metadata/categories/settings-root-category.desktop": "8cd0e80e7eb5853572da05e297cfe9d824280c394403dd1b57d7dff899def563",
+    "overrides/metadata/categories/settings-security-privacy.desktop": "5903edd7f83737dbc67524536d92795a8fa63732181434dc15ae0db7e0476549",
+    "overrides/metadata/categories/settings-system-administration.desktop": "de98cca6fe3250cf2c5f28f08b46411fc19324aa483e50b5d45893daee0f4540",
+    "overrides/metadata/categories/settings-workspace-search.desktop": "e56743e1029593c435b1d328b455a0cd4f6f75d022800d10ac708f48861c1f87",
+    "overrides/metadata/categories/settings-workspace-session.desktop": "a6e14d5ccac673311a4cfc8bd85c67e7d4643cc05915f5621d2b2666569de419",
+    "overrides/metadata/categories/settings-workspace-windowmanagement.desktop": "763eb9ca752a7b5566964e294b35aa063093f8c8f14c050c942e2a683a19961d",
+    "overrides/metadata/categories/settings-workspace.desktop": "2284add1bcff0fdbaed879e00be31f39e4a19b2460703a072ea1b39a0cf1aef1"
+  },
+  "artifacts_sha256": {
+    ".work/ro-quality/final-rpmbuild/SRPMS/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.src.rpm": "1a549da1da38b554f2f8f4469dc41dabfc6213011718dbfe6187fafc2d09baed",
+    ".work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm": "93a529d1cb95d574da6cab63a978b5e256133ca58921a7605d0d28a7f689dae5",
+    ".work/ro-quality/improved-build/libsystemsettings_override.so": "6af3f6048e205880d3b3f89c36720dddbd0c6a2c7aac10e193c40316e68656f1",
+    ".work/ro-quality/improved-build/overrides.rcc": "cfbe344ad72920cba73e8541ae8dab70d62283bfbc16fb72828b69a305c68d92",
+    ".work/ro-quality/baseline-full-build/libsystemsettings_override.so": "151006ed39219d4bf2d938ce1a47e7e5a76b603708b5942835bd5b09f535de56",
+    ".work/ro-quality/observer-final.so": "4dde66aece16914ff78f3cc431b4798febf5e15aa3900f690959584b9bdca7ab"
+  },
+  "screenshots": {
+    "before-dark.png": "5d0ee21c2bef89868b5a658deb7d0fe31507bc74af0e4a41320c7317ba6247a8",
+    "baseline-full-light.png": "a8432e7553bc2b056c42f71c6a7e2cd7d3a128c2f37eb9509a06e36f2ca29b67",
+    "after-light.png": "c87bdf346138d46132b3b3c1984821ee524b0076f0678a4995c2920693e7a85c",
+    "after-dark.png": "efcaff3572bd4e62f4ad42e14748ca9695833e8ffd2bd1c4cf6880de6c16ca7f",
+    "large-font.png": "0f4da0959b3d418f13b6b20a71c2bb28755091849b3f79cfc4c84c5565b519e5",
+    "native-partial.png": "e304ac89482b539799081714749671cfa2689256a51525ee6e7cca218262c0c0"
+  },
+  "scale_captures": {
+    "rolight-1": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.2208495610029786,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "d36642356fe4944077df1cae3259966aaad62c698d0f2d9f2c2df9d8d7d8dd4e"
+    },
+    "rolight-1.25": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3210640359975514,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "b11951bbc37ce1ef172653a0c088c0ea72bce0b074a2afbd57b5d3031419e6ce"
+    },
+    "rolight-1.5": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.1707852090003144,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "a6d3d0611944e7c33dcf51ec289919a89b8fc4f3d5ed97a5a14623c3546c4cb6"
+    },
+    "rolight-2": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.4211381870009063,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "dac5a8d0bd6136b8ea594d3a6824b19287e6a569dc7b14b89cb463aa3d00403c"
+    },
+    "rodark-1": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.2205927790018904,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "29a0b8f4623e82f2755d4b98d98e48afdc6af94c8b402eb8513769340fa09b14"
+    },
+    "rodark-1.25": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.170756835999782,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "f07c4d5a5b783f7c63ddb36e4c6caba12c3cedd03c1842e42126d580aa753df7"
+    },
+    "rodark-1.5": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.370621125002799,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "b3f21522adfa3a85ba4d5daeac8563507a528106f478326f58a824dc98922399"
+    },
+    "rodark-2": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.371322852999583,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "b691e3f6f6cd4fb577dfd62f292bd608cc17bc776c0802d5e8d465af60d34f40"
+    }
+  },
+  "large_font": {
+    "card_geometry": [
+      {
+        "color": "#2b2d2f",
+        "height": 309,
+        "radius": 12,
+        "width": 720
+      },
+      {
+        "color": "#2b2d2f",
+        "height": 162,
+        "radius": 12,
+        "width": 720
+      }
+    ],
+    "platform": "wayland",
+    "privileged_action_performed": false,
+    "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+    "root_type": "Main_QMLTYPE_165",
+    "screenshot_saved": true,
+    "test_observer": true,
+    "user_configuration_modified": false
+  },
+  "actions": {
+    "actions": {
+      "apply_enabled_by_real_setting": true,
+      "apply_persisted_temporary_font": true,
+      "defaults_restored_original": true,
+      "native_search_fonts_rows": 4,
+      "native_search_no_match_rows": 0,
+      "navigation_level_transitions": 100,
+      "navigation_page_index_matches": 100,
+      "navigation_pss_samples": [
+        {
+          "Pss_KiB": 134291,
+          "cycle": 10
+        },
+        {
+          "Pss_KiB": 134431,
+          "cycle": 20
+        },
+        {
+          "Pss_KiB": 134571,
+          "cycle": 30
+        },
+        {
+          "Pss_KiB": 133591,
+          "cycle": 40
+        },
+        {
+          "Pss_KiB": 133599,
+          "cycle": 50
+        },
+        {
+          "Pss_KiB": 133599,
+          "cycle": 60
+        },
+        {
+          "Pss_KiB": 133599,
+          "cycle": 70
+        },
+        {
+          "Pss_KiB": 133603,
+          "cycle": 80
+        },
+        {
+          "Pss_KiB": 133603,
+          "cycle": 90
+        },
+        {
+          "Pss_KiB": 133603,
+          "cycle": 100
+        }
+      ],
+      "navigation_trace": [
+        {
+          "depth": 3,
+          "page_index": 0,
+          "requested": 0,
+          "singleton_level": 0
+        },
+        {
+          "depth": 3,
+          "page_index": 1,
+          "requested": 1,
+          "singleton_level": 1
+        },
+        {
+          "depth": 3,
+          "page_index": 0,
+          "requested": 0,
+          "singleton_level": 0
+        },
+        {
+          "depth": 3,
+          "page_index": 1,
+          "requested": 1,
+          "singleton_level": 1
+        },
+        {
+          "depth": 3,
+          "page_index": 0,
+          "requested": 0,
+          "singleton_level": 0
+        },
+        {
+          "depth": 3,
+          "page_index": 1,
+          "requested": 1,
+          "singleton_level": 1
+        }
+      ],
+      "observed_sidebar_render_frames": 1449,
+      "original_navigation_singleton_loaded": true,
+      "presentation_frame_p95": "NOT VERIFIED: afterRendering is not compositor presentation timing",
+      "real_fonts_backend_and_native_buttons": true,
+      "requested_cycles": 100,
+      "reset_reloads_setting": true,
+      "sidebar_render_interval_p95_ms": 22.283098001033068,
+      "sidebar_render_interval_samples": 1349,
+      "third_level_deferred_before_use": true,
+      "third_level_opens": true,
+      "third_level_retained_after_back_forward": true
+    },
+    "actions_verified": true,
+    "card_geometry": [
+      {
+        "color": "#2b2d2f",
+        "height": 309,
+        "radius": 12,
+        "width": 720
+      },
+      {
+        "color": "#2b2d2f",
+        "height": 162,
+        "radius": 12,
+        "width": 720
+      }
+    ],
+    "platform": "wayland",
+    "privileged_action_performed": false,
+    "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+    "root_type": "Main_QMLTYPE_165",
+    "screenshot_saved": true,
+    "temporary_config_save_test_performed": true,
+    "test_observer": true,
+    "user_configuration_modified": false
+  },
+  "performance": {
+    "baseline_full_compat": {
+      "runs": [
+        {
+          "run": 0,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.078019005999522,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 274775,
+          "samples": [
+            {
+              "Rss_KiB": 286028,
+              "Pss_KiB": 127742,
+              "cpu_ticks": 128,
+              "monotonic": 22617.79557629
+            },
+            {
+              "Rss_KiB": 286028,
+              "Pss_KiB": 127738,
+              "cpu_ticks": 128,
+              "monotonic": 22619.802212375
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 1,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.0773538169996755,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 274936,
+          "samples": [
+            {
+              "Rss_KiB": 286360,
+              "Pss_KiB": 128068,
+              "cpu_ticks": 125,
+              "monotonic": 22621.874014884
+            },
+            {
+              "Rss_KiB": 286360,
+              "Pss_KiB": 128068,
+              "cpu_ticks": 125,
+              "monotonic": 22623.880475369
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 2,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077240354999958,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275075,
+          "samples": [
+            {
+              "Rss_KiB": 286508,
+              "Pss_KiB": 127990,
+              "cpu_ticks": 125,
+              "monotonic": 22625.952846735
+            },
+            {
+              "Rss_KiB": 286508,
+              "Pss_KiB": 127990,
+              "cpu_ticks": 125,
+              "monotonic": 22627.959101624
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 3,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.076842488000693,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275227,
+          "samples": [
+            {
+              "Rss_KiB": 285652,
+              "Pss_KiB": 127639,
+              "cpu_ticks": 124,
+              "monotonic": 22630.030248753
+            },
+            {
+              "Rss_KiB": 285652,
+              "Pss_KiB": 127639,
+              "cpu_ticks": 124,
+              "monotonic": 22632.036505746
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 4,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.07749593400149,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275378,
+          "samples": [
+            {
+              "Rss_KiB": 286676,
+              "Pss_KiB": 128046,
+              "cpu_ticks": 122,
+              "monotonic": 22634.108447877
+            },
+            {
+              "Rss_KiB": 286676,
+              "Pss_KiB": 128046,
+              "cpu_ticks": 122,
+              "monotonic": 22636.114947966
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        }
+      ],
+      "median_Pss_KiB": 127990,
+      "median_Rss_KiB": 286360,
+      "median_idle_cpu_seconds_in_2s": 0.0
+    },
+    "improved": {
+      "runs": [
+        {
+          "run": 0,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077545055999508,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275533,
+          "samples": [
+            {
+              "Rss_KiB": 275280,
+              "Pss_KiB": 126478,
+              "cpu_ticks": 111,
+              "monotonic": 22638.246653422
+            },
+            {
+              "Rss_KiB": 275280,
+              "Pss_KiB": 126481,
+              "cpu_ticks": 111,
+              "monotonic": 22640.252930222
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 1,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.076957994999248,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275699,
+          "samples": [
+            {
+              "Rss_KiB": 275020,
+              "Pss_KiB": 126509,
+              "cpu_ticks": 116,
+              "monotonic": 22642.324875028
+            },
+            {
+              "Rss_KiB": 275020,
+              "Pss_KiB": 126509,
+              "cpu_ticks": 116,
+              "monotonic": 22644.331089932
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 2,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077659261001827,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275829,
+          "samples": [
+            {
+              "Rss_KiB": 275156,
+              "Pss_KiB": 126267,
+              "cpu_ticks": 113,
+              "monotonic": 22646.403551067
+            },
+            {
+              "Rss_KiB": 275156,
+              "Pss_KiB": 126267,
+              "cpu_ticks": 113,
+              "monotonic": 22648.409687684
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 3,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.0775978959973145,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 275982,
+          "samples": [
+            {
+              "Rss_KiB": 274768,
+              "Pss_KiB": 126301,
+              "cpu_ticks": 111,
+              "monotonic": 22650.483091287
+            },
+            {
+              "Rss_KiB": 274768,
+              "Pss_KiB": 126301,
+              "cpu_ticks": 111,
+              "monotonic": 22652.489090006
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 4,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077302019999479,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 276162,
+          "samples": [
+            {
+              "Rss_KiB": 275216,
+              "Pss_KiB": 126511,
+              "cpu_ticks": 114,
+              "monotonic": 22654.56129988
+            },
+            {
+              "Rss_KiB": 275216,
+              "Pss_KiB": 126511,
+              "cpu_ticks": 114,
+              "monotonic": 22656.56752352
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        }
+      ],
+      "median_Pss_KiB": 126481,
+      "median_Rss_KiB": 275156,
+      "median_idle_cpu_seconds_in_2s": 0.0
+    },
+    "stock": {
+      "runs": [
+        {
+          "run": 0,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.07827099899805,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 267121,
+          "samples": [
+            {
+              "Rss_KiB": 284204,
+              "Pss_KiB": 134816,
+              "cpu_ticks": 177,
+              "monotonic": 22091.33580083
+            },
+            {
+              "Rss_KiB": 284204,
+              "Pss_KiB": 134816,
+              "cpu_ticks": 177,
+              "monotonic": 22093.342899112
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 1,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.078249689002405,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 267539,
+          "samples": [
+            {
+              "Rss_KiB": 284104,
+              "Pss_KiB": 135143,
+              "cpu_ticks": 162,
+              "monotonic": 22095.41561779
+            },
+            {
+              "Rss_KiB": 284072,
+              "Pss_KiB": 135111,
+              "cpu_ticks": 162,
+              "monotonic": 22097.422191337
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 2,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077484512999945,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 267697,
+          "samples": [
+            {
+              "Rss_KiB": 284644,
+              "Pss_KiB": 135412,
+              "cpu_ticks": 164,
+              "monotonic": 22099.494076962
+            },
+            {
+              "Rss_KiB": 284644,
+              "Pss_KiB": 135412,
+              "cpu_ticks": 164,
+              "monotonic": 22101.500646121
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 3,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077729332002491,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 267843,
+          "samples": [
+            {
+              "Rss_KiB": 283808,
+              "Pss_KiB": 134699,
+              "cpu_ticks": 172,
+              "monotonic": 22103.57249664
+            },
+            {
+              "Rss_KiB": 283808,
+              "Pss_KiB": 134699,
+              "cpu_ticks": 172,
+              "monotonic": 22105.57913008
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 4,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077177918003144,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 268010,
+          "samples": [
+            {
+              "Rss_KiB": 284712,
+              "Pss_KiB": 135649,
+              "cpu_ticks": 162,
+              "monotonic": 22107.650489667
+            },
+            {
+              "Rss_KiB": 284712,
+              "Pss_KiB": 135649,
+              "cpu_ticks": 162,
+              "monotonic": 22109.656957746
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        }
+      ],
+      "median_Pss_KiB": 135111,
+      "median_Rss_KiB": 284204,
+      "median_idle_cpu_seconds_in_2s": 0.0
+    },
+    "baseline_as_observed": {
+      "runs": [
+        {
+          "run": 0,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.076956552999036,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 265595,
+          "samples": [
+            {
+              "Rss_KiB": 283724,
+              "Pss_KiB": 126125,
+              "cpu_ticks": 119,
+              "monotonic": 22050.42899127
+            },
+            {
+              "Rss_KiB": 283724,
+              "Pss_KiB": 126125,
+              "cpu_ticks": 119,
+              "monotonic": 22052.434899539
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 1,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077316557999438,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 265774,
+          "samples": [
+            {
+              "Rss_KiB": 284228,
+              "Pss_KiB": 126363,
+              "cpu_ticks": 118,
+              "monotonic": 22054.506337774
+            },
+            {
+              "Rss_KiB": 284228,
+              "Pss_KiB": 126363,
+              "cpu_ticks": 118,
+              "monotonic": 22056.513112599
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 2,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.078437690997816,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 265900,
+          "samples": [
+            {
+              "Rss_KiB": 284788,
+              "Pss_KiB": 126787,
+              "cpu_ticks": 118,
+              "monotonic": 22058.585662982
+            },
+            {
+              "Rss_KiB": 284788,
+              "Pss_KiB": 126787,
+              "cpu_ticks": 118,
+              "monotonic": 22060.592606704
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 3,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077806948000216,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 266051,
+          "samples": [
+            {
+              "Rss_KiB": 284028,
+              "Pss_KiB": 125997,
+              "cpu_ticks": 121,
+              "monotonic": 22062.665018345
+            },
+            {
+              "Rss_KiB": 284028,
+              "Pss_KiB": 125997,
+              "cpu_ticks": 121,
+              "monotonic": 22064.671321405
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        },
+        {
+          "run": 4,
+          "exit_code": 143,
+          "process_lifetime_seconds": 4.077715586998238,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "native_pid": 266203,
+          "samples": [
+            {
+              "Rss_KiB": 284908,
+              "Pss_KiB": 126500,
+              "cpu_ticks": 117,
+              "monotonic": 22066.744099545
+            },
+            {
+              "Rss_KiB": 284908,
+              "Pss_KiB": 126500,
+              "cpu_ticks": 117,
+              "monotonic": 22068.750018213
+            }
+          ],
+          "idle_cpu_seconds": 0.0,
+          "measured_process_includes_observer": false
+        }
+      ],
+      "median_Pss_KiB": 126363,
+      "median_Rss_KiB": 284228,
+      "median_idle_cpu_seconds_in_2s": 0.0
+    }
+  },
+  "rpm_transactions": {
+    "summary": {
+      "install_reinstall_remove": "PASS",
+      "fedora_binary_unchanged": true,
+      "fedora_binary_sha256": "5be16da62b00710e1daf03a0f3e489856ebdc9488e0b03c00bddd653e73c727e",
+      "separate_ro_resource_survived_fedora_reinstall": true,
+      "fedora_version_upgrade": "PASS: patched 6.6.4 replaced by Fedora stock 6.7.5",
+      "historical_full_runtime_stack": "NOT VERIFIED: transaction test uses current container libraries",
+      "visual_persistence_after_update": "NOT VERIFIED: file retention is not UI activation",
+      "production_release": false
+    },
+    "commands": [
+      {
+        "command": [
+          "bash",
+          "tests/test-build-rpm.sh"
+        ],
+        "returncode": 0,
+        "output": "==> Building ro-kde-systemsettings RPM and SRPM (version: 0.1.0)...\nsetting SOURCE_DATE_EPOCH=1792627200\nExecuting(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.CjJNW8\nExecuting(%prep): /bin/sh -e /var/tmp/rpm-tmp.oLy5Pk\n+ umask 022\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ rm -rf ro-kde-systemsettings-0.1.0\n+ /usr/lib/rpm/rpmuncompress -x /src/.work/ro-quality/final-rpmbuild/SOURCES/ro-kde-systemsettings-0.1.0.tar.gz\n+ STATUS=0\n+ '[' 0 -ne 0 ']'\n+ cd ro-kde-systemsettings-0.1.0\n+ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .\n+ RPM_EC=0\n++ jobs -p\n+ exit 0\nExecuting(%build): /bin/sh -e /var/tmp/rpm-tmp.P1PTy0\n+ umask 022\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '\n+ export CFLAGS\n+ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '\n+ export CXXFLAGS\n+ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '\n+ export FFLAGS\n+ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '\n+ export FCFLAGS\n+ VALAFLAGS=-g\n+ export VALAFLAGS\n+ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'\n+ export RUSTFLAGS\n+ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  '\n+ export LDFLAGS\n+ LT_SYS_LIBRARY_PATH=/usr/lib64:\n+ export LT_SYS_LIBRARY_PATH\n+ CC=gcc\n+ export CC\n+ CXX=g++\n+ export CXX\n+ cd ro-kde-systemsettings-0.1.0\n+ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '\n+ export CFLAGS\n+ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '\n+ export CXXFLAGS\n+ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '\n+ export FFLAGS\n+ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '\n+ export FCFLAGS\n+ VALAFLAGS=-g\n+ export VALAFLAGS\n+ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'\n+ export RUSTFLAGS\n+ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  '\n+ export LDFLAGS\n+ LT_SYS_LIBRARY_PATH=/usr/lib64:\n+ export LT_SYS_LIBRARY_PATH\n+ CC=gcc\n+ export CC\n+ CXX=g++\n+ export CXX\n+ /usr/bin/cmake -S . -B redhat-linux-build -G Ninja -DCMAKE_C_FLAGS_RELEASE:STRING=-DNDEBUG -DCMAKE_CXX_FLAGS_RELEASE:STRING=-DNDEBUG -DCMAKE_Fortran_FLAGS_RELEASE:STRING=-DNDEBUG -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON -DCMAKE_INSTALL_DO_STRIP:BOOL=OFF -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_INSTALL_FULL_SBINDIR:PATH=/usr/bin -DCMAKE_INSTALL_SBINDIR:PATH=bin -DINCLUDE_INSTALL_DIR:PATH=/usr/include -DLIB_INSTALL_DIR:PATH=/usr/lib64 -DSYSCONF_INSTALL_DIR:PATH=/etc -DSHARE_INSTALL_PREFIX:PATH=/usr/share -DLIB_SUFFIX=64 -DBUILD_SHARED_LIBS:BOOL=ON -DCMAKE_BUILD_TYPE=Release\n-- The CXX compiler identification is GNU 16.2.1\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/g++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE\n-- Performing Test HAVE_STDATOMIC\n-- Performing Test HAVE_STDATOMIC - Success\n-- Found WrapAtomic: TRUE\n-- Found OpenGL: /usr/lib64/libOpenGL.so\n-- Found WrapOpenGL: TRUE\n-- Found WrapVulkanHeaders: /usr/include\n-- Configuring done (1.0s)\n-- Generating done (0.0s)\nCMake Warning:\n  Manually-specified variables were not used by the project:\n\n    CMAKE_C_FLAGS_RELEASE\n    CMAKE_Fortran_FLAGS_RELEASE\n    CMAKE_INSTALL_DO_STRIP\n    CMAKE_VERBOSE_MAKEFILE\n    INCLUDE_INSTALL_DIR\n    LIB_INSTALL_DIR\n    LIB_SUFFIX\n    SHARE_INSTALL_PREFIX\n    SYSCONF_INSTALL_DIR\n\n\n-- Build files have been written to: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build\n+ /usr/bin/cmake --build redhat-linux-build -j16 --verbose\nChange Dir: '/src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build'\n\nRun Build Command(s): /usr/bin/ninja-build -v -j 16\n[1/9] cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build && /usr/bin/cmake -E make_directory /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES && /usr/bin/msgfmt /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/translations/kcmqtquicksettings.po -o /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES/kcmqtquicksettings.mo\n[2/9] cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build && /usr/bin/cmake -E make_directory /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES && /usr/bin/msgfmt /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/translations/kcm_landingpage.po -o /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES/kcm_landingpage.mo\n[3/9] cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build && /usr/bin/cmake -E make_directory /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES && /usr/bin/msgfmt /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/translations/kcm_nighttime.po -o /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES/kcm_nighttime.mo\n[4/9] cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build && /usr/bin/cmake -E make_directory /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES && /usr/bin/msgfmt /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/translations/systemsettings.po -o /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/locale/tr/LC_MESSAGES/systemsettings.mo\n[5/9] cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/qml && /usr/lib64/qt6/libexec/rcc -binary /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/qml/overrides.qrc -o /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/overrides.rcc\n[6/9] cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build && /usr/lib64/qt6/libexec/rcc --name overrides --output /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/qrc_overrides.cpp /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/qml/overrides.qrc\n[7/9] /usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_DEBUG -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKCONTROLS2_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -Dsystemsettings_override_EXPORTS -I/src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/qml -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtGui -isystem /usr/include/qt6/QtQuick -isystem /usr/include/qt6/QtQml -isystem /usr/include/qt6/QtQmlIntegration -isystem /usr/include/qt6/QtNetwork -isystem /usr/include/qt6/QtOpenGL -isystem /usr/include/qt6/QtQuickWidgets -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtQuickControls2 -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -DNDEBUG -std=gnu++17 -fPIC -MD -MT CMakeFiles/systemsettings_override.dir/qrc_overrides.cpp.o -MF CMakeFiles/systemsettings_override.dir/qrc_overrides.cpp.o.d -o CMakeFiles/systemsettings_override.dir/qrc_overrides.cpp.o -c /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/redhat-linux-build/qrc_overrides.cpp\n[8/9] /usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_DEBUG -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKCONTROLS2_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -Dsystemsettings_override_EXPORTS -I/src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/qml -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtGui -isystem /usr/include/qt6/QtQuick -isystem /usr/include/qt6/QtQml -isystem /usr/include/qt6/QtQmlIntegration -isystem /usr/include/qt6/QtNetwork -isystem /usr/include/qt6/QtOpenGL -isystem /usr/include/qt6/QtQuickWidgets -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtQuickControls2 -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -DNDEBUG -std=gnu++17 -fPIC -MD -MT CMakeFiles/systemsettings_override.dir/overrides/qml/systemsettings_loader.cpp.o -MF CMakeFiles/systemsettings_override.dir/overrides/qml/systemsettings_loader.cpp.o.d -o CMakeFiles/systemsettings_override.dir/overrides/qml/systemsettings_loader.cpp.o -c /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/overrides/qml/systemsettings_loader.cpp\n[9/9] : && /usr/bin/g++ -fPIC -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -DNDEBUG  -shared -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes -Wl,--dependency-file=CMakeFiles/systemsettings_override.dir/link.d -Wl,-soname,libsystemsettings_override.so -o libsystemsettings_override.so CMakeFiles/systemsettings_override.dir/overrides/qml/systemsettings_loader.cpp.o CMakeFiles/systemsettings_override.dir/qrc_overrides.cpp.o  /usr/lib64/libQt6QuickWidgets.so.6.11.2  /usr/lib64/libQt6Widgets.so.6.11.2  /usr/lib64/libQt6QuickControls2.so.6.11.2  -ldl  /usr/lib64/libQt6Quick.so.6.11.2  /usr/lib64/libQt6OpenGL.so.6.11.2  /usr/lib64/libQt6Gui.so.6.11.2  /usr/lib64/libGLX.so  /usr/lib64/libOpenGL.so  /usr/lib64/libQt6Qml.so.6.11.2  /usr/lib64/libQt6Network.so.6.11.2  /usr/lib64/libQt6Core.so.6.11.2 && :\n\n+ RPM_EC=0\n++ jobs -p\n+ exit 0\nExecuting(%install): /bin/sh -e /var/tmp/rpm-tmp.ozmHFd\n+ umask 022\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ '[' /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT '!=' / ']'\n+ rm -rf /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT\n++ dirname /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT\n+ mkdir -p /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ mkdir /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT\n+ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '\n+ export CFLAGS\n+ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '\n+ export CXXFLAGS\n+ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '\n+ export FFLAGS\n+ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '\n+ export FCFLAGS\n+ VALAFLAGS=-g\n+ export VALAFLAGS\n+ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'\n+ export RUSTFLAGS\n+ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  '\n+ export LDFLAGS\n+ LT_SYS_LIBRARY_PATH=/usr/lib64:\n+ export LT_SYS_LIBRARY_PATH\n+ CC=gcc\n+ export CC\n+ CXX=g++\n+ export CXX\n+ cd ro-kde-systemsettings-0.1.0\n+ DESTDIR=/src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT\n+ /usr/bin/cmake --install redhat-linux-build\n-- Install configuration: \"Release\"\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/libsystemsettings_override.so\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/overrides.rcc\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/tabs.qss\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/breeze\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/breeze/impl\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/breeze/impl/ButtonBackground.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/breeze/impl/ComboBoxBackground.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/breeze/impl/Units.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/components\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/components/ModernRadioButton.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/components/ModernSlider.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop/Button.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop/ComboBox.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop/RadioButton.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop/RadioDelegate.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop/Slider.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/desktop/ToolButton.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/cards\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/cards/Form.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/cards/FormEntry.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/cards/FormGroup.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/cards/FormSeparator.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/flat\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/flat/Form.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/flat/FormEntry.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/flat/FormGroup.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/forms/private/flat/FormSeparator.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/FormLayout.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/KirigamiLayouts.qmltypes\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/kde-qmlmodule.version\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/private\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/private/ColumnViewSeparator.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/private/KirigamiLayoutsPrivate.qmltypes\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/private/kde-qmlmodule.version\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/private/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/kirigami/layouts/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/systemsettings\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/systemsettings/nav\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/systemsettings/nav/SettingsNav.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/imports/org/kde/systemsettings/nav/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_about-distro\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_about-distro/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/ActivationShortcuts.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/Bell.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/ColorblindnessCorrection.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/Invert.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/KeyboardFilters.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/ModifierKeys.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/MouseNavigation.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/ScreenReader.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/ShakeCursor.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/ZoomMagnifier.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_access/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_animations\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_animations/AnimationCheckBox.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_animations/AnimationComboBox.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_animations/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_componentchooser\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_componentchooser/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_fonts\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_fonts/FontWidget.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_fonts/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_kscreen\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_kscreen/OutputPanel.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_kscreen/Panel.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_kscreen/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_mouse\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_mouse/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_notifications\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_notifications/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_plasmalogin\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_plasmalogin/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_pulseaudio\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_pulseaudio/DeviceListItem.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_pulseaudio/StreamListItem.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_pulseaudio/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_updates\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_updates/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_workspace\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/kcm_workspace/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/landingpage\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/landingpage/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/layouts\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/layouts/FormLayout.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/layouts/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/powerdevil\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/powerdevil/ProfileConfig.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/powerdevil/main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/CategoriesPage.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/CategoryItem.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/HamburgerMenuButton.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/NavButton.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/SideBarItem.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/SubCategoryPage.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/qml/systemsettings/SubSubCategoryPage.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/FormLayout.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/KirigamiLayouts.qmltypes\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/kde-qmlmodule.version\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/private\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/private/ColumnViewSeparator.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/private/KirigamiLayoutsPrivate.qmltypes\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/private/kde-qmlmodule.version\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/private/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/kirigami/layouts/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/systemsettings\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/systemsettings/nav\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/systemsettings/nav/SettingsNav.qml\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib64/ro-kde-systemsettings/qml/org/kde/systemsettings/nav/qmldir\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-appearance-font.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-appearance-themes.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-appearance.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-applications-defaults.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-applications-permissions.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-applications.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-display.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-input-pointing-devices.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-input-touchscreen.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-input.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-keyboard.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-multimedia.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware-removable-storage.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-hardware.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-network-networksettings.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-network.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-personalization.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-regionalsettings.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-root-category.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-security-privacy.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-system-administration.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-workspace-search.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-workspace-session.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-workspace-windowmanagement.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/systemsettings/categories/settings-workspace.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale/tr\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale/tr/LC_MESSAGES\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale/tr/LC_MESSAGES/kcmqtquicksettings.mo\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale/tr/LC_MESSAGES/systemsettings.mo\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale/tr/LC_MESSAGES/kcm_landingpage.mo\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/locale/tr/LC_MESSAGES/kcm_nighttime.mo\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/bin/ro-systemsettings\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/applications/ro-systemsettings.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/ro-kde-systemsettings/applications/systemsettings.desktop\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/lib/environment.d/50-ro-kde-systemsettings.conf\n-- Installing: /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/etc/profile.d/ro-kde-systemsettings.sh\n+ /usr/lib/rpm/check-buildroot\n+ /usr/lib/rpm/redhat/brp-ldconfig\n+ COMPRESS='gzip -9 -n'\n+ COMPRESS_EXT=.gz\n+ /usr/lib/rpm/brp-compress\n+ /usr/lib/rpm/brp-strip /usr/bin/strip\n+ /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump\n+ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip\n+ /usr/lib/rpm/check-rpaths\n+ /usr/lib/rpm/redhat/brp-mangle-shebangs\nmangling shebang in /usr/bin/ro-systemsettings from /usr/bin/env bash to #!/usr/bin/bash\n+ /usr/lib/rpm/brp-remove-la-files\n+ /usr/lib/rpm/redhat/brp-python-rpm-in-distinfo\n+ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16\n+ /usr/lib/rpm/redhat/brp-python-hardlink\n+ /usr/bin/add-det --brp -j16 /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT\nScanned 59 directories and 118 files,\n    processed 0 inodes,\n    0 modified (0 replaced + 0 rewritten),\n    0 unsupported format, 0 errors\n+ /usr/bin/linkdupes --brp /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr\nScanned 56 directories and 117 files,\n    considered 117 files, read 18 files, linked 9 files, 0 errors\n    sum of sizes of linked files: 28431 bytes\nReading /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/SPECPARTS/rpm-debuginfo.specpart\nProcessing files: ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64\nExecuting(%doc): /bin/sh -e /var/tmp/rpm-tmp.ax4hPB\n+ umask 022\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ cd ro-kde-systemsettings-0.1.0\n+ DOCDIR=/src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/doc/ro-kde-systemsettings\n+ export LC_ALL=C.UTF-8\n+ LC_ALL=C.UTF-8\n+ export DOCDIR\n+ /usr/bin/mkdir -p /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/doc/ro-kde-systemsettings\n+ cp -pr /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/README.md /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/doc/ro-kde-systemsettings\n+ RPM_EC=0\n++ jobs -p\n+ exit 0\nExecuting(%license): /bin/sh -e /var/tmp/rpm-tmp.SIWVOJ\n+ umask 022\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ cd ro-kde-systemsettings-0.1.0\n+ LICENSEDIR=/src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/licenses/ro-kde-systemsettings\n+ export LC_ALL=C.UTF-8\n+ LC_ALL=C.UTF-8\n+ export LICENSEDIR\n+ /usr/bin/mkdir -p /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/licenses/ro-kde-systemsettings\n+ cp -pr /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/ro-kde-systemsettings-0.1.0/LICENSE /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT/usr/share/licenses/ro-kde-systemsettings\n+ RPM_EC=0\n++ jobs -p\n+ exit 0\nProvides: application() application(ro-systemsettings.desktop) libsystemsettings_override.so()(64bit) ro-kde-systemsettings = 0.1.0-1.roasd1.fc44 ro-kde-systemsettings(x86-64) = 0.1.0-1.roasd1.fc44\nRequires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1\nRequires: /usr/bin/bash libQt6Core.so.6()(64bit) libQt6Core.so.6(Qt_6)(64bit) libQt6Core.so.6(Qt_6.11)(64bit) libQt6Gui.so.6()(64bit) libQt6Gui.so.6(Qt_6)(64bit) libQt6Qml.so.6()(64bit) libQt6Qml.so.6(Qt_6)(64bit) libQt6Quick.so.6()(64bit) libQt6Quick.so.6(Qt_6)(64bit) libQt6QuickWidgets.so.6()(64bit) libQt6QuickWidgets.so.6(Qt_6)(64bit) libQt6Widgets.so.6()(64bit) libQt6Widgets.so.6(Qt_6)(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.38)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_ABI_DT_RELR)(64bit) libgcc_s.so.1()(64bit) libgcc_s.so.1(GCC_3.0)(64bit) libgcc_s.so.1(GCC_3.3.1)(64bit) libstdc++.so.6()(64bit) libstdc++.so.6(CXXABI_1.3)(64bit) libstdc++.so.6(CXXABI_1.3.9)(64bit) libstdc++.so.6(GLIBCXX_3.4)(64bit) rtld(GNU_HASH)\nChecking for unpackaged file(s): /usr/lib/rpm/check-files /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build/BUILDROOT\nWrote: /src/.work/ro-quality/final-rpmbuild/SRPMS/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.src.rpm\nWrote: /src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm\nExecuting(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.lwRFLc\n+ umask 022\n+ cd /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ test -d /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ rm -rf /src/.work/ro-quality/final-rpmbuild/BUILD/ro-kde-systemsettings-0.1.0-build\n+ RPM_EC=0\n++ jobs -p\n+ exit 0\n==> Built RPMs successfully:\n-rw-r--r--. 1 root root 244K Oct 23 19:06 /src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm\n-rw-r--r--. 1 root root 226K Oct 23 19:06 /src/.work/ro-quality/final-rpmbuild/SRPMS/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.src.rpm\n"
+      },
+      {
+        "command": [
+          "bash",
+          "tests/test-smoke.sh",
+          "/src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "==> Running smoke tests for ro-kde-systemsettings...\n  [OK] Payload contains: /usr/bin/ro-systemsettings\n  [OK] Payload contains: /usr/lib64/ro-kde-systemsettings/libsystemsettings_override.so\n  [OK] Payload contains: /usr/share/ro-kde-systemsettings/overrides.rcc\n  [OK] Payload contains: /usr/share/ro-kde-systemsettings/tabs.qss\n  [OK] Payload contains: /usr/share/ro-kde-systemsettings/applications/systemsettings.desktop\n  [OK] Payload contains: /usr/share/applications/ro-systemsettings.desktop\n  [OK] Payload contains: /usr/lib/environment.d/50-ro-kde-systemsettings.conf\n  [OK] Payload contains: /etc/profile.d/ro-kde-systemsettings.sh\n  [OK] Payload contains 25 category desktop files\n  [OK] Payload contains 4 Turkish translation files\n==> Smoke test PASSED for /src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm!\n"
+      },
+      {
+        "command": [
+          "bash",
+          "tests/test-file-conflicts.sh",
+          "/src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "==> Checking file conflicts for /src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm...\n==> SUCCESS: No file conflicts detected with Fedora packages!\n"
+      },
+      {
+        "command": [
+          "dnf",
+          "--disablerepo=*",
+          "install",
+          "-y",
+          "/src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "Updating and loading repositories:\nRepositories loaded.\nPackage                Arch   Version               Repository        Size\nInstalling:\n ro-kde-systemsettings x86_64 0:0.1.0-1.roasd1.fc44 @commandline   1.1 MiB\n\nTransaction Summary:\n Installing:         1 package\n\nTotal size of inbound packages is 243 KiB. Need to download 0 B.\nAfter this operation, 1 MiB extra will be used (install 1 MiB, remove 0 B).\nRunning transaction\n[1/3] Verify package files              100% |   0.0   B/s |   1.0   B |  00m00s\n[2/3] Prepare transaction               100% |  12.0   B/s |   1.0   B |  00m00s\n[3/3] Installing ro-kde-systemsettings- 100% |   8.6 MiB/s |   1.2 MiB |  00m00s\nWarning: skipped OpenPGP checks for 1 package from repository: @commandline\nComplete!\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-V",
+          "plasma-systemsettings"
+        ],
+        "returncode": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "dnf",
+          "--disablerepo=*",
+          "reinstall",
+          "-y",
+          "/src/.work/ro-quality/final-rpmbuild/RPMS/x86_64/ro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "Updating and loading repositories:\nRepositories loaded.\nPackage                            Arch   Version               Repository        Size\nReinstalling:\n ro-kde-systemsettings             x86_64 0:0.1.0-1.roasd1.fc44 @commandline   1.1 MiB\n   replacing ro-kde-systemsettings x86_64 0:0.1.0-1.roasd1.fc44 @commandline   1.1 MiB\n\nTransaction Summary:\n Reinstalling:       1 package\n Replacing:          1 package\n\nTotal size of inbound packages is 243 KiB. Need to download 0 B.\nAfter this operation, 0 B extra will be used (install 1 MiB, remove 1 MiB).\nRunning transaction\n[1/4] Verify package files              100% |   0.0   B/s |   1.0   B |  00m00s\n[2/4] Prepare transaction               100% |  25.0   B/s |   2.0   B |  00m00s\n[3/4] Reinstalling ro-kde-systemsetting 100% |  23.0 MiB/s |   1.2 MiB |  00m00s\n[4/4] Removing ro-kde-systemsettings-0: 100% |   1.2 KiB/s | 171.0   B |  00m00s\nWarning: skipped OpenPGP checks for 1 package from repository: @commandline\nComplete!\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-V",
+          "ro-kde-systemsettings"
+        ],
+        "returncode": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "dnf",
+          "--disablerepo=*",
+          "downgrade",
+          "-y",
+          "/src/.work/native-prototype/rpmbuild-final-664/RPMS/x86_64/plasma-systemsettings-6.6.4-1.fc44.roasdproto1.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "Updating and loading repositories:\nRepositories loaded.\nPackage                            Arch   Version                    Repository        Size\nDowngrading:\n plasma-systemsettings             x86_64 0:6.6.4-1.fc44.roasdproto1 @commandline   1.3 MiB\n   replacing plasma-systemsettings x86_64 0:6.7.5-1.fc44             updates        1.3 MiB\n\nTransaction Summary:\n Replacing:          1 package\n Downgrading:        1 package\n\nTotal size of inbound packages is 442 KiB. Need to download 0 B.\nAfter this operation, 4 KiB will be freed (install 1 MiB, remove 1 MiB).\nRunning transaction\n[1/4] Verify package files              100% |   1.0 KiB/s |   1.0   B |  00m00s\n[2/4] Prepare transaction               100% |  14.0   B/s |   2.0   B |  00m00s\n[3/4] Downgrading plasma-systemsettings 100% |  41.4 MiB/s |   1.3 MiB |  00m00s\n[4/4] Removing plasma-systemsettings-0: 100% |   1.1 KiB/s | 181.0   B |  00m00s\nWarning: skipped OpenPGP checks for 1 package from repository: @commandline\nComplete!\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-q",
+          "plasma-systemsettings"
+        ],
+        "returncode": 0,
+        "output": "plasma-systemsettings-6.6.4-1.fc44.roasdproto1.x86_64\n"
+      },
+      {
+        "command": [
+          "dnf",
+          "--disablerepo=*",
+          "upgrade",
+          "-y",
+          "/src/.work/native-prototype/downloads/plasma-systemsettings-6.7.5-1.fc44.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "Updating and loading repositories:\nRepositories loaded.\nPackage                            Arch   Version                    Repository        Size\nUpgrading:\n plasma-systemsettings             x86_64 0:6.7.5-1.fc44             @commandline   1.3 MiB\n   replacing plasma-systemsettings x86_64 0:6.6.4-1.fc44.roasdproto1 @commandline   1.3 MiB\n\nTransaction Summary:\n Upgrading:          1 package\n Replacing:          1 package\n\nTotal size of inbound packages is 442 KiB. Need to download 0 B.\nAfter this operation, 4 KiB extra will be used (install 1 MiB, remove 1 MiB).\nRunning transaction\n[1/4] Verify package files              100% |   1.0 KiB/s |   1.0   B |  00m00s\n[2/4] Prepare transaction               100% |  14.0   B/s |   2.0   B |  00m00s\n[3/4] Upgrading plasma-systemsettings-0 100% |  32.4 MiB/s |   1.3 MiB |  00m00s\n[4/4] Removing plasma-systemsettings-0: 100% |   1.0 KiB/s | 181.0   B |  00m00s\nWarning: skipped OpenPGP checks for 1 package from repository: @commandline\nComplete!\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-q",
+          "plasma-systemsettings"
+        ],
+        "returncode": 0,
+        "output": "plasma-systemsettings-6.7.5-1.fc44.x86_64\n"
+      },
+      {
+        "command": [
+          "dnf",
+          "--disablerepo=*",
+          "reinstall",
+          "-y",
+          "/src/.work/native-prototype/downloads/plasma-systemsettings-6.7.5-1.fc44.x86_64.rpm"
+        ],
+        "returncode": 0,
+        "output": "Updating and loading repositories:\nRepositories loaded.\nPackage                            Arch   Version        Repository        Size\nReinstalling:\n plasma-systemsettings             x86_64 0:6.7.5-1.fc44 @commandline   1.3 MiB\n   replacing plasma-systemsettings x86_64 0:6.7.5-1.fc44 @commandline   1.3 MiB\n\nTransaction Summary:\n Reinstalling:       1 package\n Replacing:          1 package\n\nTotal size of inbound packages is 442 KiB. Need to download 0 B.\nAfter this operation, 0 B extra will be used (install 1 MiB, remove 1 MiB).\nRunning transaction\n[1/4] Verify package files              100% |   1.0 KiB/s |   1.0   B |  00m00s\n[2/4] Prepare transaction               100% |  13.0   B/s |   2.0   B |  00m00s\n[3/4] Reinstalling plasma-systemsetting 100% |  35.9 MiB/s |   1.3 MiB |  00m00s\n[4/4] Removing plasma-systemsettings-0: 100% |   1.1 KiB/s | 181.0   B |  00m00s\nWarning: skipped OpenPGP checks for 1 package from repository: @commandline\nComplete!\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-qf",
+          "/usr/bin/systemsettings",
+          "/usr/share/ro-kde-systemsettings/overrides.rcc"
+        ],
+        "returncode": 0,
+        "output": "plasma-systemsettings-6.7.5-1.fc44.x86_64\nro-kde-systemsettings-0.1.0-1.roasd1.fc44.x86_64\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-V",
+          "plasma-systemsettings",
+          "ro-kde-systemsettings"
+        ],
+        "returncode": 0,
+        "output": ""
+      },
+      {
+        "command": [
+          "bash",
+          "tests/test-upgrade-remove.sh"
+        ],
+        "returncode": 0,
+        "output": "==> Testing package removal and KDE preservation...\nPackage                Arch   Version               Repository        Size\nRemoving:\n ro-kde-systemsettings x86_64 0:0.1.0-1.roasd1.fc44 @commandline   1.1 MiB\n\nTransaction Summary:\n Removing:           1 package\n\nAfter this operation, 1 MiB will be freed (install 0 B, remove 1 MiB).\nRunning transaction\n[1/2] Prepare transaction               100% |  11.0   B/s |   1.0   B |  00m00s\n[2/2] Removing ro-kde-systemsettings-0: 100% |   1.5 KiB/s | 171.0   B |  00m00s\nComplete!\n  [OK] Fedora System Settings remains fully intact after removal.\n==> Removal test PASSED!\n"
+      },
+      {
+        "command": [
+          "rpm",
+          "-V",
+          "plasma-systemsettings"
+        ],
+        "returncode": 0,
+        "output": ""
+      }
+    ]
+  },
+  "source_applicability_only": [
+    {
+      "tag": "v6.5.6",
+      "runtime": "NOT VERIFIED",
+      "fedora_transaction": "NOT VERIFIED",
+      "commit": "a607af39704c6f54a99de634e38829160f884f5b",
+      "patch_applies": true,
+      "output": "checking file app/SidebarMode.cpp\nHunk #2 succeeded at 608 (offset 1 line).\n"
+    },
+    {
+      "tag": "v6.6.4",
+      "runtime": "NOT VERIFIED",
+      "fedora_transaction": "NOT VERIFIED",
+      "commit": "ea52432875ed537af49f55041fdc48aa212ad509",
+      "patch_applies": true,
+      "output": "checking file app/SidebarMode.cpp\nHunk #2 succeeded at 608 (offset 1 line).\n"
+    },
+    {
+      "tag": "v6.6.5",
+      "runtime": "NOT VERIFIED",
+      "fedora_transaction": "NOT VERIFIED",
+      "commit": "0944561eedafb1ffe2fde51105b31b5ba0c28d18",
+      "patch_applies": true,
+      "output": "checking file app/SidebarMode.cpp\nHunk #2 succeeded at 606 (offset -1 lines).\n"
+    },
+    {
+      "tag": "v6.7.5",
+      "runtime": "NOT VERIFIED",
+      "fedora_transaction": "NOT VERIFIED",
+      "commit": "d126c08d14a2a0f44a1758fd25e945ae099e34bb",
+      "patch_applies": true,
+      "output": "checking file app/SidebarMode.cpp\n"
+    },
+    {
+      "tag": "v6.8.1",
+      "runtime": "NOT VERIFIED",
+      "fedora_transaction": "NOT VERIFIED",
+      "commit": "aa7e496b3154c45f9399fee143fe6d8592000131",
+      "patch_applies": true,
+      "output": "checking file app/SidebarMode.cpp\nHunk #2 succeeded at 606 (offset -1 lines).\n"
+    }
+  ],
+  "kcm_opening_only": {
+    "kcm_workspace": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3208784220005327,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 97,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 144,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 205,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 97,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 124,
+              "radius": 12,
+              "width": 881
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_167",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=259547 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=259550 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=259550 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=259550 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=259550 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=259585 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=259550 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=259547 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259545]: [session uid=1000 pid=259545 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nA connection to the bus can't be made\n"
+    },
+    "kcm_mouse": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.170406790002744,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_167",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=259692 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=259696 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=259696 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=259696 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=259696 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=259731 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=259696 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=259692 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259689]: [session uid=1000 pid=259689 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nA connection to the bus can't be made\n"
+    },
+    "kcm_notifications": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3205821760020626,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 152,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 118,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 117,
+              "radius": 12,
+              "width": 881
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 71,
+              "radius": 12,
+              "width": 881
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_167",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=259850 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=259853 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=259853 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=259853 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=259853 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=259888 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=259853 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=259850 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[259848]: [session uid=1000 pid=259848 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nA connection to the bus can't be made\n"
+    },
+    "kcm_access": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.47099965599773,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 147,
+              "radius": 12,
+              "width": 857
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 243,
+              "radius": 12,
+              "width": 857
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 99,
+              "radius": 12,
+              "width": 857
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_167",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=260010 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=260013 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=260013 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=260013 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=260013 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=260048 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=260013 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.10' (uid=1000 pid=260084 comm=\"/usr/bin/python3 /usr/bin/orca --version\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activated service 'org.a11y.Bus' failed: Failed to execute program org.a11y.Bus: Permission denied\n\n(orca:260084): dbind-WARNING **: 21:53:26.294: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.Spawn.ExecFailed: Failed to execute program org.a11y.Bus: Permission denied\n\n(orca:260084): dbind-ERROR **: 21:53:26.294: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.12' (uid=1000 pid=260112 comm=\"/usr/bin/python3 /usr/bin/orca --version\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activated service 'org.a11y.Bus' failed: Failed to execute program org.a11y.Bus: Permission denied\n\n(orca:260112): dbind-WARNING **: 21:53:27.057: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.Spawn.ExecFailed: Failed to execute program org.a11y.Bus: Permission denied\n\n(orca:260112): dbind-ERROR **: 21:53:27.057: AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=260010 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260008]: [session uid=1000 pid=260008 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nA connection to the bus can't be made\n"
+    },
+    "kcm_powerdevilprofilesconfig": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.220104073996481,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#000000",
+              "height": 47,
+              "radius": 12,
+              "width": 885
+            },
+            {
+              "color": "#000000",
+              "height": 169,
+              "radius": 12,
+              "width": 885
+            },
+            {
+              "color": "#000000",
+              "height": 47,
+              "radius": 12,
+              "width": 885
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_167",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=260279 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=260282 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=260282 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=260282 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=260282 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=260318 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=260282 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=260279 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[260277]: [session uid=1000 pid=260277 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nA connection to the bus can't be made\n"
+    }
+  },
+  "audio_shutdown_comparison": {
+    "stock": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 134,
+          "process_lifetime_seconds": 4.0220854569997755,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_type": "Main_QMLTYPE_136",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=253423 comm=\"/usr/bin/systemsettings kcm_pulseaudio\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=253426 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=253426 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=253426 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=253426 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=253466 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=253426 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=253423 comm=\"/usr/bin/systemsettings kcm_pulseaudio\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253421]: [session uid=1000 pid=253421 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nKCrash: Application 'systemsettings' crashing... crashRecursionCounter = 2\nA connection to the bus can't be made\n"
+    },
+    "baseline": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 134,
+          "process_lifetime_seconds": 3.9229114219997427,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 98,
+              "radius": 12,
+              "width": 929
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_type": "Main_QMLTYPE_160",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] loader_constructor called for systemsettings\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=253701 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=253730 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=253730 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=253730 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=253730 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=253777 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=253730 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=253701 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\ndbus-daemon[253699]: [session uid=1000 pid=253699 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\n[OVERRIDE] registered /usr/share/ro-kde-systemsettings/overrides.rcc: 1\nKCrash: Application 'systemsettings' crashing... crashRecursionCounter = 2\nA connection to the bus can't be made\n"
+    },
+    "improved_intermediate": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 134,
+          "process_lifetime_seconds": 3.8718464379999205,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 98,
+              "radius": 12,
+              "width": 929
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_type": "Main_QMLTYPE_160",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=250352 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=250355 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=250355 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=250355 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=250355 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=250390 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=250355 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=250352 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[250350]: [session uid=1000 pid=250350 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nKCrash: Application 'systemsettings' crashing... crashRecursionCounter = 2\nA connection to the bus can't be made\n"
+    },
+    "delivered": {
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 134,
+          "process_lifetime_seconds": 3.9724494209986005,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 98,
+              "radius": 12,
+              "width": 893
+            }
+          ],
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "log": "dbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=1000 pid=280134 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=280137 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=1000 pid=280137 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=1000 pid=280137 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.1' (uid=1000 pid=280137 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.5' (uid=1000 pid=280177 comm=\"/usr/libexec/xdg-desktop-portal-gtk\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.1' (uid=1000 pid=280137 comm=\"/usr/libexec/xdg-desktop-portal\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.0' (uid=1000 pid=280134 comm=\"/usr/bin/systemsettings -stylesheet /usr/share/ro-\" label=\"unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023\")\ndbus-daemon[280132]: [session uid=1000 pid=280132 pidfd=5] Successfully activated service 'org.kde.ActivityManager'\nKCrash: Application 'systemsettings' crashing... crashRecursionCounter = 2\nA connection to the bus can't be made\n"
+    }
+  },
+  "qml_test_output": "********* Start testing of qmltestrunner *********\nConfig: Using QtTest library 6.11.2, Qt 6.11.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 16.2.1 20260819 (Red Hat 16.2.1-2)), fedora 44\nPASS   : qmltestrunner::RoPalette::initTestCase()\nPASS   : qmltestrunner::RoPalette::test_slider_disabled_and_geometry()\nPASS   : qmltestrunner::RoPalette::test_theme_switch_and_accent()\nPASS   : qmltestrunner::RoPalette::cleanupTestCase()\nTotals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 464ms\n********* Finished testing of qmltestrunner *********\n",
+  "not_verified": [
+    "cold startup and first presented frame latency",
+    "compositor presentation frame p95",
+    "direct count of idle continuous redraws",
+    "Polkit interactive approval/rejection",
+    "unsaved-change navigation dialog",
+    "full historical Fedora/KF/Qt runtime stacks",
+    "full session restart acceptance",
+    "all hardware/service functions and all control states",
+    "long daily-use session"
+  ],
+  "previous_evidence_preserved_at": "7b35b08:docs/evidence/native-prototype/results-2026-10-23.json",
+  "hashes_are_not_attestation": true,
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "README.md",
+    "docs/RO-UI-QUALITY-REPORT.md",
+    "docs/evidence/ro-ui-quality/after-dark.png",
+    "docs/evidence/ro-ui-quality/after-light.png",
+    "docs/evidence/ro-ui-quality/baseline-full-light.png",
+    "docs/evidence/ro-ui-quality/before-dark.png",
+    "docs/evidence/ro-ui-quality/large-font.png",
+    "docs/evidence/ro-ui-quality/native-partial.png",
+    "docs/evidence/ro-ui-quality/performance.md",
+    "docs/evidence/ro-ui-quality/results.json",
+    "overrides/qml/breeze/impl/ButtonBackground.qml",
+    "overrides/qml/components/ModernRadioButton.qml",
+    "overrides/qml/components/ModernSlider.qml",
+    "overrides/qml/desktop/Button.qml",
+    "overrides/qml/desktop/ComboBox.qml",
+    "overrides/qml/desktop/RadioButton.qml",
+    "overrides/qml/desktop/RadioDelegate.qml",
+    "overrides/qml/desktop/Slider.qml",
+    "overrides/qml/desktop/ToolButton.qml",
+    "overrides/qml/forms/private/cards/FormEntry.qml",
+    "overrides/qml/forms/private/flat/FormEntry.qml",
+    "overrides/qml/kcm_about-distro/main.qml",
+    "overrides/qml/kcm_access/ActivationShortcuts.qml",
+    "overrides/qml/kcm_access/Bell.qml",
+    "overrides/qml/kcm_access/ColorblindnessCorrection.qml",
+    "overrides/qml/kcm_access/Invert.qml",
+    "overrides/qml/kcm_access/KeyboardFilters.qml",
+    "overrides/qml/kcm_access/ModifierKeys.qml",
+    "overrides/qml/kcm_access/MouseNavigation.qml",
+    "overrides/qml/kcm_access/ScreenReader.qml",
+    "overrides/qml/kcm_access/ShakeCursor.qml",
+    "overrides/qml/kcm_access/ZoomMagnifier.qml",
+    "overrides/qml/kcm_access/main.qml",
+    "overrides/qml/kcm_animations/main.qml",
+    "overrides/qml/kcm_componentchooser/main.qml",
+    "overrides/qml/kcm_fonts/main.qml",
+    "overrides/qml/kcm_kscreen/OutputPanel.qml",
+    "overrides/qml/kcm_kscreen/Panel.qml",
+    "overrides/qml/kcm_mouse/main.qml",
+    "overrides/qml/kcm_notifications/main.qml",
+    "overrides/qml/kcm_plasmalogin/main.qml",
+    "overrides/qml/kcm_pulseaudio/DeviceListItem.qml",
+    "overrides/qml/kcm_pulseaudio/StreamListItem.qml",
+    "overrides/qml/kcm_pulseaudio/main.qml",
+    "overrides/qml/kcm_updates/main.qml",
+    "overrides/qml/kcm_workspace/main.qml",
+    "overrides/qml/landingpage/main.qml",
+    "overrides/qml/powerdevil/ProfileConfig.qml",
+    "overrides/qml/systemsettings/NavButton.qml",
+    "overrides/qml/systemsettings/SideBarItem.qml",
+    "overrides/qml/systemsettings_loader.cpp",
+    "overrides/theme/tabs.qss",
+    "prototypes/native-bridge/README.md",
+    "prototypes/native-bridge/sidebar-selector.patch",
+    "scripts/review-native-visuals.py",
+    "tests/qml/tst_palette.qml",
+    "tests/quality-observer.cpp",
+    "tests/quality-rpm-transactions.py",
+    "tests/test-native-selector.py",
+    "tests/test-visual-contract.py"
+  ]
+}
