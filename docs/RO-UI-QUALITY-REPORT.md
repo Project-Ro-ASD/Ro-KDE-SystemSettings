@@ -33,7 +33,9 @@ kanıtları yeni release doğrulaması yerine kullanılmadı.
   derlenmiş sidebar çocuklarının çalışmasını tek başına engellemiyordu.
   Dosya yolu düzeltildi; testler gerçek QML kaynak URL'sini de kaydeder.
   Önceki “tam görünüm” ifadesi bu eksikliği kapsamıyordu.
-- Tek sütun `ColumnView.SingleColumn` ile açıkça seçildi. Doğrudan KCM
+- Tek sütun, sidebar genişliğine bağlı `FixedColumns` ile korunur. İlk
+  `SingleColumn` ayarı yeni geri/arama etkileşim testinde eski sayfaya kayma
+  yarattığı için 2026-10-24'te değiştirildi; geometri değiştirilmedi. Doğrudan KCM
   açılışında navigasyon seviyesi gerçek sayfayla eşitlenir; ileri/geri geçişi
   klavye odağını hedef sayfaya taşır.
 - Üçüncü seviye erişilebilirlik navigasyonu ilk kullanımda yüklenir ve sonra
@@ -86,6 +88,11 @@ anlamına gelmez. Oturumun yeniden başlaması sonrası kabul tamamlanmadı.
 
 ## Performans kanıtının yorumu
 
+**Sürüm sınırı:** aşağıdaki beş tekrar ölçümü 2026-10-24 `FixedColumns`
+düzeltmesinden öncedir. Yeni düzen için performans kabulü ayrıca yapılmalıdır.
+Yeni gözlemcili 100 geçişte PSS 136917 → 137317 KiB (+400 KiB) gözlendi;
+bu kısa artış sınırsız sızıntı olarak yorumlanmaz ve kararlı bellek PASS sayılmaz.
+
 PSS/RSS ve iki saniyelik boşta CPU, aynı host Wayland ortamında beşer kez
 **gözlemci yüklemeden** native uygulama PID'sinden alındı. Bunlar kısa sıcak
 açılış gözlemleridir; peak RSS, soğuk açılış veya bütün masaüstü ölçümü değildir.
@@ -109,6 +116,12 @@ yalnız ilk erişime kadar ertelenir.
 Adım adım çözüm sırası ve kapanış ölçütleri
 [kalan işler kaydındadır](REMAINING-WORK.md).
 
+**2026-10-24 ek doğrulama:** stock ve Ro'da Fonts kaydedilmemiş değişiklikleri,
+normal pencere kapatma ve aramadan gerçek fare/klavye seçimi üzerinden
+Uygula/Vazgeç/İptal ile **18/18 PASS**. Testin yakaladığı sidebar arama sayfasının
+geri kayması, public `ColumnView.FixedColumns` ayarıyla düzeltildi.
+[Ayrıntılar ve kapsam sınırı](UNSAVED-CHANGES-TEST.md).
+
 - Ses KCM'i önceki gözlemcinin doğrudan `qApp->exit()` yolunda 134 ile çıktı.
   Yeni GDB karşılaştırmasında stock ve Ro aynı `PulseAudioQt::Context`
   statik temizliği → QML Loader → QQuickPane → QPixmap SIGABRT zincirini
@@ -123,8 +136,8 @@ Adım adım çözüm sırası ve kapanış ölçütleri
 - Mouse geçici oturumunda “No pointing devices found” gösterir. Powerdevil ve
   ses gibi oturum servislerine bağımlı sayfaların açılması donanım işlevi PASS
   değildir. Yeni testler hostun kullanıcı D-Bus'unu paylaşmaz.
-- Gerçek Polkit parola/onay/reddetme, kaydedilmemiş ayarla modül değiştirme
-  diyaloğu, bütün kontrollerin aktif/pasif/hover/focus durumları, ekran okuyucu,
+- Gerçek Polkit parola/onay/reddetme, kategori seçimiyle ve ileri/geriyle bütün
+  kaydedilmemiş ayar yolları, bütün kontrollerin aktif/pasif/hover/focus durumları, ekran okuyucu,
   uzun günlük kullanım ve oturum yeniden başlatma **NOT VERIFIED**.
 - PSS kısa ölçümü ve sınırlı render izleme, “animasyon takılmaz” garantisi
   oluşturmaz. Genel **FULL UI PASS / DAILY USE PASS verilmedi**.

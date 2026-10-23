@@ -20,6 +20,9 @@ p.add_argument('--loader', type=Path)
 p.add_argument('--observer', type=Path)
 p.add_argument('--measure', action='store_true', help='uninstrumented native PID memory and idle CPU; no screenshots')
 p.add_argument('--actions', action='store_true', help='test native Fonts save/reset/defaults and 100 navigation transitions in temporary HOME')
+p.add_argument('--unsaved-route', choices=('close', 'search'), help='exercise native unsaved-changes resolution in temporary HOME')
+p.add_argument('--unsaved-choice', choices=('apply', 'discard', 'cancel'))
+p.add_argument('--unsaved-activation', choices=('pointer', 'keyboard'), default='pointer')
 p.add_argument('--cycles', type=int, default=100)
 p.add_argument('--scheme', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
@@ -36,6 +39,10 @@ if a.native_shell and a.loader:
     p.error('native prototype must be tested WITHOUT the legacy loader')
 if a.measure and a.actions:
     p.error('measurement and instrumented actions must be separate runs')
+if bool(a.unsaved_route) != bool(a.unsaved_choice):
+    p.error('--unsaved-route and --unsaved-choice must be used together')
+if a.unsaved_route and (a.measure or a.actions or a.module != 'kcm_fonts'):
+    p.error('unsaved tests require kcm_fonts and cannot combine actions or measurement')
 if not 1 <= a.cycles <= 100 or a.runs < 1:
     p.error('cycles must be 1..100 and runs must be positive')
 out = a.output.resolve()
@@ -72,6 +79,10 @@ for run in range(a.runs):
     if a.actions:
         env['RO_REVIEW_ACTIONS'] = '1'
         env['RO_REVIEW_CYCLES'] = str(a.cycles)
+    if a.unsaved_route:
+        env['RO_REVIEW_UNSAVED_ROUTE'] = a.unsaved_route
+        env['RO_REVIEW_UNSAVED_CHOICE'] = a.unsaved_choice
+        env['RO_REVIEW_UNSAVED_ACTIVATION'] = a.unsaved_activation
     if a.native_shell:
         env['RO_SYSTEMSETTINGS_SKIN'] = '1'
         env['QML_IMPORT_PATH'] = str(a.stage.resolve() / 'usr/lib64/ro-kde-systemsettings/qml')

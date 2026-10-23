@@ -1,0 +1,3204 @@
+{
+  "date": "2026-10-24",
+  "baseline_expected_failure": {
+    "source_base": "1ffbb7506a3085488ad2f0af813163f1eca8bb04",
+    "scope": "Wayland; private D-Bus; temporary HOME; original KDE binary and Fonts backend",
+    "files_sha256": {
+      "tests/quality-observer.cpp": "90e6335709a6d274dc9a35292275c2b1542f5f69cf1fc0cd88a4b02f4fef7055",
+      "tests/quality-unsaved.h": "76423bc372a930d8ead1f45b3e043fe5e34fd038b9be022f0fdab66b32b9bf99",
+      "tests/run-unsaved-matrix.py": "9b76c0b3f925e427fcc90e6ed53ed6971f669a24631e5fb7142731e7ecf7743c",
+      "scripts/review-native-visuals.py": "3ad2fcd082fec2fc83c2db53ce8a04a1f44437705ab5514e181547551afda57a"
+    },
+    "observer_binary_sha256": "dead040d947c0b0c7d99483570fe12dda8baa1fa5e6722ed84166963836e0cc1",
+    "review_loader_sha256": "6af3f6048e205880d3b3f89c36720dddbd0c6a2c7aac10e193c40316e68656f1",
+    "packages": [
+      "plasma-systemsettings-6.7.5-1.fc44.x86_64",
+      "plasma-pa-6.7.5-1.fc44.x86_64",
+      "pulseaudio-qt-qt6-1.8.1-1.fc44.x86_64",
+      "qt6-qtbase-6.11.2-3.fc44.x86_64",
+      "qt6-qtdeclarative-6.11.2-2.fc44.x86_64"
+    ],
+    "cases": [
+      {
+        "name": "stock-close-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-close-cancel-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.770851840999967,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "pending_font_retained": true,
+            "request_returned_true": false,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-close-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-close-discard-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.720675079001012,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-close-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-close-apply-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.670303581000553,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-search-cancel-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.222959835000438,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "pending_font_retained": true,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": 115.29817843437195,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98692690581083,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_58_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-cancel-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-search-cancel-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "keyboard"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 4.923011892999057,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "pending_font_retained": true,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": 115.43010818958282,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98877628147602,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_83_QML_134",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-search-discard-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.473563861000002,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": 115.38997185230255,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98769621178508,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_72_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-discard-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-search-discard-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "keyboard"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.274000731998967,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": 115.30329144001007,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98726032301784,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_94_QML_134",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-search-apply-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.525290657000369,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "back_button_found": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": 115.30323910713196,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.9864576794207,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_101_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-apply-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/stock-search-apply-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "keyboard"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.324033202999999,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "back_button_found": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": 115.27350413799286,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.9867156520486,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_51_QML_117",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-close-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-close-cancel-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.920674389000851,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "pending_font_retained": true,
+            "request_returned_true": false,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-close-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-close-discard-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.7196924020008737,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-close-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-close-apply-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.620557006999661,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-search-cancel-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 1,
+        "passed": false,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 24,
+            "process_lifetime_seconds": 4.421157216000211,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "back_button_found": true,
+            "choice": "cancel",
+            "dirty_before_action": true,
+            "error": "Visible Notifications delegate not found",
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": -137,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_display": "Notifications",
+            "verified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-cancel-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-search-cancel-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "keyboard",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 1,
+        "passed": false,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 24,
+            "process_lifetime_seconds": 4.3222443599988765,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "back_button_found": true,
+            "choice": "cancel",
+            "dirty_before_action": true,
+            "error": "Visible Notifications delegate not found",
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": -137,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_display": "Notifications",
+            "verified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-search-discard-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 1,
+        "passed": false,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 24,
+            "process_lifetime_seconds": 4.372413998000411,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "back_button_found": true,
+            "choice": "discard",
+            "dirty_before_action": true,
+            "error": "Visible Notifications delegate not found",
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": -137,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_display": "Notifications",
+            "verified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-discard-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-search-discard-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "keyboard",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 1,
+        "passed": false,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 24,
+            "process_lifetime_seconds": 4.37262515600014,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "back_button_found": true,
+            "choice": "discard",
+            "dirty_before_action": true,
+            "error": "Visible Notifications delegate not found",
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": -137,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_display": "Notifications",
+            "verified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-search-apply-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 1,
+        "passed": false,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 24,
+            "process_lifetime_seconds": 4.371942351999678,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "back_button_found": true,
+            "choice": "apply",
+            "dirty_before_action": true,
+            "error": "Visible Notifications delegate not found",
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": -137,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_display": "Notifications",
+            "verified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-apply-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-real-page.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/real-page-matrix/ro-search-apply-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "keyboard",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/ro-quality/improved-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 1,
+        "passed": false,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 24,
+            "process_lifetime_seconds": 4.372287590000269,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "back_button_found": true,
+            "choice": "apply",
+            "dirty_before_action": true,
+            "error": "Visible Notifications delegate not found",
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_x": -137,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_before_search": 0,
+            "target_display": "Notifications",
+            "verified": false
+          }
+        ],
+        "stderr": ""
+      }
+    ],
+    "not_verified": [
+      "real-session services/hardware",
+      "Polkit",
+      "category selection",
+      "all KCMs",
+      "all scale/theme combinations",
+      "new release attestation"
+    ]
+  },
+  "fixed": {
+    "source_base": "1ffbb7506a3085488ad2f0af813163f1eca8bb04",
+    "scope": "Wayland; private D-Bus; temporary HOME; original KDE binary and Fonts backend",
+    "files_sha256": {
+      "tests/quality-observer.cpp": "d8fa6808d74808b2a92b87bac8122eea843f8ff4d3c78b774f7b406914743adc",
+      "tests/quality-unsaved.h": "048d0e4e2c836de356b6a28f7566435378afa6bbe08addbae9c20bb96e4124a3",
+      "tests/run-unsaved-matrix.py": "63bbc1a3a448642a185ad100281d55ae3f89be4fbe7b3b623b6a322c6cc2b109",
+      "scripts/review-native-visuals.py": "3ad2fcd082fec2fc83c2db53ce8a04a1f44437705ab5514e181547551afda57a",
+      "overrides/qml/systemsettings/SideBarItem.qml": "eab2adbb93b9e7f17b28728ccb843e1e4b5783f15d8f24b7b132b491e9a64174"
+    },
+    "observer_binary_sha256": "a9fae3e02aac5964dc6dabae4a283ce517cd5e16eb7bf4f2c28270cbbe47a98c",
+    "review_loader_sha256": "2d2d0d63b594e4d553f444d45cffee302c72d4da5371b9aea58ed9bc9ed9df41",
+    "packages": [
+      "plasma-systemsettings-6.7.5-1.fc44.x86_64",
+      "plasma-pa-6.7.5-1.fc44.x86_64",
+      "pulseaudio-qt-qt6-1.8.1-1.fc44.x86_64",
+      "qt6-qtbase-6.11.2-3.fc44.x86_64",
+      "qt6-qtdeclarative-6.11.2-2.fc44.x86_64"
+    ],
+    "cases": [
+      {
+        "name": "stock-close-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-close-cancel-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.871086491999449,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "pending_font_retained": true,
+            "request_returned_true": false,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-close-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-close-discard-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.7201464129993838,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-close-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-close-apply-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.8703996269996424,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-search-cancel-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.223346790000505,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "column_content_x": 2.7083818698170603,
+            "column_moving": true,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": true,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 115.60665678977966,
+            "search_center_x": 115.2777647972107,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98596255853772,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_63_QML_134",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-cancel-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-search-cancel-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "keyboard"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 4.872800021999865,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "column_content_x": 2.5836109114993064,
+            "column_moving": true,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": true,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 115.59852278232574,
+            "search_center_x": 115.31103694438934,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98584404587746,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_101_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-search-discard-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.524319228999957,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "column_content_x": 3.050574317250465,
+            "column_moving": true,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 115.59852278232574,
+            "search_center_x": 115.18651342391968,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.99677618127316,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_81_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-discard-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-search-discard-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "keyboard"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.272849936998682,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "column_content_x": 2.7082346805329394,
+            "column_moving": true,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 115.61465120315552,
+            "search_center_x": 115.27780401706696,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98596331849694,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_67_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-search-apply-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.524085348999506,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "column_content_x": 2.7535725813483225,
+            "column_moving": true,
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 115.59852278232574,
+            "search_center_x": 115.26571416854858,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.9857283346355,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_75_QML_117",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "stock-search-apply-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/stock-search-apply-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "keyboard"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.323926985000071,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "column_content_x": 2.7312472267982457,
+            "column_moving": true,
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 115.59852278232574,
+            "search_center_x": 115.27166748046875,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Push Services",
+              "Notifications",
+              "Power Management"
+            ],
+            "search_result_rows": 3,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 134.98584404587746,
+            "target_center_y": 168,
+            "target_class": "CategoryItem_QMLTYPE_76_QML_114",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-close-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-close-cancel-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.871514495000156,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "pending_font_retained": true,
+            "request_returned_true": false,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-close-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-close-discard-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.5704626489987277,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-close-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-close-apply-pointer",
+          "--unsaved-route",
+          "close",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.7711436249992403,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "close",
+            "verified": true,
+            "window_title": "",
+            "window_visible": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-cancel-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-search-cancel-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.173332722999476,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "column_content_x": 0,
+            "column_moving": false,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": true,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 167.69960153102875,
+            "search_center_x": 169,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 153,
+            "target_center_y": 165,
+            "target_class": "CategoryItem_QMLTYPE_111_QML_142",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-cancel-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-search-cancel-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "cancel",
+          "--unsaved-activation",
+          "keyboard",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.023395688000164,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "cancel",
+            "column_content_x": 0,
+            "column_moving": false,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": true,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": true,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 167.78097820281982,
+            "search_center_x": 169,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 153,
+            "target_center_y": 165,
+            "target_class": "CategoryItem_QMLTYPE_116_QML_142",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Fonts [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-discard-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-search-discard-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.523933923999721,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "column_content_x": 0,
+            "column_moving": false,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 167.72719848155975,
+            "search_center_x": 169,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 153,
+            "target_center_y": 165,
+            "target_class": "CategoryItem_QMLTYPE_65_QML_145",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-discard-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-search-discard-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "discard",
+          "--unsaved-activation",
+          "keyboard",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.172803235998799,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": false,
+            "choice": "discard",
+            "column_content_x": 0,
+            "column_moving": false,
+            "config_bytes_unchanged": true,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              },
+              {
+                "role": 6,
+                "text": "&Discard"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 167.64295196533203,
+            "search_center_x": 169,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 153,
+            "target_center_y": 165,
+            "target_class": "CategoryItem_QMLTYPE_44_QML_142",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-apply-pointer",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-search-apply-pointer",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "pointer",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.574350439001137,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "pointer",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "column_content_x": 0,
+            "column_moving": false,
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 167.78097820281982,
+            "search_center_x": 169,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 153,
+            "target_center_y": 165,
+            "target_class": "CategoryItem_QMLTYPE_77_QML_162",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "name": "ro-search-apply-keyboard",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/observer-fixed-columns.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/fixed-columns-matrix/ro-search-apply-keyboard",
+          "--unsaved-route",
+          "search",
+          "--unsaved-choice",
+          "apply",
+          "--unsaved-activation",
+          "keyboard",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/unsaved-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 5.223312956999507,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "activation": "keyboard",
+            "active_subcategory_signals_during_search": 0,
+            "back_button_found": true,
+            "changed_font_persisted": true,
+            "choice": "apply",
+            "column_content_x": 0,
+            "column_moving": false,
+            "config_bytes_unchanged": false,
+            "dialog_button_clicked": true,
+            "dialog_buttons": [
+              {
+                "role": 1,
+                "text": "&Cancel"
+              },
+              {
+                "role": 5,
+                "text": "&Apply"
+              }
+            ],
+            "dialog_class": "KMessageDialog",
+            "dialog_seen": true,
+            "dirty_before_action": true,
+            "fonts_backend_retained": false,
+            "page_index_after_search_click": 0,
+            "page_index_after_search_focus": 0,
+            "pending_font_retained": false,
+            "request_returned_true": true,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "route": "search",
+            "search_center_before_click": 167.72719848155975,
+            "search_center_x": 169,
+            "search_center_y": 23,
+            "search_result_names": [
+              "Networking",
+              "Push Services",
+              "Apps & Windows",
+              "Notifications",
+              "System",
+              "Power Management"
+            ],
+            "search_result_rows": 6,
+            "search_text": "Notifications",
+            "sidebar_page_index_after_search": 0,
+            "sidebar_page_index_before_search": 0,
+            "target_center_x": 153,
+            "target_center_y": 165,
+            "target_class": "CategoryItem_QMLTYPE_85_QML_162",
+            "target_clicked_signals": 1,
+            "target_display": "Notifications",
+            "verified": true,
+            "window_title": "Notifications [*]",
+            "window_visible": true
+          }
+        ],
+        "stderr": ""
+      }
+    ],
+    "not_verified": [
+      "real-session services/hardware",
+      "Polkit",
+      "category selection",
+      "all KCMs",
+      "all scale/theme combinations",
+      "new release attestation"
+    ]
+  },
+  "layout_checks": [
+    {
+      "name": "fixed-RoLight-1",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--scale",
+        "1",
+        "--output",
+        ".work/unsaved-review/fixed-RoLight-1"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.1694767919998412,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoLight-1.25",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--scale",
+        "1.25",
+        "--output",
+        ".work/unsaved-review/fixed-RoLight-1.25"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.1694003690008685,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoLight-1.5",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--scale",
+        "1.5",
+        "--output",
+        ".work/unsaved-review/fixed-RoLight-1.5"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.169836249000582,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoLight-2",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--scale",
+        "2",
+        "--output",
+        ".work/unsaved-review/fixed-RoLight-2"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.220842464999805,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoDark-1",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--scale",
+        "1",
+        "--output",
+        ".work/unsaved-review/fixed-RoDark-1"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.269567276000089,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoDark-1.25",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--scale",
+        "1.25",
+        "--output",
+        ".work/unsaved-review/fixed-RoDark-1.25"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.1692574990011053,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoDark-1.5",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--scale",
+        "1.5",
+        "--output",
+        ".work/unsaved-review/fixed-RoDark-1.5"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.16952508400027,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-RoDark-2",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--scale",
+        "2",
+        "--output",
+        ".work/unsaved-review/fixed-RoDark-2"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.218725729999278,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "name": "fixed-large-font-verified",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/unsaved-review/ro-stage",
+        "--loader",
+        ".work/unsaved-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/unsaved-review/observer-fixed-columns.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "16",
+        "--output",
+        ".work/unsaved-review/fixed-large-font-verified"
+      ],
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.2694988059993193,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 16,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_165",
+          "screenshot_saved": true,
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    }
+  ],
+  "native_actions_regression": [
+    {
+      "run": 0,
+      "exit_code": 0,
+      "process_lifetime_seconds": 28.717190662000576,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "actions": {
+        "apply_enabled_by_real_setting": true,
+        "apply_persisted_temporary_font": true,
+        "defaults_restored_original": true,
+        "native_search_fonts_rows": 4,
+        "native_search_no_match_rows": 0,
+        "navigation_level_transitions": 100,
+        "navigation_page_index_matches": 100,
+        "navigation_pss_samples": [
+          {
+            "Pss_KiB": 136917,
+            "cycle": 10
+          },
+          {
+            "Pss_KiB": 136961,
+            "cycle": 20
+          },
+          {
+            "Pss_KiB": 137005,
+            "cycle": 30
+          },
+          {
+            "Pss_KiB": 137049,
+            "cycle": 40
+          },
+          {
+            "Pss_KiB": 137093,
+            "cycle": 50
+          },
+          {
+            "Pss_KiB": 137137,
+            "cycle": 60
+          },
+          {
+            "Pss_KiB": 137185,
+            "cycle": 70
+          },
+          {
+            "Pss_KiB": 137229,
+            "cycle": 80
+          },
+          {
+            "Pss_KiB": 137273,
+            "cycle": 90
+          },
+          {
+            "Pss_KiB": 137317,
+            "cycle": 100
+          }
+        ],
+        "navigation_trace": [
+          {
+            "depth": 3,
+            "page_index": 0,
+            "requested": 0,
+            "singleton_level": 0
+          },
+          {
+            "depth": 3,
+            "page_index": 1,
+            "requested": 1,
+            "singleton_level": 1
+          },
+          {
+            "depth": 3,
+            "page_index": 0,
+            "requested": 0,
+            "singleton_level": 0
+          },
+          {
+            "depth": 3,
+            "page_index": 1,
+            "requested": 1,
+            "singleton_level": 1
+          },
+          {
+            "depth": 3,
+            "page_index": 0,
+            "requested": 0,
+            "singleton_level": 0
+          },
+          {
+            "depth": 3,
+            "page_index": 1,
+            "requested": 1,
+            "singleton_level": 1
+          }
+        ],
+        "observed_sidebar_render_frames": 1443,
+        "original_navigation_singleton_loaded": true,
+        "presentation_frame_p95": "NOT VERIFIED: afterRendering is not compositor presentation timing",
+        "real_fonts_backend_and_native_buttons": true,
+        "requested_cycles": 100,
+        "reset_reloads_setting": true,
+        "sidebar_render_interval_p95_ms": 20.661219000816345,
+        "sidebar_render_interval_samples": 1343,
+        "third_level_deferred_before_use": true,
+        "third_level_opens": true,
+        "third_level_retained_after_back_forward": true
+      },
+      "actions_verified": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_165",
+      "screenshot_saved": true,
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "temporary_config_save_test_performed": true,
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "baseline_sidebar_sha256": "ca565933597c89b8d583c61616d74eb2195c06deaf8894bff9c5e941a811ca7a",
+  "fixed_sidebar_sha256": "eab2adbb93b9e7f17b28728ccb843e1e4b5783f15d8f24b7b132b491e9a64174",
+  "host_systemsettings_sha256": "5be16da62b00710e1daf03a0f3e489856ebdc9488e0b03c00bddd653e73c727e",
+  "production_install_performed": false,
+  "new_attestation": "BLOCKED / NOT VERIFIED",
+  "performance_limit": "Previous five-run memory comparison predates FixedColumns. Instrumented 100-cycle run grows by 400 KiB; longer uninstrumented validation is still required."
+}

@@ -25,6 +25,7 @@
 #include <chrono>
 #include <memory>
 #include <vector>
+#include "quality-unsaved.h"
 
 static qint64 pss()
 {
@@ -188,6 +189,26 @@ static void cards(QQuickItem *item, QJsonArray &result)
     for (auto *child : item->childItems()) cards(child, result);
 }
 
+static QJsonObject sidebarLayout(QQuickWidget *quick)
+{
+    auto *sidebar = findQuickItem(quick->rootObject(), [](QQuickItem *item) {
+        return QByteArray(item->metaObject()->className()).startsWith("SideBarItem_");
+    });
+    auto *stack = sidebar ? sidebar->property("pageStack").value<QObject *>() : nullptr;
+    auto *page = stack ? stack->property("currentItem").value<QQuickItem *>() : nullptr;
+    if (!sidebar || !page) return QJsonObject{{"verified", false}};
+    const QRectF viewport(sidebar->mapToScene(QPointF()), QSizeF(sidebar->width(), sidebar->height()));
+    int visiblePages = 0;
+    for (auto *item : quick->rootObject()->findChildren<QQuickItem *>()) {
+        const QByteArray name = item->metaObject()->className();
+        if (!(name.startsWith("CategoriesPage_") || name.startsWith("SubCategoryPage_") || name.startsWith("SubSubCategoryPage_"))) continue;
+        const auto clipped = item->mapRectToScene(item->boundingRect()).intersected(viewport);
+        if (item->isVisible() && item->opacity() > 0.99 && clipped.width() > 1 && clipped.height() > 1) ++visiblePages;
+    }
+    return QJsonObject{{"sidebar_width", sidebar->width()}, {"current_page_width", page->width()},
+                       {"visible_pages", visiblePages}, {"verified", visiblePages == 1 && qAbs(sidebar->width() - page->width()) < 1}};
+}
+
 static void observe()
 {
     const QString output = qEnvironmentVariable("RO_REVIEW_OUTPUT");
@@ -204,8 +225,28 @@ static void observe()
     if (!window || !quick) { qApp->exit(20); return; }
     window->resize(1200, 850);
     QTimer::singleShot(600, window, [window, quick, output] {
+        if (qEnvironmentVariableIsSet("RO_REVIEW_UNSAVED_ROUTE")) {
+            QApplication::setQuitOnLastWindowClosed(false);
+            QPointer<QWidget> trackedWindow(window);
+            const auto result = unsavedAction(window, quick);
+            if (trackedWindow && !result.value("verified").toBool())
+                trackedWindow->grab().save(output + "-failure.png");
+            QFile file(output + ".json");
+            if (file.open(QIODevice::WriteOnly)) file.write(QJsonDocument(result).toJson());
+            file.close();
+            if (trackedWindow) {
+                for (auto *box : trackedWindow->findChildren<QDialogButtonBox *>())
+                    if (auto *reset = box->button(QDialogButtonBox::Reset); reset && reset->isEnabled())
+                        QTest::mouseClick(reset, Qt::LeftButton);
+                QTest::qWait(150);
+                trackedWindow->close();
+            }
+            qApp->exit(result.value("verified").toBool() ? 0 : 24);
+            return;
+        }
         const bool saved = window->grab().save(output + ".png");
         QJsonObject result{{"screenshot_saved", saved}, {"platform", QGuiApplication::platformName()},
+                           {"application_font_point_size", QApplication::font().pointSizeF()},
                            {"root_type", quick->rootObject() ? quick->rootObject()->metaObject()->className() : "null"},
                            {"test_observer", true}, {"user_configuration_modified", false}, {"privileged_action_performed", false}};
         if (quick->rootObject())
@@ -213,6 +254,7 @@ static void observe()
         QJsonArray cardGeometry;
         for (auto *widget : window->findChildren<QQuickWidget *>()) cards(widget->rootObject(), cardGeometry);
         result["card_geometry"] = cardGeometry;
+        result["sidebar_layout"] = sidebarLayout(quick);
         if (qEnvironmentVariableIsSet("RO_REVIEW_ACTIONS")) {
             result["temporary_config_save_test_performed"] = true;
             const auto tested = actions(window, quick);

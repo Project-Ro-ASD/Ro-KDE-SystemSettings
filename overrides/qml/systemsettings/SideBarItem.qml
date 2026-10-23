@@ -18,9 +18,10 @@ Kirigami.ApplicationItem {
 
     pageStack.initialPage: mainColumn
     pageStack.defaultColumnWidth: root.width
-    // wideScreen alone does not constrain PageRow at large font sizes.
-    // Keep the approved drill-down layout in one column at every scale.
-    pageStack.columnView.columnResizeMode: KirigamiLayouts.ColumnView.SingleColumn
+    // Fix each page to defaultColumnWidth (= this sidebar's width). This keeps
+    // one column at large fonts without SingleColumn restoring the old page
+    // when clicking the search header after Back on the tested KDE stack.
+    pageStack.columnView.columnResizeMode: KirigamiLayouts.ColumnView.FixedColumns
 
     property alias searchMode: mainColumn.searchMode
     readonly property real headerHeight: mainColumn.header ? mainColumn.header.height : 48

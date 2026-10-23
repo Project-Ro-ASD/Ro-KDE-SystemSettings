@@ -26,6 +26,13 @@ Stock touchpad çöküşü bundan ayrı izlenir; bu turda yeniden doğrulanmadı
 
 ## 2. Günlük kullanımda veri kaybı ve yetkilendirme kapısını kapat — açık
 
+**2026-10-24 ilerlemesi:** Fonts ile pencere kapatma ve aramadan gerçek
+fare/klavye seçimi için Uygula/Vazgeç/İptal matrisi stock + Ro **18/18 PASS**.
+Testin bulduğu arama odağı/sayfa geri kayması `SideBarItem.qml` içinde
+`FixedColumns` seçimiyle düzeltildi. [Test ve kapsamı](UNSAVED-CHANGES-TEST.md).
+Kategori tıklaması, ileri/geriyle bütün bekleyen durum senaryoları, diğer
+KCM'ler, gerçek oturum servisleri ve Polkit nedeniyle 2. adım tümüyle kapanmadı.
+
 Önce Fonts gibi geri alınabilir ayarlarda kaydedilmemiş değişiklikle başka
 KCM'ye geçiş denenmeli. İptal, kaydet ve vazgeç seçeneklerinin her biri;
 ileri/geri, arama sonucu ve pencere kapatmayla ayrı doğrulanmalı. Amaç yalnız
@@ -54,6 +61,11 @@ korunarak düzeltilmeli. Ekran okuyucu kabulü ayrıca gerekli.
 Ro-Theme'e aittir; bu depoda genel tema değişikliği yapılmaz.
 
 ## 4. Performans kabulündeki ölçüm boşluklarını kapat — açık
+
+2026-10-24'teki `FixedColumns` düzeltmesi sonrasında önceki beş tekrar ölçümü
+yeni arayüz durumuna otomatik taşınmaz. Yeni gözlemcili 100 geçişte PSS
+136917 → 137317 KiB (+400 KiB) oldu. Bu kısa ve instrumentasyonlu artış için
+kararlı bellek/sızıntı kararı verilmez; uzun döngü ve gözlemcisiz ölçüm gerekir.
 
 Beş tekrar PSS/RSS ve kısa boşta CPU ölçümü mevcut; tam özgün referansa göre
 bellek gerilemesi gözlenmedi. Açılış süresi, ilk sunulan kare ve compositor
@@ -115,6 +127,7 @@ veya güncelleme bekletme yok. Bu koşul sağlanamıyorsa mimari BLOCKED kalır.
 - Yeni attestation: **BLOCKED / NOT VERIFIED**; reddedilen release doğrulaması
   tekrar veya başka yoldan tetiklenmez. Eski kanıtlar bunun yerine geçmez.
 
-Bir sonraki uygulama işi 2. adımdaki kaydedilmemiş değişiklik testidir.
+Bir sonraki uygulama işi 2. adımdaki kategori/ileri-geri bekleyen ayar testleri
+ve gerçek oturum/Polkit doğrulamasıdır.
 Mimari ve köken incelemesi de üretime hazırlık önkoşulu olarak açık tutulur.
 Production kurulum/yayın, push, PR değişikliği, merge veya tag bu turda yapılmadı.
