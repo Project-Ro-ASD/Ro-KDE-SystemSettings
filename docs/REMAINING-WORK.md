@@ -88,6 +88,9 @@ Düğme standart AbstractButton oldu; Tab, görünür odak, erişilebilir rol/ad
 native diyalog aktivasyonu eklendi. Geniş klavye matrisi **15/16**: tek vakada
 Cancel sonrası ana pencere etkinleşmedi/odak dönmedi. Sonraki stock ve Ro beşer
 tekrarda bu sorun gözlenmedi; kapanmış sayılmaz. [Klavye kanıtı](FONTS-KEYBOARD-TEST.md).
+2026-10-25: on ek Ro odak izi geçti; dialog transient parent ana pencere.
+Gerçek oturum manuel Space/Enter → Cancel vakasında kullanıcı odak dönüşünü
+doğruladı (tek manuel vaka PASS); önceki aralıklı otomasyon hatası kapanmaz.
 Dar pencere düzeni ve diğer kontroller ayrıca açık.
 
 Sekiz tema/ölçek kaydı mevcut. Sıradaki hedefler: aktif/pasif pencere,

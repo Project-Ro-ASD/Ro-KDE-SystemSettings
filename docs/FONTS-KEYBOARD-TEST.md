@@ -63,3 +63,20 @@ FAIL olur; parola, font kurulumu veya privileged helper çağrılmaz.
 Genel FULL UI/DAILY USE PASS verilmez. SOURCE READY **NO**, Ro-Repo kabulü
 **NO / BLOCKED**. Yeni attestation **BLOCKED / NOT VERIFIED**. Dar pencere,
 diğer kontroller, canlı tema/vurgu ve ekran okuyucu testleri açık.
+
+## 2026-10-25 odak izi ve gerçek manuel vaka
+
+Ro on ek tekrarda Tab/rol/ad ve dört dialog açma/Cancel kontrolünü geçti.
+Native diyalogların QWidget parent ve transient parent bağlantısı ana
+System Settings penceresine gidiyor; sahipsiz dialog varsayımı bu kayıtlarda
+desteklenmiyor. Stock beş ek tekrarda Space/fare ve odak dönüşü gözlendi.
+Bunlar önceki aralıklı otomasyon hatasının kök nedenini kanıtlamaz.
+
+Gerçek Plasma kullanıcı bus'ında orijinal native Ro inceleme penceresi geçici
+HOME ile açıldı. KWin ve testin kendi PID kimliği doğrulandı; mevcut başka
+System Settings penceresi devralınmadı. Kullanıcı Space/Enter ile açıp Cancel
+ettiğinde iki denemede de odak ve klavye kullanımının korunduğunu açıkça
+doğruladı. Pencere temiz kapandı (exit 0). Otomasyon bu manuel vakada tuş
+göndermedi. **Manuel vaka PASS**; genel odak kararlılığı ve FULL UI kabulü
+hâlâ verilmez. Host ayar kaydı veya ayrıcalıklı işlem yapılmadı.
+[Odak izleri, native guard ve manuel gözlem](evidence/ro-ui-quality/fonts-focus-trace.json).

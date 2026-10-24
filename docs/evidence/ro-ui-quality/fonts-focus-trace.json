@@ -1,0 +1,5843 @@
+{
+  "date": "2026-10-25",
+  "source_base": "42231a68391cb79de68cd33dcdf617e0c889f951",
+  "source_sha256": {
+    "tests/quality-font-header.h": "2b1b39ff2caf82a70d4e1769821afa0b2323dfc6c48881c9f418ce0fbced617d",
+    "tests/quality-observer.cpp": "9e4b3ddecf78d089694f3ab8d47a6829dbe590dd7c47fab5e5d780497d5d2da8",
+    "scripts/review-native-visuals.py": "7c5ffa2c0c0b3f73e830d770dafd29847d39e0e002d126970af7d2316a41b372"
+  },
+  "observer_sha256": "b4a09fa96f4a59e89f5702f88d20926971f7cc9597e8d0f77b0601834323da0c",
+  "ro_trace_runs": [
+    {
+      "run": 0,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.877570332000687,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 60
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 69
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 258
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 258
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 440
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 454
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 454
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 793
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 838
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 838
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1045
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1058
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1058
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1398
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1442
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1442
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1649
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1662
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1662
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2002
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2108
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2108
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2253
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2267
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2267
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2606
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 1,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.977946673001497,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 72
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 258
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 258
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 442
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 456
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 456
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 796
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 839
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 840
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1046
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1059
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1059
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1399
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1439
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1440
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1650
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1663
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1663
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2003
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2108
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2108
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2254
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2267
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2267
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2607
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_167",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "process_lifetime_seconds": 6.0275243209998735,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 70
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 257
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 257
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 441
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 454
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 454
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 794
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 836
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 836
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1045
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1058
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1058
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1398
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1442
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1443
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1649
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1663
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1663
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2002
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2107
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2107
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2252
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2266
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2266
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2606
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 3,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.981463006999547,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 60
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 71
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 263
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 263
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 447
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 461
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 461
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 801
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 845
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 845
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1052
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1069
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1069
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1408
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1451
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1451
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1658
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1674
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1674
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2013
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2122
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2122
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2264
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2279
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2279
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2619
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 4,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.983128678999492,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 76
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 265
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 265
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 450
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 467
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 467
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 807
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 849
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 849
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1057
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1071
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1071
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1411
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1453
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1453
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1662
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1675
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1675
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2015
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2120
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2121
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2266
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2280
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2280
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2620
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 5,
+      "exit_code": 0,
+      "process_lifetime_seconds": 6.035262794999653,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 75
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 264
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 264
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 447
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 461
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 461
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 801
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 862
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 862
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1052
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1067
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1067
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1407
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1455
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1455
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1658
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1672
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1672
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2012
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2120
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2120
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2263
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2279
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2279
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2618
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 6,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.981506399000864,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 60
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 70
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 253
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 253
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 440
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 455
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 455
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 795
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 835
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 836
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1046
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1059
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1059
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1398
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1441
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1441
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1649
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1663
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1663
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2003
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2107
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2107
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2254
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2268
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2268
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2607
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 7,
+      "exit_code": 0,
+      "process_lifetime_seconds": 6.03292286299984,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 74
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 276
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 276
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 452
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 468
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 468
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 808
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 851
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 851
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1059
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1075
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1075
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1415
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1464
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1464
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1665
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1680
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1680
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2020
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2130
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2130
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2271
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2286
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2286
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2625
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 8,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.9837824890000775,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 71
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 261
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 261
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 447
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 460
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 460
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 800
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 851
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 851
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1051
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1067
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1067
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1407
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1451
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1451
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1658
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1674
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1674
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2013
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2122
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2122
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2264
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2278
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2278
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2618
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 9,
+      "exit_code": 0,
+      "process_lifetime_seconds": 5.982374200000777,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "Tümünü Ayarla…",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 62
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 73
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 263
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 263
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 447
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 462
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 462
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 802
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 856
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 856
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1053
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1066
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1066
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1406
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1462
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1462
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1657
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1671
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1671
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2011
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2115
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2116
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 2261
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2275
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2275
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2615
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": true,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "stock_trace_runs": [
+    {
+      "run": 0,
+      "exit_code": 22,
+      "process_lifetime_seconds": 5.481661302001157,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [],
+      "font_header": [],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 60
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 71
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 251
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 252
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 445
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 458
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 458
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 797
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1148
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1499
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1603
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1603
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1750
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1764
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1764
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2103
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": false,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 270,
+        "sidebar_width": 270,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 1,
+      "exit_code": 22,
+      "process_lifetime_seconds": 5.632763658999465,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [],
+      "font_header": [],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 73
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 261
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 262
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 456
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 470
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 470
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 809
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1161
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1512
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1615
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1615
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1763
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1777
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1777
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2116
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": false,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 270,
+        "sidebar_width": 270,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 2,
+      "exit_code": 22,
+      "process_lifetime_seconds": 5.5804789409994555,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [],
+      "font_header": [],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 60
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 74
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 260
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 260
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 451
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 464
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 464
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 803
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1154
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1505
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1618
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1618
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1755
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1769
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1769
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2108
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": false,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 270,
+        "sidebar_width": 270,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 3,
+      "exit_code": 22,
+      "process_lifetime_seconds": 5.377086253000016,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [],
+      "font_header": [],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 72
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 250
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 250
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 444
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 457
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 458
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 796
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1147
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1498
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1598
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1598
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1749
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1763
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1763
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2102
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": false,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 270,
+        "sidebar_width": 270,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    {
+      "run": 4,
+      "exit_code": 22,
+      "process_lifetime_seconds": 5.376455386998714,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "application_font_point_size": 10,
+      "card_geometry": [],
+      "font_header": [],
+      "font_header_keyboard": {
+        "accessible_button": true,
+        "accessible_name": "",
+        "activations": [
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 32,
+            "native_font_dialog_opened": true,
+            "passed": true
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777220,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "keyboard",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 0,
+            "dialog_class": "",
+            "dialog_ownership": {},
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 16777221,
+            "native_font_dialog_opened": false,
+            "passed": false
+          },
+          {
+            "activation": "pointer",
+            "application_window_active": true,
+            "cancel_preserved_font_and_config": true,
+            "clicked_count": 1,
+            "dialog_class": "KFontChooserDialog",
+            "dialog_ownership": {
+              "has_transient_parent": true,
+              "has_widget_parent": true,
+              "modality": 2,
+              "transient_parent_is_main": true
+            },
+            "focus_restore_wait_ms": 0,
+            "focus_restored_after_cancel": true,
+            "key": 33554431,
+            "native_font_dialog_opened": true,
+            "passed": true
+          }
+        ],
+        "focus_trace": [
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "start",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 0
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 61
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 71
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 249
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 249
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 443
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 457
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 457
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 795
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1147
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1497
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1600
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1600
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": false,
+            "event": "beforeDialogCancel",
+            "focus_is_main_window": false,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": false,
+            "ms": 1748
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "buttonActiveFocusChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1764
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "focusWindowChanged",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 1764
+          },
+          {
+            "application_state": 4,
+            "button_active_focus": true,
+            "event": "afterCancelObservation",
+            "focus_is_main_window": true,
+            "focus_window_class": "QWidgetWindow",
+            "main_active": true,
+            "ms": 2102
+          }
+        ],
+        "scope": "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save",
+        "tab_count": 1,
+        "tab_reaches_button": true,
+        "trace_scope": "Only this test process's Qt windows/items; no other applications or passwords recorded",
+        "verified": false,
+        "visible_focus": true
+      },
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 34,
+          "size_hint_width": 84,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_136",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 270,
+        "sidebar_width": 270,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "manual_capture": [
+    {
+      "run": 0,
+      "exit_code": 0,
+      "process_lifetime_seconds": 122.34754572999918,
+      "lifetime_is_not_startup_or_frame_time": true,
+      "real_session_guard": {
+        "kwin_present": true,
+        "systemsettings_pid_matches_own_child": true
+      },
+      "application_font_point_size": 10,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 18,
+          "label_implicit_height": 18,
+          "label_implicit_width": 102.671875,
+          "label_inside_pill": true,
+          "label_width": 103,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "footer_button_fonts": [
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 91,
+          "text": "&Help"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 113,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 96,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 18,
+          "font_pixels": -1,
+          "font_points": 10,
+          "height": 36,
+          "size_hint_width": 97,
+          "text": "&Apply"
+        }
+      ],
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "read_only_hold_seconds": 180,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "real-read-only",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    }
+  ],
+  "human_observation": "User explicitly confirmed both Space/Enter open-Cancel attempts retained focus and keyboard use in the real-session temporary Ro window.",
+  "manual_scope": "One human test session; no general all-session stability guarantee. Observer did not automatically run keys during the manual capture.",
+  "interpretation": [
+    "Ro ten traced runs passed; native dialogs all had the main application as transient parent.",
+    "Stock Space/pointer and focus return observed in five runs. Ro-specific Return/Enter/name assertions are not stock acceptance criteria.",
+    "Prior 15/16 automated matrix failure remains in fonts-keyboard.json; no root cause proven or production focus workaround added."
+  ],
+  "acceptance": {
+    "manual_case": "PASS by human observation with native process identity guard and clean exit",
+    "automation_stability": "NOT VERIFIED; historical intermittent inactive-window case retained",
+    "full_ui_daily_use": "NOT VERIFIED",
+    "new_attestation": "BLOCKED / NOT VERIFIED"
+  }
+}

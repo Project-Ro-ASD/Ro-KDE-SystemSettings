@@ -29,6 +29,25 @@ static QJsonObject fontHeaderKeyboard(QWidget *window, const QString &output)
     };
     const auto originalFonts = fonts();
     QJsonObject result;
+    QObject traceScope;
+    QElapsedTimer traceClock;
+    traceClock.start();
+    QJsonArray focusTrace;
+    const auto trace = [&](const QString &event) {
+        auto *focus = QGuiApplication::focusWindow();
+        focusTrace.append(QJsonObject{{"ms", traceClock.elapsed()}, {"event", event},
+            {"main_active", window->isActiveWindow()}, {"button_active_focus", pill->hasActiveFocus()},
+            {"application_state", int(QGuiApplication::applicationState())},
+            {"focus_window_class", focus ? focus->metaObject()->className() : "null"},
+            {"focus_is_main_window", focus && focus == window->windowHandle()}});
+    };
+    QObject::connect(qApp, &QGuiApplication::focusWindowChanged, &traceScope,
+        [&](QWindow *) { trace(QStringLiteral("focusWindowChanged")); });
+    QObject::connect(qApp, &QGuiApplication::applicationStateChanged, &traceScope,
+        [&](Qt::ApplicationState) { trace(QStringLiteral("applicationStateChanged")); });
+    QObject::connect(pill, &QQuickItem::activeFocusChanged, &traceScope,
+        [&] { trace(QStringLiteral("buttonActiveFocusChanged")); });
+    trace(QStringLiteral("start"));
     auto *accessible = QAccessible::queryAccessibleInterface(pill);
     result["accessible_button"] = accessible && accessible->role() == QAccessible::Button;
     result["accessible_name"] = accessible ? accessible->text(QAccessible::Name) : QString();
@@ -60,10 +79,18 @@ static QJsonObject fontHeaderKeyboard(QWidget *window, const QString &output)
         QSignalSpy clicked(pill, SIGNAL(clicked()));
         bool opened = false;
         QString dialogClass;
+        QJsonObject dialogOwnership;
         QTimer::singleShot(250, window, [&] {
             if (auto *dialog = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
                 dialogClass = dialog->metaObject()->className();
                 opened = dialog->isVisible() && dialogClass == "KFontChooserDialog";
+                auto *handle = dialog->windowHandle();
+                auto *transient = handle ? handle->transientParent() : nullptr;
+                dialogOwnership = {{"has_widget_parent", bool(dialog->parentWidget())},
+                    {"has_transient_parent", bool(transient)},
+                    {"transient_parent_is_main", transient && transient == window->windowHandle()},
+                    {"modality", int(dialog->windowModality())}};
+                trace(QStringLiteral("beforeDialogCancel"));
                 // This is the test process's own modal widget. An unexpected
                 // dialog class fails the assertion but is still cancelled.
                 dialog->reject();
@@ -82,14 +109,18 @@ static QJsonObject fontHeaderKeyboard(QWidget *window, const QString &output)
         const bool unchanged = setting && fonts() == originalFonts
             && configBytes() == before;
         const bool passed = opened && clicked.count() == 1 && unchanged && restored;
+        trace(QStringLiteral("afterCancelObservation"));
         activations.append(QJsonObject{{"key", int(key)}, {"activation", key == Qt::Key_unknown ? "pointer" : "keyboard"}, {"clicked_count", clicked.count()},
             {"native_font_dialog_opened", opened}, {"dialog_class", dialogClass},
+            {"dialog_ownership", dialogOwnership},
             {"focus_restored_after_cancel", restored}, {"focus_restore_wait_ms", restore.elapsed()},
             {"application_window_active", window->isActiveWindow()},
             {"cancel_preserved_font_and_config", unchanged}, {"passed", passed}});
         all = all && passed;
     }
     result["activations"] = activations;
+    result["focus_trace"] = focusTrace;
+    result["trace_scope"] = "Only this test process's Qt windows/items; no other applications or passwords recorded";
     result["verified"] = all;
     result["scope"] = "Tab, visible focus, accessible role/name, native dialog open and Cancel; no Apply/save";
     return result;
