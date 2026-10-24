@@ -84,7 +84,11 @@ kontrolü ve genel kabul açık.
 Sonraki düzeltme: Fonts başlık düğmesi içerikle büyüyor; 16 pt taşma
 giderildi, 10 pt açık/koyu tam pencere pikselleri korundu. İki tema × iki
 font × dört ölçekte **16/16 PASS**. [Kanıt ve kapsam](FONTS-HEADER-TEST.md).
-Düğmenin klavye aktivasyonu ve dar pencere düzeni ayrıca açık.
+Düğme standart AbstractButton oldu; Tab, görünür odak, erişilebilir rol/ad ve
+native diyalog aktivasyonu eklendi. Geniş klavye matrisi **15/16**: tek vakada
+Cancel sonrası ana pencere etkinleşmedi/odak dönmedi. Sonraki stock ve Ro beşer
+tekrarda bu sorun gözlenmedi; kapanmış sayılmaz. [Klavye kanıtı](FONTS-KEYBOARD-TEST.md).
+Dar pencere düzeni ve diğer kontroller ayrıca açık.
 
 Sekiz tema/ölçek kaydı mevcut. Sıradaki hedefler: aktif/pasif pencere,
 hover, klavye focus, disabled ve seçili durumlar; tema/vurgu değişiminde

@@ -56,6 +56,15 @@ Bu yalnız KDE font politikası/agent sorgusudur; helper ve KCM save çağrılma
 Ayrıcalıklı KCM Apply ve stock/Ro karşılaştırması NOT VERIFIED kalır.
 [Kanıt ve sınırlar](POLKIT-TEST.md).
 
+## Fonts başlık ve klavye ilerlemesi — 2026-10-24
+
+16 pt taşma düzeltmesi 16/16 tema/font/ölçek kontrolünden geçti; 10 pt özgün
+pikseller korundu. Düğme standart Qt AbstractButton oldu; Tab, görünür odak,
+erişilebilir rol/ad ve native font diyaloğu açılışı eklendi. Klavye geniş
+matrisi **15/16**: tek Cancel dönüşünde uygulama etkinleşmedi. Sonraki beş
+stock ve beş Ro tekrarı bunu yeniden üretmedi; odak kararlılığı açık kalır.
+Başarısız kayıtlar korunur. [Ayrıntılar](FONTS-KEYBOARD-TEST.md).
+
 ## Yeni doğrulamalar
 
 Makinece okunabilir sonuçlar, komut çıktıları, ortam/paket bilgileri ve SHA256

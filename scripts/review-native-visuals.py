@@ -20,6 +20,7 @@ p.add_argument('--loader', type=Path)
 p.add_argument('--observer', type=Path)
 p.add_argument('--measure', action='store_true', help='uninstrumented native PID memory and idle CPU; no screenshots')
 p.add_argument('--actions', action='store_true', help='test native Fonts save/reset/defaults and 100 navigation transitions in temporary HOME')
+p.add_argument('--font-header-keyboard', action='store_true', help='Tab/focus and native font-dialog open/cancel only; temporary profile')
 p.add_argument('--unsaved-route', choices=('close', 'search', 'category', 'history'), help='exercise native unsaved-changes resolution in temporary HOME')
 p.add_argument('--unsaved-choice', choices=('apply', 'discard', 'cancel', 'retain'))
 p.add_argument('--unsaved-activation', choices=('pointer', 'keyboard'), default='pointer')
@@ -43,6 +44,9 @@ if a.native_shell and a.loader:
     p.error('native prototype must be tested WITHOUT the legacy loader')
 if a.measure and a.actions:
     p.error('measurement and instrumented actions must be separate runs')
+if a.font_header_keyboard and (a.measure or a.actions or a.unsaved_route
+        or a.real_session_read_only or a.native_shell or a.module != 'kcm_fonts'):
+    p.error('font-header keyboard test requires the isolated native Fonts capture only')
 if bool(a.unsaved_route) != bool(a.unsaved_choice):
     p.error('--unsaved-route and --unsaved-choice must be used together')
 if a.unsaved_route and (a.measure or a.actions or a.module != 'kcm_fonts'):
@@ -120,6 +124,8 @@ for run in range(a.runs):
     if a.actions:
         env['RO_REVIEW_ACTIONS'] = '1'
         env['RO_REVIEW_CYCLES'] = str(a.cycles)
+    if a.font_header_keyboard:
+        env['RO_REVIEW_FONT_HEADER_KEYBOARD'] = '1'
     if a.unsaved_route:
         env['RO_REVIEW_UNSAVED_ROUTE'] = a.unsaved_route
         env['RO_REVIEW_UNSAVED_CHOICE'] = a.unsaved_choice

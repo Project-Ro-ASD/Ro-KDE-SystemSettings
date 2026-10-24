@@ -43,8 +43,9 @@ Quick/Test ile derlenir. Eski yükleyici yalnız inceleme aracıdır.
 
 ## Açık sınırlar
 
-Düğmenin klavye ile aktivasyonu, dar penceredeki başlık düzeni ve diğer bütün
-kontrollerin erişilebilirliği ayrı çalışmadır. Hover/disabled/aktif-pasif,
+Sonraki [klavye çalışması](FONTS-KEYBOARD-TEST.md) Tab/rol/ad ve native diyalog
+aktivasyonu ekledi; odak dönüşünde geniş matris 15/16 olduğu için kararlılık
+açık. Dar penceredeki başlık düzeni ve diğer kontroller ayrıca açık. Hover/disabled/aktif-pasif,
 canlı tema değişimi ve ekran okuyucu için genel kabul verilmez. FULL UI PASS,
 SOURCE READY veya Ro-Repo kabulü verilmez. Performans ve güncelleme mimarisi
 ayrı açık kalır. Yeni attestation **BLOCKED / NOT VERIFIED**.

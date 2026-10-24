@@ -176,36 +176,49 @@ KCM.SimpleKCM {
                     }
                     Item { Layout.fillWidth: true }
                     // Pill button
-                    Rectangle {
+                    QtControls.AbstractButton {
+                        id: adjustAllButton
                         objectName: "roAdjustAllFonts"
                         implicitWidth: Math.max(180, adjustAllContent.implicitWidth + 24)
                         implicitHeight: Math.max(32, adjustAllContent.implicitHeight + 8)
-                        radius: 16
-                        color: Kirigami.Theme.highlightColor
+                        padding: 0
+                        text: i18n("Tümünü Ayarla…")
+                        Accessible.name: text
+                        focusPolicy: Qt.StrongFocus
 
-                        RowLayout {
-                            id: adjustAllContent
-                            anchors.centerIn: parent
-                            spacing: 6
-                            Kirigami.Icon {
-                                source: "font-select-symbolic"
-                                implicitWidth: 14
-                                implicitHeight: 14
-                                color: Kirigami.Theme.highlightedTextColor
-                            }
-                            QtControls.Label {
-                                objectName: "roAdjustAllFontsLabel"
-                                text: i18n("Tümünü Ayarla…")
-                                color: Kirigami.Theme.highlightedTextColor
-                                font.weight: Font.DemiBold
+                        background: Rectangle {
+                            radius: 16
+                            color: Kirigami.Theme.highlightColor
+                            border.width: adjustAllButton.visualFocus ? 2 : 0
+                            border.color: Kirigami.Theme.highlightedTextColor
+                        }
+
+                        contentItem: Item {
+                            RowLayout {
+                                id: adjustAllContent
+                                anchors.centerIn: parent
+                                spacing: 6
+                                Kirigami.Icon {
+                                    source: "font-select-symbolic"
+                                    implicitWidth: 14
+                                    implicitHeight: 14
+                                    color: Kirigami.Theme.highlightedTextColor
+                                }
+                                QtControls.Label {
+                                    objectName: "roAdjustAllFontsLabel"
+                                    text: adjustAllButton.text
+                                    color: Kirigami.Theme.highlightedTextColor
+                                    font.weight: Font.DemiBold
+                                }
                             }
                         }
 
-                        MouseArea {
-                            anchors.fill: parent
+                        HoverHandler {
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: kcm.adjustAllFonts()
                         }
+                        Keys.onReturnPressed: clicked()
+                        Keys.onEnterPressed: clicked()
+                        onClicked: kcm.adjustAllFonts()
                     }
                 }
 

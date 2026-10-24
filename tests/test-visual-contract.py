@@ -25,6 +25,15 @@ class VisualContract(unittest.TestCase):
                 ):
                     self.assertEqual(now.count(adaptive), 1)
                     now = now.replace(adaptive, original)
+                # Native AbstractButton replaces the MouseArea. Its zero
+                # padding and full-size background keep the original pill;
+                # nesting/indentation and the removed MouseArea fill differ.
+                self.assertEqual(now.count('                        padding: 0'), 1)
+                now = now.replace('                        padding: 0\n', '')
+                now = now.replace('onClicked: kcm.adjustAllFonts()',
+                                  'anchors.fill: parent\n onClicked: kcm.adjustAllFonts()')
+                old = '\n'.join(line.strip() for line in old.splitlines())
+                now = '\n'.join(line.strip() for line in now.splitlines())
             with self.subTest(file=relative):
                 self.assertEqual([line for line in old.splitlines() if geometry.match(line)],
                                  [line for line in now.splitlines() if geometry.match(line)])

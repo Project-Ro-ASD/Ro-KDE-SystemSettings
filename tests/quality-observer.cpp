@@ -28,6 +28,7 @@
 #include <memory>
 #include <vector>
 #include "quality-unsaved.h"
+#include "quality-font-header.h"
 
 static qint64 pss()
 {
@@ -274,15 +275,18 @@ static void observe()
                 return item->objectName() == "roAdjustAllFonts";
             });
             auto *label = findQuickItem(widget->rootObject(), [](QQuickItem *item) {
-                return item->objectName() == "roAdjustAllFontsLabel"
-                    || item->property("text").toString() == QStringLiteral("Tümünü Ayarla…");
+                return item->objectName() == "roAdjustAllFontsLabel";
+            });
+            if (!label) label = findQuickItem(widget->rootObject(), [](QQuickItem *item) {
+                return item->property("text").toString() == QStringLiteral("Tümünü Ayarla…");
             });
             // The pre-fix review stage has no test objectNames.
             if (!pill && label && label->parentItem()) pill = label->parentItem()->parentItem();
             if (!pill || !label) continue;
             const auto content = label->mapRectToItem(pill, label->boundingRect());
+            auto *background = pill->property("background").value<QQuickItem *>();
             fontHeader.append(QJsonObject{{"pill_width", pill->width()}, {"pill_height", pill->height()},
-                {"radius", pill->property("radius").toDouble()},
+                {"radius", (background ? background : pill)->property("radius").toDouble()},
                 {"label_width", label->width()}, {"label_height", label->height()},
                 {"label_implicit_width", label->implicitWidth()}, {"label_implicit_height", label->implicitHeight()},
                 {"truncated", label->property("truncated").toBool()},
@@ -329,7 +333,11 @@ static void observe()
                 && tested.value("native_search_fonts_rows").toInt() > 0 && tested.value("native_search_no_match_rows").toInt(-1) == 0;
             result["actions_verified"] = passed;
         }
-        const int status = !saved ? 21 : (result.contains("actions_verified") && !result.value("actions_verified").toBool() ? 22 : 0);
+        if (qEnvironmentVariableIsSet("RO_REVIEW_FONT_HEADER_KEYBOARD"))
+            result["font_header_keyboard"] = fontHeaderKeyboard(window, output);
+        const bool keyboardFailed = result.contains("font_header_keyboard")
+            && !result.value("font_header_keyboard").toObject().value("verified").toBool();
+        const int status = !saved ? 21 : ((keyboardFailed || (result.contains("actions_verified") && !result.value("actions_verified").toBool())) ? 22 : 0);
         const int hold = qBound(0, qEnvironmentVariableIntValue("RO_REVIEW_HOLD_OPEN_SECONDS"), 180);
         if (hold > 0 && !status) {
             result["read_only_hold_seconds"] = hold;
