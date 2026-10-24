@@ -16,6 +16,15 @@ class VisualContract(unittest.TestCase):
             relative = file.relative_to(ROOT).as_posix()
             old = subprocess.check_output(['git', 'show', f'{BASE}:{relative}'], cwd=ROOT, text=True)
             now = file.read_text()
+            if relative == 'overrides/qml/kcm_fonts/main.qml':
+                # Documented accessibility exception: preserve the original
+                # minimum size, allow this pill to grow with the chosen font.
+                for adaptive, original in (
+                    ('implicitWidth: Math.max(180, adjustAllContent.implicitWidth + 24)', 'implicitWidth: 180'),
+                    ('implicitHeight: Math.max(32, adjustAllContent.implicitHeight + 8)', 'implicitHeight: 32'),
+                ):
+                    self.assertEqual(now.count(adaptive), 1)
+                    now = now.replace(adaptive, original)
             with self.subTest(file=relative):
                 self.assertEqual([line for line in old.splitlines() if geometry.match(line)],
                                  [line for line in now.splitlines() if geometry.match(line)])

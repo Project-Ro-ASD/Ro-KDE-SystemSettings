@@ -177,12 +177,14 @@ KCM.SimpleKCM {
                     Item { Layout.fillWidth: true }
                     // Pill button
                     Rectangle {
-                        implicitWidth: 180
-                        implicitHeight: 32
+                        objectName: "roAdjustAllFonts"
+                        implicitWidth: Math.max(180, adjustAllContent.implicitWidth + 24)
+                        implicitHeight: Math.max(32, adjustAllContent.implicitHeight + 8)
                         radius: 16
                         color: Kirigami.Theme.highlightColor
 
                         RowLayout {
+                            id: adjustAllContent
                             anchors.centerIn: parent
                             spacing: 6
                             Kirigami.Icon {
@@ -192,6 +194,7 @@ KCM.SimpleKCM {
                                 color: Kirigami.Theme.highlightedTextColor
                             }
                             QtControls.Label {
+                                objectName: "roAdjustAllFontsLabel"
                                 text: i18n("Tümünü Ayarla…")
                                 color: Kirigami.Theme.highlightedTextColor
                                 font.weight: Font.DemiBold

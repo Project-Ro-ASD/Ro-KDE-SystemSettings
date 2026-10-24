@@ -268,6 +268,29 @@ static void observe()
             }
         }
         result["footer_button_fonts"] = footerFonts;
+        QJsonArray fontHeader;
+        for (auto *widget : window->findChildren<QQuickWidget *>()) {
+            auto *pill = findQuickItem(widget->rootObject(), [](QQuickItem *item) {
+                return item->objectName() == "roAdjustAllFonts";
+            });
+            auto *label = findQuickItem(widget->rootObject(), [](QQuickItem *item) {
+                return item->objectName() == "roAdjustAllFontsLabel"
+                    || item->property("text").toString() == QStringLiteral("Tümünü Ayarla…");
+            });
+            // The pre-fix review stage has no test objectNames.
+            if (!pill && label && label->parentItem()) pill = label->parentItem()->parentItem();
+            if (!pill || !label) continue;
+            const auto content = label->mapRectToItem(pill, label->boundingRect());
+            fontHeader.append(QJsonObject{{"pill_width", pill->width()}, {"pill_height", pill->height()},
+                {"radius", pill->property("radius").toDouble()},
+                {"label_width", label->width()}, {"label_height", label->height()},
+                {"label_implicit_width", label->implicitWidth()}, {"label_implicit_height", label->implicitHeight()},
+                {"truncated", label->property("truncated").toBool()},
+                {"label_inside_pill", pill->boundingRect().contains(content)},
+                {"visible", pill->isVisible() && label->isVisible()},
+                {"text", label->property("text").toString()}});
+        }
+        result["font_header"] = fontHeader;
         result["session_kind"] = qEnvironmentVariable("RO_REVIEW_SESSION_KIND", "private");
         auto observedObjects = window->findChildren<QObject *>();
         for (auto *widget : window->findChildren<QQuickWidget *>()) {

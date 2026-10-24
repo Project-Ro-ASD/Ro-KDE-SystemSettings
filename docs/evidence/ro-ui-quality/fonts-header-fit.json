@@ -1,0 +1,1871 @@
+{
+  "source_base": "f247223794b752b3bbd3ceddbbfbb0b0e938f119",
+  "scope": "native Fonts read-only snapshots; temporary profile and private D-Bus",
+  "files_sha256": {
+    "overrides/qml/kcm_fonts/main.qml": "c129b5daaf0e5b2e7f7f978bacdabcffbbdbf758acdcc94d4edec2e73647df2e",
+    "tests/quality-observer.cpp": "984bb7797fa46acd6d311d88c1be94f37bb5b91f0b7c5b5261760dbfca9c1d9e",
+    "tests/run-font-header-matrix.py": "8ae8432638b288595ff2de7ad5f301913a6a70e35d18c57aee15a40484df3b85",
+    "scripts/review-native-visuals.py": "21171e67b9acbfdf126a8579b0e6426126ad9c389d22e88946eab6734e20816b"
+  },
+  "observer_sha256": "8552be0e84fff1f4f8072f53bb3b5b8b2b0fdc48ddb77762785b163c68004577",
+  "cases": [
+    {
+      "theme": "RoLight",
+      "font": 10,
+      "scale": "1",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "1",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-10-1"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "bc525fcdde38bf67297f31bf1ab5ad6be2a9c2ad00380d2a748c459d83daf3c2"
+    },
+    {
+      "theme": "RoLight",
+      "font": 10,
+      "scale": "1.25",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "1.25",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-10-1.25"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "501ffb27c63b701ca6bc1c23879f09076f2c46ddf2d924c410be156fea6fdb9b"
+    },
+    {
+      "theme": "RoLight",
+      "font": 10,
+      "scale": "1.5",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "1.5",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-10-1.5"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_167",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "086252daef9f100e25047e5394b6301a63a21c3d4da46e557072ffd418218f1e"
+    },
+    {
+      "theme": "RoLight",
+      "font": 10,
+      "scale": "2",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "2",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-10-2"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "7fdffc4c1e1db990ede2225d30a1244cb48dd013cc472ed9cb87214776b59591"
+    },
+    {
+      "theme": "RoLight",
+      "font": 16,
+      "scale": "1",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "1",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-16-1"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "065b7c59b188d0541ecb0bc381540f51abc76a3a62b927e17af10966cc704534"
+    },
+    {
+      "theme": "RoLight",
+      "font": 16,
+      "scale": "1.25",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "1.25",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-16-1.25"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "92ea3179c18caf29f3937da9b119f0cfc6cff5cbe2eb29add0133f69f4fee500"
+    },
+    {
+      "theme": "RoLight",
+      "font": 16,
+      "scale": "1.5",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "1.5",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-16-1.5"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "90f035352ed7a82732672be1d66df8fcb4f463eb9acf0c23c6d27b58cf9c0afe"
+    },
+    {
+      "theme": "RoLight",
+      "font": 16,
+      "scale": "2",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoLight.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "2",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoLight-16-2"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "ddb118da421d150dd4cfedc862e51dd8d0d8dd37c42422146759ec596cb526ef"
+    },
+    {
+      "theme": "RoDark",
+      "font": 10,
+      "scale": "1",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "1",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-10-1"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "fe2dbafbbb4a68650d061a020d60ebb6c5bd759512ca4a17fc675a99778e7b66"
+    },
+    {
+      "theme": "RoDark",
+      "font": 10,
+      "scale": "1.25",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "1.25",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-10-1.25"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "5fafa28c96ee92d0ee18719dc500ebab5ce1b4b66f9116ad1355dd6d92f8bd33"
+    },
+    {
+      "theme": "RoDark",
+      "font": 10,
+      "scale": "1.5",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "1.5",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-10-1.5"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "2967766e58c5889a4b978481849d535a564337e821b2306423fdd1946bbd1b39"
+    },
+    {
+      "theme": "RoDark",
+      "font": 10,
+      "scale": "2",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "10",
+        "--scale",
+        "2",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-10-2"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 18,
+            "label_implicit_height": 18,
+            "label_implicit_width": 102.671875,
+            "label_inside_pill": true,
+            "label_width": 103,
+            "pill_height": 32,
+            "pill_width": 180,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "9c79adc79fdb96eacb5d169fde871a2a0c07fd9b951a0e7fff8bd2035c1b86ff"
+    },
+    {
+      "theme": "RoDark",
+      "font": 16,
+      "scale": "1",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "1",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-16-1"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "917cd886f9b54a181b8827c2d241f474905987d0adf73eed582a4822271dea5e"
+    },
+    {
+      "theme": "RoDark",
+      "font": 16,
+      "scale": "1.25",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "1.25",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-16-1.25"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "b00eb3f31712b7f198996f2ae6a4d2f3988fed50050e741db3dc48e54f9a1fb2"
+    },
+    {
+      "theme": "RoDark",
+      "font": 16,
+      "scale": "1.5",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "1.5",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-16-1.5"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "48630228cf473d77deda88e4765b75ab72a81780a1b95b218f4679899c2b50ce"
+    },
+    {
+      "theme": "RoDark",
+      "font": 16,
+      "scale": "2",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--font-size",
+        "16",
+        "--scale",
+        "2",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/font-header-review/matrix/RoDark-16-2"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "font_header": [
+          {
+            "label_height": 29,
+            "label_implicit_height": 29,
+            "label_implicit_width": 165.90625,
+            "label_inside_pill": true,
+            "label_width": 166,
+            "pill_height": 37,
+            "pill_width": 210,
+            "radius": 16,
+            "text": "Tümünü Ayarla…",
+            "truncated": false,
+            "visible": true
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "stderr": "",
+      "screenshot_sha256": "6c2ed51f803eb4e29988e035b68696d9d2502ef3b48cd5eb6d535ac2cbbad4a5"
+    }
+  ],
+  "negative_reference": {
+    "window": {
+      "application_font_point_size": 16,
+      "card_geometry": [
+        {
+          "color": "#2b2d2f",
+          "height": 309,
+          "radius": 12,
+          "width": 720
+        },
+        {
+          "color": "#2b2d2f",
+          "height": 162,
+          "radius": 12,
+          "width": 720
+        }
+      ],
+      "font_header": [
+        {
+          "label_height": 29,
+          "label_implicit_height": 29,
+          "label_implicit_width": 165.90625,
+          "label_inside_pill": false,
+          "label_width": 166,
+          "pill_height": 32,
+          "pill_width": 180,
+          "radius": 16,
+          "text": "Tümünü Ayarla…",
+          "truncated": false,
+          "visible": true
+        }
+      ],
+      "footer_button_fonts": [
+        {
+          "font_height": 28,
+          "font_pixels": -1,
+          "font_points": 16,
+          "height": 43,
+          "size_hint_width": 108,
+          "text": "&Help"
+        },
+        {
+          "font_height": 28,
+          "font_pixels": -1,
+          "font_points": 16,
+          "height": 43,
+          "size_hint_width": 145,
+          "text": "&Defaults"
+        },
+        {
+          "font_height": 28,
+          "font_pixels": -1,
+          "font_points": 16,
+          "height": 43,
+          "size_hint_width": 117,
+          "text": "&Reset"
+        },
+        {
+          "font_height": 28,
+          "font_pixels": -1,
+          "font_points": 16,
+          "height": 43,
+          "size_hint_width": 118,
+          "text": "&Apply"
+        }
+      ],
+      "native_close_accepted": true,
+      "platform": "wayland",
+      "privileged_action_performed": false,
+      "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+      "root_type": "Main_QMLTYPE_166",
+      "screenshot_saved": true,
+      "session_kind": "private",
+      "shutdown_mode": "native_window_close",
+      "sidebar_layout": {
+        "current_page_width": 306,
+        "sidebar_width": 306,
+        "verified": true,
+        "visible_pages": 1
+      },
+      "test_observer": true,
+      "user_configuration_modified": false
+    },
+    "screenshot_sha256": "4bdf82b7dce1ff9de59ec9c26cd98f95e387e6d705fc1bb7767a69fe1d719a69",
+    "interpretation": "Original 180x32 pill: label is not inside its background at 16 pt. Qt Text truncated flag remains false, so it alone is insufficient."
+  },
+  "default_visual_comparison": [
+    {
+      "theme": "RoLight",
+      "pixel_identical": true,
+      "size": [
+        1920,
+        1360
+      ],
+      "before_sha256": "bc525fcdde38bf67297f31bf1ab5ad6be2a9c2ad00380d2a748c459d83daf3c2",
+      "after_sha256": "bc525fcdde38bf67297f31bf1ab5ad6be2a9c2ad00380d2a748c459d83daf3c2"
+    },
+    {
+      "theme": "RoDark",
+      "pixel_identical": true,
+      "size": [
+        1920,
+        1360
+      ],
+      "before_sha256": "fe2dbafbbb4a68650d061a020d60ebb6c5bd759512ca4a17fc675a99778e7b66",
+      "after_sha256": "fe2dbafbbb4a68650d061a020d60ebb6c5bd759512ca4a17fc675a99778e7b66"
+    }
+  ],
+  "limits": [
+    "Private D-Bus; native original KDE executable, review-only loader.",
+    "Only Fonts header fit, original 10 pt appearance and read-only opening/closing accepted.",
+    "Keyboard activation, narrow-window heading layout and full accessibility remain open.",
+    "No performance, privileged KCM save or update architecture acceptance."
+  ]
+}

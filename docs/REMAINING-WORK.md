@@ -77,8 +77,14 @@ yetkilendirme sonucunu veriyor; başarısızlık ve iptal yolu da kanıtlı.
 16 pt tercihine uyum ve görünür odak geçti; 10 pt altı ekran görüntüsü byte
 eşit. Native Fonts'ta açık/koyu × 10/16 pt önce/sonra 8 açılış temiz,
 footer 16 pt yazısı 18 → 28 px; 10 pt ölçüleri aynı.
-[Ölçümler ve sınırlar](WIDGET-TEXT-TEST.md). “Tümünü Ayarla…” kesilmesi,
-QTabBar/QGroupBox başlıklarının runtime kontrolü ve genel kabul açık.
+[Ölçümler ve sınırlar](WIDGET-TEXT-TEST.md). Bu kayıttaki başlık düğmesi
+taşması aşağıdaki adımda giderildi; QTabBar/QGroupBox başlıklarının runtime
+kontrolü ve genel kabul açık.
+
+Sonraki düzeltme: Fonts başlık düğmesi içerikle büyüyor; 16 pt taşma
+giderildi, 10 pt açık/koyu tam pencere pikselleri korundu. İki tema × iki
+font × dört ölçekte **16/16 PASS**. [Kanıt ve kapsam](FONTS-HEADER-TEST.md).
+Düğmenin klavye aktivasyonu ve dar pencere düzeni ayrıca açık.
 
 Sekiz tema/ölçek kaydı mevcut. Sıradaki hedefler: aktif/pasif pencere,
 hover, klavye focus, disabled ve seçili durumlar; tema/vurgu değişiminde
@@ -157,8 +163,8 @@ veya güncelleme bekletme yok. Bu koşul sağlanamıyorsa mimari BLOCKED kalır.
 - Yeni attestation: **BLOCKED / NOT VERIFIED**; reddedilen release doğrulaması
   tekrar veya başka yoldan tetiklenmez. Eski kanıtlar bunun yerine geçmez.
 
-Sıradaki uygulama işi sabit 13 px widget yazılarının büyük yazı tercihine
-uymasını özgün geometriyle doğrulamaktır. Gerçek oturumda işlevsel KCM
+Sabit 13 px widget yazısı ve büyük yazıda Fonts başlık taşması düzeltildi.
+Sıradaki uygulama işi kalan klavye/odak ve tema durumlarını doğrulamaktır. Gerçek oturumda işlevsel KCM
 ve ayrıcalıklı kayıt karşılaştırmaları da açık kalır.
 Mimari ve köken incelemesi de üretime hazırlık önkoşulu olarak açık tutulur.
 Production kurulum/yayın, push, PR değişikliği, merge veya tag bu turda yapılmadı.
