@@ -17,6 +17,8 @@
 #include <QQmlEngine>
 #include <QQmlContext>
 #include <QAbstractItemModel>
+#include <QJSValue>
+#include <QSet>
 #include <QtTest/QTest>
 #include <QMutex>
 #include <QMutexLocker>
@@ -255,6 +257,32 @@ static void observe()
         for (auto *widget : window->findChildren<QQuickWidget *>()) cards(widget->rootObject(), cardGeometry);
         result["card_geometry"] = cardGeometry;
         result["sidebar_layout"] = sidebarLayout(quick);
+        result["session_kind"] = qEnvironmentVariable("RO_REVIEW_SESSION_KIND", "private");
+        auto observedObjects = window->findChildren<QObject *>();
+        for (auto *widget : window->findChildren<QQuickWidget *>()) {
+            if (!widget->rootObject()) continue;
+            observedObjects.append(widget->rootObject());
+            observedObjects.append(widget->rootObject()->findChildren<QObject *>());
+        }
+        QSet<QObject *> seen;
+        for (auto *object : observedObjects) {
+            if (seen.contains(object)) continue;
+            seen.insert(object);
+            const auto powerService = object->property("powerManagementServiceRegistered");
+            if (powerService.isValid()) result["power_management_service_registered"] = powerService.toBool();
+            if (auto *model = qobject_cast<QAbstractItemModel *>(object)) {
+                const QByteArray name = object->metaObject()->className();
+                if (name.contains("SinkModel")) result["audio_sink_model_rows"] = model->rowCount();
+                if (name.contains("SourceModel")) result["audio_source_model_rows"] = model->rowCount();
+            }
+            auto *backend = object->property("inputBackend").value<QObject *>();
+            if (!backend) continue;
+            const auto devices = quick->engine()->newQObject(backend).property("inputDevices");
+            if (devices.hasProperty("length")) {
+                result["mouse_input_device_count"] = devices.property("length").toInt();
+                result["mouse_backend_class"] = backend->metaObject()->className();
+            }
+        }
         if (qEnvironmentVariableIsSet("RO_REVIEW_ACTIONS")) {
             result["temporary_config_save_test_performed"] = true;
             const auto tested = actions(window, quick);

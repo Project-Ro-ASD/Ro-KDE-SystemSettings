@@ -45,6 +45,12 @@ On görünür ana kategori ayrı geçici profillerde gerçek tıklamayla açıld
 yükleme hata paneli yok. [Açılış kanıtı](evidence/ro-ui-quality/category-openings.json).
 Bu, alt KCM'lerin tamamını veya gerçek oturum servislerinin işlevlerini kapsamaz.
 
+Gerçek Plasma kullanıcı D-Bus'unda stock/Ro Mouse, Sound, Power Management,
+Notifications açılış/kapanışı **8/8 PASS**. Stock/Ro Mouse 8 backend aygıt kaydı
+okuyor; PowerDevil servisi ikisinde de kayıtlı. Özel bus referansında sırasıyla
+0/false. [Gerçek oturum kapsamı](REAL-SESSION-TESTS.md). Target ayar kaydı ve
+Polkit denenmedi; 2. adımın bunları kapsayan kabulü hâlâ açık.
+
 Önce Fonts gibi geri alınabilir ayarlarda kaydedilmemiş değişiklikle başka
 KCM'ye geçiş denenmeli. İptal, kaydet ve vazgeç seçeneklerinin her biri;
 ileri/geri, arama sonucu ve pencere kapatmayla ayrı doğrulanmalı. Amaç yalnız

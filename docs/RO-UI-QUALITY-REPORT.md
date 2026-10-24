@@ -148,7 +148,10 @@ değildir. [Networking kanıtı](evidence/ro-ui-quality/network-category.json).
   `7b35b08` commit'indeki kanıtlarında korunur. Bu turda host/provider silinmedi.
 - Mouse geçici oturumunda “No pointing devices found” gösterir. Powerdevil ve
   ses gibi oturum servislerine bağımlı sayfaların açılması donanım işlevi PASS
-  değildir. Yeni testler hostun kullanıcı D-Bus'unu paylaşmaz.
+  değildir. İlk testler hostun kullanıcı D-Bus'unu paylaşmaz.
+  Sonraki [gerçek oturum salt okunur karşılaştırması](REAL-SESSION-TESTS.md)
+  8/8 açılış/kapanış geçti: stock ve Ro 8 Mouse aygıt kaydı ve kayıtlı
+  PowerDevil servisi okudu. Ayar değiştirme, ses I/O ve Polkit buna dahil değildir.
 - Gerçek Polkit parola/onay/reddetme, diğer kategorilerde ve diğer KCM'lerle bütün
   kaydedilmemiş ayar yolları, bütün kontrollerin aktif/pasif/hover/focus durumları, ekran okuyucu,
   uzun günlük kullanım ve oturum yeniden başlatma **NOT VERIFIED**.

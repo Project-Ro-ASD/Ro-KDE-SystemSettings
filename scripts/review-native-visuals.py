@@ -33,6 +33,7 @@ p.add_argument('--font-size', type=int, help='temporary KDE general font point s
 p.add_argument('--module', default='kcm_fonts')
 p.add_argument('--binary', type=Path, default=Path('/usr/bin/systemsettings'))
 p.add_argument('--native-shell', action='store_true', help='partial selector prototype only, without legacy interposition')
+p.add_argument('--real-session-read-only', action='store_true', help='read-only allowed KCMs on the real Plasma user bus; refuses an existing System Settings instance')
 p.add_argument('--runs', type=int, default=1)
 a = p.parse_args()
 if not a.measure and not a.observer:
@@ -53,12 +54,38 @@ if bool(a.unsaved_target) != bool(a.unsaved_module_title) or (a.unsaved_target a
     p.error('category target and module title must be supplied together for category tests')
 if not 1 <= a.cycles <= 100 or a.runs < 1:
     p.error('cycles must be 1..100 and runs must be positive')
+if a.real_session_read_only and (a.measure or a.actions or a.unsaved_route or a.native_shell
+        or a.binary.resolve() != Path('/usr/bin/systemsettings').resolve()
+        or a.module not in {'kcm_fonts', 'kcm_mouse', 'kcm_pulseaudio', 'kcm_notifications', 'kcm_powerdevilprofilesconfig'}):
+    p.error('real-session mode allows only listed native read-only KCM captures; no actions, saves or alternate binary')
+
+def bus_call(method, service):
+    return subprocess.check_output(['busctl', '--user', 'call', 'org.freedesktop.DBus',
+        '/org/freedesktop/DBus', 'org.freedesktop.DBus', method, 's', service], text=True).strip()
+
+def check_real_session():
+    if bus_call('NameHasOwner', 'org.kde.KWin') != 'b true':
+        p.error('real Plasma KWin service is not available')
+    if bus_call('NameHasOwner', 'org.kde.systemsettings') != 'b false':
+        p.error('an existing System Settings owns the real user bus; it will not be activated or replaced')
+
+def descendants(pid):
+    try:
+        children = [int(n) for n in Path(f'/proc/{pid}/task/{pid}/children').read_text().split()]
+    except FileNotFoundError:
+        return []
+    return children + [d for c in children for d in descendants(c)]
+
+if a.real_session_read_only:
+    check_real_session()
 out = a.output.resolve()
 if not out.is_relative_to(root / '.work') or out.exists():
     p.error('output must be a NEW directory under .work/')
 out.mkdir(parents=True)
 samples = []
 for run in range(a.runs):
+    if a.real_session_read_only:
+        check_real_session()
     case = out / str(run)
     case.mkdir()
     home = case / 'home'
@@ -70,7 +97,7 @@ for run in range(a.runs):
         text += f'\n[General]\nfont=Noto Sans,{a.font_size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular\n'
     (config / 'kdeglobals').write_text(text + '\n[KDE]\nwidgetStyle=Breeze\n')
     runtime = os.environ['XDG_RUNTIME_DIR']
-    args = ['dbus-run-session', '--', 'bwrap', '--ro-bind', '/', '/',
+    args = ([] if a.real_session_read_only else ['dbus-run-session', '--']) + ['bwrap', '--ro-bind', '/', '/',
             '--dev-bind', '/dev', '/dev',
             '--bind', '/tmp', '/tmp', '--bind', runtime, runtime,
             '--bind', str(home), str(Path.home()), '--bind', str(root), str(root),
@@ -78,12 +105,13 @@ for run in range(a.runs):
             '--ro-overlay', '/usr/share']
     env = os.environ.copy()
     for key in list(env):
-        if key.startswith(('RO_NATIVE_TEST_', 'QML_', 'RO_SYSTEMSETTINGS_')) or key == 'LD_PRELOAD':
+        if key.startswith(('RO_NATIVE_TEST_', 'QML_', 'RO_SYSTEMSETTINGS_', 'RO_REVIEW_')) or key == 'LD_PRELOAD':
             env.pop(key, None)
     env.update(HOME=str(Path.home()), XDG_CONFIG_HOME=str(Path.home() / '.config'),
                XDG_DATA_HOME=str(Path.home() / '.local/share'), XDG_CACHE_HOME=str(Path.home() / '.cache'),
                QT_QPA_PLATFORM='wayland', QT_QPA_PLATFORMTHEME='kde', QT_SCALE_FACTOR=a.scale,
                QT_LOGGING_RULES='*.debug=false;*.info=false', RO_REVIEW_OUTPUT=str(case / 'window'))
+    env['RO_REVIEW_SESSION_KIND'] = 'real-read-only' if a.real_session_read_only else 'private'
     if a.actions:
         env['RO_REVIEW_ACTIONS'] = '1'
         env['RO_REVIEW_CYCLES'] = str(a.cycles)
@@ -114,14 +142,14 @@ for run in range(a.runs):
         process = subprocess.Popen(args, env=env, stdout=log, stderr=log)
         metrics = {}
         try:
+            if a.real_session_read_only:
+                time.sleep(1)
+                owned = int(bus_call('GetConnectionUnixProcessID', 'org.kde.systemsettings').split()[1])
+                if owned not in [process.pid] + descendants(process.pid):
+                    raise RuntimeError('System Settings bus owner is not this test process')
+                metrics['real_session_guard'] = {'kwin_present': True, 'systemsettings_pid_matches_own_child': True}
             if a.measure:
                 time.sleep(2)
-                def descendants(pid):
-                    try:
-                        children = [int(n) for n in Path(f'/proc/{pid}/task/{pid}/children').read_text().split()]
-                    except FileNotFoundError:
-                        return []
-                    return children + [d for c in children for d in descendants(c)]
                 pid = next(pid for pid in descendants(process.pid)
                            if Path(f'/proc/{pid}/comm').read_text().strip() == 'systemsettings')
                 def sample():
@@ -147,8 +175,8 @@ for run in range(a.runs):
             process.terminate()
             process.wait(timeout=5)
             code = 124
-        except (StopIteration, FileNotFoundError, ProcessLookupError, PermissionError) as exc:
-            metrics['measurement_error'] = repr(exc)
+        except (StopIteration, FileNotFoundError, ProcessLookupError, PermissionError, RuntimeError, subprocess.CalledProcessError) as exc:
+            metrics['session_error' if a.real_session_read_only else 'measurement_error'] = repr(exc)
             process.terminate()
             process.wait(timeout=5)
             code = 125

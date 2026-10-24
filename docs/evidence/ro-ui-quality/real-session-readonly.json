@@ -1,0 +1,664 @@
+{
+  "date": "2026-10-24",
+  "real_session_comparison": {
+    "source_base": "187b64fa665cddbf250fc77e6e3d0d0081be151a",
+    "scope": "real Plasma user bus and Wayland; temporary HOME; read-only native KCM captures",
+    "files_sha256": {
+      "tests/quality-observer.cpp": "66a6a2a530d1e3fd9d6cebcc8999ef11477e7a3fc0cf3886a1bb59a75f159f01",
+      "tests/quality-unsaved.h": "6216c6ec885fa7a77aa5b739b1367c684e861eb5f40d131fb3e83a5d56e0497d",
+      "tests/run-real-session-readonly.py": "0814155cc4a89bb57360ff3dbd1df6db0551bd671cca918989d4d7026094f1b5",
+      "scripts/review-native-visuals.py": "1bf4e0a09c6135fe7ee9c9eca4c1abdc9c07dd4b33603712a1546ca5cb187283"
+    },
+    "observer_binary_sha256": "f7083dc86b3f7c3d78308ae4884aaa278a98a99690596b5ab48e26db40abf4b9",
+    "cases": [
+      {
+        "skin": "stock",
+        "module": "kcm_mouse",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_mouse",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/stock-kcm_mouse"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.525593170999855,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [],
+            "mouse_backend_class": "KWinWaylandBackend",
+            "mouse_input_device_count": 8,
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "privileged_action_performed": false,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_136",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 270,
+              "sidebar_width": 270,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "stock",
+        "module": "kcm_pulseaudio",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_pulseaudio",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/stock-kcm_pulseaudio"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.525628486999267,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [],
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "privileged_action_performed": false,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_136",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 270,
+              "sidebar_width": 270,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "stock",
+        "module": "kcm_powerdevilprofilesconfig",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_powerdevilprofilesconfig",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/stock-kcm_powerdevilprofilesconfig"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.4763694560006115,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [],
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "power_management_service_registered": true,
+            "privileged_action_performed": false,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_136",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 270,
+              "sidebar_width": 270,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "stock",
+        "module": "kcm_notifications",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_notifications",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/stock-kcm_notifications"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.4764634630009823,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [],
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "privileged_action_performed": false,
+            "root_base_url": "qrc:/qt/qml/org/kde/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_136",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 270,
+              "sidebar_width": 270,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "ro",
+        "module": "kcm_mouse",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_mouse",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/ro-kcm_mouse",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.224663111001064,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [
+              {
+                "color": "#2b2d2f",
+                "height": 169,
+                "radius": 12,
+                "width": 780
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 116,
+                "radius": 12,
+                "width": 780
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 174,
+                "radius": 12,
+                "width": 780
+              }
+            ],
+            "mouse_backend_class": "KWinWaylandBackend",
+            "mouse_input_device_count": 8,
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "privileged_action_performed": false,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_166",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 306,
+              "sidebar_width": 306,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "ro",
+        "module": "kcm_pulseaudio",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_pulseaudio",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/ro-kcm_pulseaudio",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.324528299001031,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [
+              {
+                "color": "#2b2d2f",
+                "height": 98,
+                "radius": 12,
+                "width": 893
+              }
+            ],
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "privileged_action_performed": false,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_166",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 306,
+              "sidebar_width": 306,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "ro",
+        "module": "kcm_powerdevilprofilesconfig",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_powerdevilprofilesconfig",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/ro-kcm_powerdevilprofilesconfig",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.526040233000458,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [
+              {
+                "color": "#2b2d2f",
+                "height": 187,
+                "radius": 12,
+                "width": 885
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 184,
+                "radius": 12,
+                "width": 885
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 123,
+                "radius": 12,
+                "width": 885
+              }
+            ],
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "power_management_service_registered": true,
+            "privileged_action_performed": false,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_166",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 306,
+              "sidebar_width": 306,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "skin": "ro",
+        "module": "kcm_notifications",
+        "command": [
+          "python3",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+          "--real-session-read-only",
+          "--stage",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+          "--observer",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/observer-final.so",
+          "--scheme",
+          "/usr/share/color-schemes/RoDark.colors",
+          "--module",
+          "kcm_notifications",
+          "--output",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/real-session-review/comparison/ro-kcm_notifications",
+          "--loader",
+          "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so"
+        ],
+        "runner_exit": 0,
+        "passed": true,
+        "results": [
+          {
+            "run": 0,
+            "exit_code": 0,
+            "process_lifetime_seconds": 3.4252240620007797,
+            "lifetime_is_not_startup_or_frame_time": true,
+            "real_session_guard": {
+              "kwin_present": true,
+              "systemsettings_pid_matches_own_child": true
+            },
+            "application_font_point_size": 10,
+            "card_geometry": [
+              {
+                "color": "#2b2d2f",
+                "height": 152,
+                "radius": 12,
+                "width": 881
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 118,
+                "radius": 12,
+                "width": 881
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 117,
+                "radius": 12,
+                "width": 881
+              },
+              {
+                "color": "#2b2d2f",
+                "height": 71,
+                "radius": 12,
+                "width": 881
+              }
+            ],
+            "native_close_accepted": true,
+            "platform": "wayland",
+            "privileged_action_performed": false,
+            "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+            "root_type": "Main_QMLTYPE_166",
+            "screenshot_saved": true,
+            "session_kind": "real-read-only",
+            "shutdown_mode": "native_window_close",
+            "sidebar_layout": {
+              "current_page_width": 306,
+              "sidebar_width": 306,
+              "verified": true,
+              "visible_pages": 1
+            },
+            "test_observer": true,
+            "user_configuration_modified": false
+          }
+        ],
+        "stderr": ""
+      }
+    ],
+    "not_verified": [
+      "target settings save",
+      "Polkit approval/rejection",
+      "all controls/functions",
+      "full daily use"
+    ]
+  },
+  "private_reference": [
+    {
+      "module": "kcm_mouse",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/network-category-review/ro-stage",
+        "--loader",
+        ".work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/real-session-review/observer-final.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--module",
+        "kcm_mouse",
+        "--output",
+        ".work/real-session-review/private-kcm_mouse"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.4226544739995006,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [],
+          "mouse_backend_class": "KWinWaylandBackend",
+          "mouse_input_device_count": 0,
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    },
+    {
+      "module": "kcm_powerdevilprofilesconfig",
+      "command": [
+        "python3",
+        "scripts/review-native-visuals.py",
+        "--stage",
+        ".work/network-category-review/ro-stage",
+        "--loader",
+        ".work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        ".work/real-session-review/observer-final.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--module",
+        "kcm_powerdevilprofilesconfig",
+        "--output",
+        ".work/real-session-review/private-kcm_powerdevilprofilesconfig"
+      ],
+      "exit": 0,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.371764550998705,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#000000",
+              "height": 47,
+              "radius": 12,
+              "width": 885
+            },
+            {
+              "color": "#000000",
+              "height": 169,
+              "radius": 12,
+              "width": 885
+            },
+            {
+              "color": "#000000",
+              "height": 47,
+              "radius": 12,
+              "width": 885
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "power_management_service_registered": false,
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ]
+    }
+  ],
+  "production_install_performed": false,
+  "new_attestation": "BLOCKED / NOT VERIFIED",
+  "limitations": [
+    "Mouse settings were read, not changed",
+    "Audio and Notifications rendered/closed; functional controls and audio I/O not tested",
+    "PowerDevil service was present; profile/brightness/suspend operations not tested",
+    "Polkit not tested",
+    "Temporary settings profile, not the full real user configuration"
+  ],
+  "private_capture_hashes": {
+    "stock-kcm_mouse": "67b421cde07233d66ae58b9d87298eff1fd0233f7faab3ae472f0667734b8d7d",
+    "stock-kcm_pulseaudio": "0e19abcf6bd3d62b630b5d3e46aa9003be59309dc067f26d622e6c0600dbb015",
+    "stock-kcm_powerdevilprofilesconfig": "016a10cc7ce591dbbb7f7e58169a04e2d7daad16c607a2df76289502f24c4292",
+    "stock-kcm_notifications": "ff0c5ba506a3fe08ebfbcc224301f5d9521e6b862ed7d11e76aadd5aedc7327c",
+    "ro-kcm_mouse": "96eece8f2ce6f0177e75fa81217bc9cceaa35feaed8b17dd4670e3796aed64d5",
+    "ro-kcm_pulseaudio": "b88d8b9c2aedc17d79fc375417de7b401f2639709dd55541715445a18081de12",
+    "ro-kcm_powerdevilprofilesconfig": "d21979da2535347a20c28d04e5518bf6fa9eeb9b29d5046a0b7f44012045b17f",
+    "ro-kcm_notifications": "064e147ad23598a581db1f1079ebb4224a5a3cb75522871130c8dfa5e77d861a"
+  },
+  "existing_instance_guard": {
+    "second_exit": 2,
+    "second_stderr": "usage: review-native-visuals.py [-h] --stage STAGE [--loader LOADER]\n                                [--observer OBSERVER] [--measure] [--actions]\n                                [--unsaved-route {close,search,category,history}]\n                                [--unsaved-choice {apply,discard,cancel,retain}]\n                                [--unsaved-activation {pointer,keyboard}]\n                                [--unsaved-target UNSAVED_TARGET]\n                                [--unsaved-module-title UNSAVED_MODULE_TITLE]\n                                [--cycles CYCLES] --scheme SCHEME\n                                --output OUTPUT [--scale SCALE]\n                                [--font-size FONT_SIZE] [--module MODULE]\n                                [--binary BINARY] [--native-shell]\n                                [--real-session-read-only] [--runs RUNS]\nreview-native-visuals.py: error: an existing System Settings owns the real user bus; it will not be activated or replaced\n",
+    "second_output_directory_created": false,
+    "first_exit": 0,
+    "first_still_mouse_device_count": 8
+  }
+}
