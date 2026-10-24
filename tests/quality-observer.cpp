@@ -296,6 +296,14 @@ static void observe()
             result["actions_verified"] = passed;
         }
         const int status = !saved ? 21 : (result.contains("actions_verified") && !result.value("actions_verified").toBool() ? 22 : 0);
+        const int hold = qBound(0, qEnvironmentVariableIntValue("RO_REVIEW_HOLD_OPEN_SECONDS"), 180);
+        if (hold > 0 && !status) {
+            result["read_only_hold_seconds"] = hold;
+            QFile file(output + ".json");
+            if (file.open(QIODevice::WriteOnly)) file.write(QJsonDocument(result).toJson());
+            QTimer::singleShot(hold * 1000, window, [window] { window->close(); });
+            return;
+        }
         // Exercise KDE's closeEvent before QApplication teardown. Exiting the
         // event loop directly leaves the Audio KCM alive during static cleanup.
         const bool closed = window->close();

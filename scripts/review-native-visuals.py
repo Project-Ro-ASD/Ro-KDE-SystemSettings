@@ -34,6 +34,7 @@ p.add_argument('--module', default='kcm_fonts')
 p.add_argument('--binary', type=Path, default=Path('/usr/bin/systemsettings'))
 p.add_argument('--native-shell', action='store_true', help='partial selector prototype only, without legacy interposition')
 p.add_argument('--real-session-read-only', action='store_true', help='read-only allowed KCMs on the real Plasma user bus; refuses an existing System Settings instance')
+p.add_argument('--hold-open-seconds', type=int, default=0, help='keep a read-only real-session test window open, at most 180 seconds')
 p.add_argument('--runs', type=int, default=1)
 a = p.parse_args()
 if not a.measure and not a.observer:
@@ -58,6 +59,8 @@ if a.real_session_read_only and (a.measure or a.actions or a.unsaved_route or a.
         or a.binary.resolve() != Path('/usr/bin/systemsettings').resolve()
         or a.module not in {'kcm_fonts', 'kcm_mouse', 'kcm_pulseaudio', 'kcm_notifications', 'kcm_powerdevilprofilesconfig'}):
     p.error('real-session mode allows only listed native read-only KCM captures; no actions, saves or alternate binary')
+if not 0 <= a.hold_open_seconds <= 180 or (a.hold_open_seconds and not a.real_session_read_only):
+    p.error('hold-open is only for a real read-only session, 0..180 seconds')
 
 def bus_call(method, service):
     return subprocess.check_output(['busctl', '--user', 'call', 'org.freedesktop.DBus',
@@ -112,6 +115,8 @@ for run in range(a.runs):
                QT_QPA_PLATFORM='wayland', QT_QPA_PLATFORMTHEME='kde', QT_SCALE_FACTOR=a.scale,
                QT_LOGGING_RULES='*.debug=false;*.info=false', RO_REVIEW_OUTPUT=str(case / 'window'))
     env['RO_REVIEW_SESSION_KIND'] = 'real-read-only' if a.real_session_read_only else 'private'
+    if a.hold_open_seconds:
+        env['RO_REVIEW_HOLD_OPEN_SECONDS'] = str(a.hold_open_seconds)
     if a.actions:
         env['RO_REVIEW_ACTIONS'] = '1'
         env['RO_REVIEW_CYCLES'] = str(a.cycles)
@@ -170,7 +175,7 @@ for run in range(a.runs):
                            'measured_process_includes_observer': False}
                 # This PID is a descendant of this run's own dbus-run-session.
                 os.kill(pid, signal.SIGTERM)
-            code = process.wait(timeout=90 if a.actions else 30)
+            code = process.wait(timeout=a.hold_open_seconds + 30 if a.hold_open_seconds else (90 if a.actions else 30))
         except subprocess.TimeoutExpired:
             process.terminate()
             process.wait(timeout=5)

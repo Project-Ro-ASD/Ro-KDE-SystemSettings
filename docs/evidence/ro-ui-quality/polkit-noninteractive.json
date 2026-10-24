@@ -1,0 +1,58 @@
+{
+  "action": "org.kde.fontinst.manage",
+  "interactive": false,
+  "expected": null,
+  "scope": "installed policy/agent authorization only for the original native test PID",
+  "helper_executed": false,
+  "kcm_save_invoked": false,
+  "password_collected": false,
+  "privileged_kcm_save": "NOT VERIFIED",
+  "new_attestation": "BLOCKED / NOT VERIFIED",
+  "source_base": "c6ac85263ea616b045bd55860b21b4136a1cc2b7",
+  "files_sha256": {
+    "scripts/review-native-polkit.py": "6743d1199d748f95bb60bf76e4af2a895453e768fbdab0848b387f1ef9e34848",
+    "scripts/review-native-visuals.py": "21171e67b9acbfdf126a8579b0e6426126ad9c389d22e88946eab6734e20816b",
+    "tests/quality-observer.cpp": "d9ac4ad800aeb7c88f9dd259118d0b4202587e64879d5da34f0da984c0c2b477"
+  },
+  "observer_binary_sha256": "76af46c48a64d1e763c2ab39d4482c3e9e61e008bbdeb25da372d8f186f441a9",
+  "installed_policy_sha256": "a0a6035ded189bfba0329397bb6266c91b989b05d2573a0592ef83a2f75a1664",
+  "capture_command": [
+    "python3",
+    "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+    "--real-session-read-only",
+    "--hold-open-seconds",
+    "8",
+    "--module",
+    "kcm_fonts",
+    "--stage",
+    "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+    "--loader",
+    "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+    "--observer",
+    "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/polkit-review/observer.so",
+    "--scheme",
+    "/usr/share/color-schemes/RoDark.colors",
+    "--output",
+    "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/polkit-review/verified-noninteractive-probe/subject"
+  ],
+  "subject": {
+    "pid": 150990,
+    "start_time_ticks": "1350477",
+    "uid": 1000,
+    "bus_pid_matches_own_child": true
+  },
+  "policy_check_command": [
+    "pkcheck",
+    "--action-id",
+    "org.kde.fontinst.manage",
+    "--process",
+    "150990,1350477,1000"
+  ],
+  "returncode": 2,
+  "outcome": "authentication-required",
+  "stdout": "polkit\\56result=auth_admin_keep\npolkit\\56retains_authorization_after_challenge=1\n",
+  "stderr": "Authorization requires authentication and -u wasn't passed.\n",
+  "expected_outcome_matched": null,
+  "own_window_close_requested": true,
+  "capture_exit": 0
+}

@@ -49,7 +49,13 @@ Gerçek Plasma kullanıcı D-Bus'unda stock/Ro Mouse, Sound, Power Management,
 Notifications açılış/kapanışı **8/8 PASS**. Stock/Ro Mouse 8 backend aygıt kaydı
 okuyor; PowerDevil servisi ikisinde de kayıtlı. Özel bus referansında sırasıyla
 0/false. [Gerçek oturum kapsamı](REAL-SESSION-TESTS.md). Target ayar kaydı ve
-Polkit denenmedi; 2. adımın bunları kapsayan kabulü hâlâ açık.
+interaktif Polkit denenmedi; 2. adımın bunları kapsayan kabulü hâlâ açık.
+
+Polkit hazırlığı: orijinal native test PID'si için etkileşimsiz KDE font
+politikası sorgusu kimlik doğrulama istedi ve yetki vermedi. Helper/KCM save
+çalıştırılmadı. [Polkit kapsamı](POLKIT-TEST.md). İptal/onay için kullanıcıya
+hazır olup olmadığı soruldu; yanıt gelmeden interaktif sorgu başlatılmaz.
+Bu insan adımı beklerken sonraki başlıkların bağımsız analizleri yapılabilir.
 
 Önce Fonts gibi geri alınabilir ayarlarda kaydedilmemiş değişiklikle başka
 KCM'ye geçiş denenmeli. İptal, kaydet ve vazgeç seçeneklerinin her biri;
