@@ -1,0 +1,903 @@
+{
+  "source_base": "f4b2a47cdb0ad443ba31db8cda04e6c0333159cf",
+  "scope": "native category opening after discarding a temporary Fonts change; private user D-Bus",
+  "files_sha256": {
+    "tests/quality-observer.cpp": "d8fa6808d74808b2a92b87bac8122eea843f8ff4d3c78b774f7b406914743adc",
+    "tests/quality-unsaved.h": "6216c6ec885fa7a77aa5b739b1367c684e861eb5f40d131fb3e83a5d56e0497d",
+    "tests/run-category-smoke.py": "2f6efc7d36ebe4eb9df51118663f2c8c01b5158af126196717b24881819b2701",
+    "scripts/review-native-visuals.py": "73db531b8051ce57e36197d681de6eaa718ad8bdff4148e40d5622163a59c62c",
+    "overrides/qml/systemsettings/CategoriesPage.qml": "8c0bf5854e99b04bce871d7280dff277b61d660ddf7ef62500b25d890d8fd2a5"
+  },
+  "observer_binary_sha256": "3c61c2d8b04b4109e9d22f5a09e6901dba019824600327aa432227938689d913",
+  "cases": [
+    {
+      "category": "Input & Output",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Input & Output",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/0"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.125365989999409,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 0,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Input & Output",
+          "target_category_row": 0,
+          "target_class": "CategoryItem_QMLTYPE_96_QML_143",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Keyboard [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Connected Devices",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Connected Devices",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/1"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.024897911000153,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 1,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Connected Devices",
+          "target_category_row": 1,
+          "target_class": "CategoryItem_QMLTYPE_53_QML_146",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Bluetooth [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Networking",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Networking",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/2"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 6.026827536999917,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 2,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": true,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Networking",
+          "target_category_row": 2,
+          "target_class": "CategoryItem_QMLTYPE_44_QML_143",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Wi-Fi & Networking [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Appearance & Style",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Appearance & Style",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/3"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 4.873798420001549,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 3,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Appearance & Style",
+          "target_category_row": 3,
+          "target_class": "CategoryItem_QMLTYPE_146_QML_160",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Wallpaper [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Quick Settings",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Quick Settings",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/4"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.225132289000612,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 4,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 0,
+          "target_category_name": "Quick Settings",
+          "target_category_row": 4,
+          "target_class": "CategoryItem_QMLTYPE_111_QML_160",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Quick Settings [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Apps & Windows",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Apps & Windows",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/5"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.275669294000181,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 5,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Apps & Windows",
+          "target_category_row": 5,
+          "target_class": "CategoryItem_QMLTYPE_106_QML_143",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Default Applications [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Workspace",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Workspace",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/6"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 4.8241255009997985,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 6,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Workspace",
+          "target_category_row": 6,
+          "target_class": "CategoryItem_QMLTYPE_130_QML_143",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "General Behavior [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Security & Privacy",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Security & Privacy",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/7"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.67606179699942,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 7,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Security & Privacy",
+          "target_category_row": 7,
+          "target_class": "CategoryItem_QMLTYPE_92_QML_146",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Login Screen [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "Language & Time",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "Language & Time",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/8"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.025167537998641,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 8,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "Language & Time",
+          "target_category_row": 8,
+          "target_class": "CategoryItem_QMLTYPE_107_QML_143",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "Region & Language [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "category": "System",
+      "command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--unsaved-route",
+        "category",
+        "--unsaved-choice",
+        "discard",
+        "--unsaved-target",
+        "System",
+        "--unsaved-module-title",
+        "*",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/category-smoke/initial/9"
+      ],
+      "runner_exit": 0,
+      "passed": true,
+      "results": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 5.675539075000415,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "activation": "pointer",
+          "active_category_after_action": 9,
+          "category_names": [
+            "Input & Output",
+            "Connected Devices",
+            "Networking",
+            "Appearance & Style",
+            "Quick Settings",
+            "Apps & Windows",
+            "Workspace",
+            "Security & Privacy",
+            "Language & Time",
+            "System"
+          ],
+          "changed_font_persisted": false,
+          "choice": "discard",
+          "config_bytes_unchanged": true,
+          "dialog_button_clicked": true,
+          "dialog_buttons": [
+            {
+              "role": 1,
+              "text": "&Cancel"
+            },
+            {
+              "role": 5,
+              "text": "&Apply"
+            },
+            {
+              "role": 6,
+              "text": "&Discard"
+            }
+          ],
+          "dialog_class": "KMessageDialog",
+          "dialog_seen": true,
+          "dirty_before_action": true,
+          "fonts_backend_retained": false,
+          "native_category_activation_signals": 1,
+          "original_category_row": 2,
+          "pending_font_retained": false,
+          "request_returned_true": true,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "route": "category",
+          "same_row_before_selection": false,
+          "sidebar_page_after_action": 1,
+          "target_category_name": "System",
+          "target_category_row": 9,
+          "target_class": "CategoryItem_QMLTYPE_77_QML_163",
+          "target_clicked_signals": 1,
+          "verified": true,
+          "visible_module_load_errors": [],
+          "window_title": "About this System [*]",
+          "window_visible": true
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "not_verified": [
+    "target module save",
+    "Polkit",
+    "all child KCMs",
+    "real user D-Bus/session services"
+  ],
+  "date": "2026-10-24",
+  "new_attestation": "BLOCKED / NOT VERIFIED",
+  "production_install_performed": false
+}

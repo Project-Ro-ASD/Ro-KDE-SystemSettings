@@ -3,6 +3,7 @@
 #include <QAbstractButton>
 #include <QDialog>
 #include <QPointer>
+#include <QLabel>
 #include <functional>
 #include <QtTest/QSignalSpy>
 
@@ -337,11 +338,25 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
         const bool roNavigation = !qEnvironmentVariable("RO_SYSTEMSETTINGS_DATA_DIR").isEmpty();
         result["active_category_after_action"] = sidebar->property("activeCategoryRow").toInt();
         result["sidebar_page_after_action"] = stack ? stack->property("currentIndex").toInt() : -1;
+        QJsonArray errors;
+        const auto isLoadError = [](const QString &text) {
+            return text.contains("Could not find plugin", Qt::CaseInsensitive)
+                || text.contains("Error loading QML", Qt::CaseInsensitive)
+                || text.contains("Could not load module", Qt::CaseInsensitive);
+        };
+        for (auto *label : window->findChildren<QLabel *>())
+            if (label->isVisible() && isLoadError(label->text())) errors.append(label->text());
+        for (auto *item : window->findChildren<QQuickItem *>())
+            if (item->isVisible() && isLoadError(item->property("text").toString())) errors.append(item->property("text").toString());
+        result["visible_module_load_errors"] = errors;
+        const auto expectedTitle = qEnvironmentVariable("RO_REVIEW_UNSAVED_MODULE_TITLE", "Default Applications");
+        const bool titleMatches = expectedTitle == "*" ? !result["window_title"].toString().isEmpty()
+            : result["window_title"].toString().contains(expectedTitle);
         routeCorrect = accepted && (cancelled ? bool(setting) && result["active_category_after_action"].toInt() == originalCategory
             && nativeCategorySignals.count() == 0 && (!roNavigation || result["sidebar_page_after_action"].toInt() == 0) : setting.isNull()
             && nativeCategorySignals.count() > 0
             && result["active_category_after_action"].toInt() == target.row()
-            && result["window_title"].toString().contains(qEnvironmentVariable("RO_REVIEW_UNSAVED_MODULE_TITLE", "Default Applications")));
+            && titleMatches && errors.isEmpty());
     }
     result["verified"] = dirty && dialogSeen && clicked && routeCorrect
         && (choice == "apply" ? persisted : configBytes() == before)

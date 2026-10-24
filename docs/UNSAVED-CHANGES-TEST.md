@@ -190,6 +190,15 @@ Eski 18-vaka alt kümesi `--routes close search`, yeni 13-vaka alt kümesi
 
 ## Açık sınırlar
 
+On ana giriş (Input & Output, Connected Devices, Networking, Appearance &
+Style, Quick Settings, Apps & Windows, Workspace, Security & Privacy,
+Language & Time, System) `tests/run-category-smoke.py` ile ayrı profillerde
+gerçek tıklamayla sınandı: **10/10 PASS**. Native modül başlığı boş olmamalı
+ve görünür “Could not find plugin”/QML yükleme hata paneli bulunmamalıdır.
+Wildcard başlık yalnız bu genel açılış taramasında kullanılır; 43-vaka
+matrisindeki belirli modül başlığı kontrollerinin yerine geçmez.
+[Ham açılış kayıtları](evidence/ro-ui-quality/category-openings.json).
+
 Bu testler gerçek Plasma kullanıcı D-Bus'unu paylaşmaz. Polkit onay/ret,
 donanım/oturum servisleri, bütün KCM'ler, bütün kategori yolları, bütün tema/ölçekler
 ve uzun günlük kullanım kabulünü sağlamaz. İleri/geriyle diğer KCM'lerdeki

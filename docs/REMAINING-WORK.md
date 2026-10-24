@@ -40,6 +40,11 @@ Başlangıç alt satırı/üst satır çakışması nedeniyle satır eşitliği 
 kullanılmaz; yeni native aktivasyon sinyali beklenir. Networking native KCM'ye
 metadata ile bağlandı. Ağ profili/bağlantı değişimi ve Polkit hâlâ açık.
 
+On görünür ana kategori ayrı geçici profillerde gerçek tıklamayla açıldı:
+**10/10 açılış PASS**; geçerli native modül başlığı var, görünür plugin/QML
+yükleme hata paneli yok. [Açılış kanıtı](evidence/ro-ui-quality/category-openings.json).
+Bu, alt KCM'lerin tamamını veya gerçek oturum servislerinin işlevlerini kapsamaz.
+
 Önce Fonts gibi geri alınabilir ayarlarda kaydedilmemiş değişiklikle başka
 KCM'ye geçiş denenmeli. İptal, kaydet ve vazgeç seçeneklerinin her biri;
 ileri/geri, arama sonucu ve pencere kapatmayla ayrı doğrulanmalı. Amaç yalnız
@@ -134,7 +139,7 @@ veya güncelleme bekletme yok. Bu koşul sağlanamıyorsa mimari BLOCKED kalır.
 - Yeni attestation: **BLOCKED / NOT VERIFIED**; reddedilen release doğrulaması
   tekrar veya başka yoldan tetiklenmez. Eski kanıtlar bunun yerine geçmez.
 
-Bir sonraki uygulama işi kalan ana kategori açılışlarını ve gerçek
-oturum/Polkit doğrulamasını tamamlamaktır.
+Bir sonraki uygulama işi gerçek oturum servisleriyle salt okunur KCM
+doğrulaması ve ardından Polkit onay/iptal/ret testidir.
 Mimari ve köken incelemesi de üretime hazırlık önkoşulu olarak açık tutulur.
 Production kurulum/yayın, push, PR değişikliği, merge veya tag bu turda yapılmadı.
