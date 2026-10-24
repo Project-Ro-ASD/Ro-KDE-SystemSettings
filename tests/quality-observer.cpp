@@ -257,6 +257,17 @@ static void observe()
         for (auto *widget : window->findChildren<QQuickWidget *>()) cards(widget->rootObject(), cardGeometry);
         result["card_geometry"] = cardGeometry;
         result["sidebar_layout"] = sidebarLayout(quick);
+        QJsonArray footerFonts;
+        for (auto *box : window->findChildren<QDialogButtonBox *>()) {
+            if (!box->button(QDialogButtonBox::Apply)) continue;
+            for (auto *button : box->buttons()) {
+                footerFonts.append(QJsonObject{{"text", button->text()},
+                    {"font_points", button->font().pointSizeF()}, {"font_pixels", button->font().pixelSize()},
+                    {"font_height", button->fontMetrics().height()}, {"height", button->height()},
+                    {"size_hint_width", button->sizeHint().width()}});
+            }
+        }
+        result["footer_button_fonts"] = footerFonts;
         result["session_kind"] = qEnvironmentVariable("RO_REVIEW_SESSION_KIND", "private");
         auto observedObjects = window->findChildren<QObject *>();
         for (auto *widget : window->findChildren<QQuickWidget *>()) {

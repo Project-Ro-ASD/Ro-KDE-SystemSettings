@@ -11,7 +11,6 @@ QTabBar::tab {
     padding: 7px 20px;
     margin: 4px 6px;
     font-weight: 600;
-    font-size: 13px;
     border: 1px solid palette(mid);
 }
 QTabBar::tab:selected {
@@ -48,7 +47,6 @@ QGroupBox::title {
     padding: 0 6px;
     background: transparent;
     color: palette(text);
-    font-size: 13px;
     font-weight: 700;
 }
 
@@ -65,7 +63,6 @@ QPushButton {
     border: 1px solid palette(mid);
     border-radius: 16px;
     padding: 6px 18px;
-    font-size: 13px;
     font-weight: 500;
     color: palette(button-text);
     min-height: 20px;
@@ -132,7 +129,6 @@ QToolButton {
     border: 1px solid palette(mid);
     border-radius: 16px;
     padding: 6px 16px;
-    font-size: 13px;
     font-weight: 500;
     color: palette(button-text);
     outline: none;
@@ -161,7 +157,6 @@ QComboBox {
     border-radius: 16px;
     padding: 5px 28px 5px 14px;
     min-height: 22px;
-    font-size: 13px;
     color: palette(text);
 }
 

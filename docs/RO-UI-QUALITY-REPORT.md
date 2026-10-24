@@ -78,7 +78,7 @@ Son görünüm; özgün kartlar, oval kontroller ve gerçekten yüklenen Ro side
 | `scripts/validate.py` ve geometri/tema sözleşmesi | PASS |
 | QML palet/vurgu değişimi, disabled slider, şekil ve klavye | 4 QtTest sonucu PASS; seçili kontroller, tüm KDE kontrolleri değil |
 | RoLight/RoDark, %100/%125/%150/%200 | Gerçek Wayland ekranında sekiz ayrı geçici profil; görsel kayıtlar alındı |
-| 16 punto yazı | Tek sütun ve Fonts kartlarıyla kaydedildi; QSS alt düğmelerinin sabit yazı ölçüsü hâlâ genel erişilebilirlik sınırı |
+| 16 punto yazı | QSS sabit 13 px kaldırıldı; native alt düğmeler artık tercihe uyuyor. Üst QML düğmesi kesilmesi ve genel erişilebilirlik açık; [kanıt](WIDGET-TEXT-TEST.md) |
 | Fonts Apply/Reset/Defaults | Gerçek KCM ve orijinal KDE düğmeleriyle geçici `kdeglobals` kaydı doğrulandı |
 | Arama | Fonts için sonuçlar, olmayan sorgu için sıfır satır doğrulandı |
 | İleri/geri | 100 singleton isteği ve 100 gerçek pageStack indeksi birlikte doğrulandı; yalnız sinyal sayılması yeterli kabul edilmedi |

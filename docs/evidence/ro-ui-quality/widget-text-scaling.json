@@ -1,0 +1,1382 @@
+{
+  "date": "2026-10-24",
+  "source_base": "8e29e0af1632b73a04826a56cd1e8e2bce6f407e",
+  "scope": "Five QSS fixed font-size removals only; native Fonts snapshot on private D-Bus, plus offscreen Breeze widget focus/typography",
+  "source_sha256": {
+    "overrides/theme/tabs.qss": "d568559f07f905939bc2f348e3324871208e564f4d5a19ce5685d6ebaf1dd862",
+    "tests/quality-observer.cpp": "e5963cff08967458732c886a31d62a5fab23b601e4d3afbfe900c4ae759ae359",
+    "tests/widget-text-smoke.cpp": "879d0447f0059c367b08a639c8dcefaaebbbca3564ff3119c209e7c8c53ca59d"
+  },
+  "observer_sha256": "f4c70245f7046dcb7642c7a0f96fb64a538a190f2e98ac3b7e3ef9182caecfd4",
+  "widget_probe_results": {
+    "before-10": {
+      "controls": [
+        {
+          "control": "QPushButton",
+          "control_font_height": 18,
+          "focus_pixels_changed": 1599,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 18,
+          "height": 34,
+          "size_hint_height": 34,
+          "size_hint_width": 73,
+          "width": 360
+        },
+        {
+          "control": "QToolButton",
+          "control_font_height": 18,
+          "focus_pixels_changed": 667,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 18,
+          "height": 35,
+          "size_hint_height": 35,
+          "size_hint_width": 126,
+          "width": 126
+        },
+        {
+          "control": "QComboBox",
+          "control_font_height": 18,
+          "focus_pixels_changed": 1599,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 18,
+          "height": 34,
+          "size_hint_height": 34,
+          "size_hint_width": 157,
+          "width": 360
+        }
+      ],
+      "font_points": 10,
+      "scope": "Offscreen Breeze renderer; typography and visible keyboard focus, not complete KDE theme/state acceptance",
+      "verified": true
+    },
+    "before-16": {
+      "controls": [
+        {
+          "control": "QPushButton",
+          "control_font_height": 18,
+          "focus_pixels_changed": 1599,
+          "focus_visible": true,
+          "font_scale_respected": false,
+          "global_font_height": 28,
+          "height": 34,
+          "size_hint_height": 34,
+          "size_hint_width": 73,
+          "width": 360
+        },
+        {
+          "control": "QToolButton",
+          "control_font_height": 18,
+          "focus_pixels_changed": 667,
+          "focus_visible": true,
+          "font_scale_respected": false,
+          "global_font_height": 28,
+          "height": 35,
+          "size_hint_height": 35,
+          "size_hint_width": 126,
+          "width": 126
+        },
+        {
+          "control": "QComboBox",
+          "control_font_height": 18,
+          "focus_pixels_changed": 1599,
+          "focus_visible": true,
+          "font_scale_respected": false,
+          "global_font_height": 28,
+          "height": 34,
+          "size_hint_height": 34,
+          "size_hint_width": 157,
+          "width": 360
+        }
+      ],
+      "font_points": 16,
+      "scope": "Offscreen Breeze renderer; typography and visible keyboard focus, not complete KDE theme/state acceptance",
+      "verified": false
+    },
+    "after-10": {
+      "controls": [
+        {
+          "control": "QPushButton",
+          "control_font_height": 18,
+          "focus_pixels_changed": 1599,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 18,
+          "height": 34,
+          "size_hint_height": 34,
+          "size_hint_width": 73,
+          "width": 360
+        },
+        {
+          "control": "QToolButton",
+          "control_font_height": 18,
+          "focus_pixels_changed": 667,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 18,
+          "height": 35,
+          "size_hint_height": 35,
+          "size_hint_width": 126,
+          "width": 126
+        },
+        {
+          "control": "QComboBox",
+          "control_font_height": 18,
+          "focus_pixels_changed": 1599,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 18,
+          "height": 34,
+          "size_hint_height": 34,
+          "size_hint_width": 157,
+          "width": 360
+        }
+      ],
+      "font_points": 10,
+      "scope": "Offscreen Breeze renderer; typography and visible keyboard focus, not complete KDE theme/state acceptance",
+      "verified": true
+    },
+    "after-16": {
+      "controls": [
+        {
+          "control": "QPushButton",
+          "control_font_height": 28,
+          "focus_pixels_changed": 1635,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 28,
+          "height": 43,
+          "size_hint_height": 43,
+          "size_hint_width": 94,
+          "width": 360
+        },
+        {
+          "control": "QToolButton",
+          "control_font_height": 28,
+          "focus_pixels_changed": 931,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 28,
+          "height": 46,
+          "size_hint_height": 46,
+          "size_hint_width": 181,
+          "width": 181
+        },
+        {
+          "control": "QComboBox",
+          "control_font_height": 28,
+          "focus_pixels_changed": 1635,
+          "focus_visible": true,
+          "font_scale_respected": true,
+          "global_font_height": 28,
+          "height": 43,
+          "size_hint_height": 43,
+          "size_hint_width": 210,
+          "width": 360
+        }
+      ],
+      "font_points": 16,
+      "scope": "Offscreen Breeze renderer; typography and visible keyboard focus, not complete KDE theme/state acceptance",
+      "verified": true
+    }
+  },
+  "default_font_pixel_comparisons": [
+    {
+      "control_index": 0,
+      "state": "normal",
+      "before_sha256": "03a0567bf1a33a4e5415ba93665b31dd2110529611c8b88b67aff2a97cfacca7",
+      "after_sha256": "03a0567bf1a33a4e5415ba93665b31dd2110529611c8b88b67aff2a97cfacca7",
+      "identical": true
+    },
+    {
+      "control_index": 0,
+      "state": "focus",
+      "before_sha256": "e307797e08936d86a1ff95b7c90860ea1b8b264dfb214bda6cf18220cf671e36",
+      "after_sha256": "e307797e08936d86a1ff95b7c90860ea1b8b264dfb214bda6cf18220cf671e36",
+      "identical": true
+    },
+    {
+      "control_index": 1,
+      "state": "normal",
+      "before_sha256": "59d1e0bda5aa8e230ab00238f78574e7125a925e85365dc356cfa6ded427b478",
+      "after_sha256": "59d1e0bda5aa8e230ab00238f78574e7125a925e85365dc356cfa6ded427b478",
+      "identical": true
+    },
+    {
+      "control_index": 1,
+      "state": "focus",
+      "before_sha256": "f69c12390b90cec37448c1adc604e5ef89411dc2e57bf4d3033bf1978497c11a",
+      "after_sha256": "f69c12390b90cec37448c1adc604e5ef89411dc2e57bf4d3033bf1978497c11a",
+      "identical": true
+    },
+    {
+      "control_index": 2,
+      "state": "normal",
+      "before_sha256": "bc5084ce0974b817605e7b1f6fd1c73e731e9306765f89629f06d205e724f840",
+      "after_sha256": "bc5084ce0974b817605e7b1f6fd1c73e731e9306765f89629f06d205e724f840",
+      "identical": true
+    },
+    {
+      "control_index": 2,
+      "state": "focus",
+      "before_sha256": "fd0cfd4331253e1744344de94a95e95dd66d68e939c128f0bbb29e76429852a4",
+      "after_sha256": "fd0cfd4331253e1744344de94a95e95dd66d68e939c128f0bbb29e76429852a4",
+      "identical": true
+    }
+  ],
+  "native_results": {
+    "before-RoLight-10": {
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.4216333809963544,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 91,
+              "text": "&Help"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 113,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 96,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 97,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "acd380a91acfce02a5c44e37b11a2cfecdc7cedee0b9d956ac574b09a873523e"
+    },
+    "after-RoLight-10": {
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3215311510066385,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 91,
+              "text": "&Help"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 113,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 96,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 97,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "219b5e177a250cb59557bba091b0e53e5c75bf92bef6c8eb400d3592a26c73d1"
+    },
+    "before-RoLight-16": {
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.321360530993843,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 16,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 91,
+              "text": "&Help"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 113,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 96,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 97,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "d5a6e3f899db569c6754e0b04df024f8dcc30a38f78de0004281f679aa5ebbe6"
+    },
+    "after-RoLight-16": {
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#ffffff",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#ffffff",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3214578129991423,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 16,
+          "card_geometry": [
+            {
+              "color": "#ffffff",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#ffffff",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 108,
+              "text": "&Help"
+            },
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 145,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 117,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 118,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "4d7652fb0d13aa7deeac922f065c62309597da4c29ab8f49f709659e5d58f2e4"
+    },
+    "before-RoDark-10": {
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3215466300025582,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 91,
+              "text": "&Help"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 113,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 96,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 97,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "36cf4ce7abcafeef47beb025391cf946fc9ebe1fc14ec4cf81ef7907a40b6fd9"
+    },
+    "after-RoDark-10": {
+      "window": {
+        "application_font_point_size": 10,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": -1,
+            "font_points": 10,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3212644800005364,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 10,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 91,
+              "text": "&Help"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 113,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 96,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": -1,
+              "font_points": 10,
+              "height": 36,
+              "size_hint_width": 97,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "36cf4ce7abcafeef47beb025391cf946fc9ebe1fc14ec4cf81ef7907a40b6fd9"
+    },
+    "before-RoDark-16": {
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 91,
+            "text": "&Help"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 113,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 96,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 18,
+            "font_pixels": 13,
+            "font_points": -1,
+            "height": 36,
+            "size_hint_width": 97,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.4719140920060454,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 16,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 91,
+              "text": "&Help"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 113,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 96,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 18,
+              "font_pixels": 13,
+              "font_points": -1,
+              "height": 36,
+              "size_hint_width": 97,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "4ae1007d58cff32c5ad1b54d56f1e362406aaa101b7aaa53b92e00de21a20b87"
+    },
+    "after-RoDark-16": {
+      "window": {
+        "application_font_point_size": 16,
+        "card_geometry": [
+          {
+            "color": "#2b2d2f",
+            "height": 309,
+            "radius": 12,
+            "width": 720
+          },
+          {
+            "color": "#2b2d2f",
+            "height": 162,
+            "radius": 12,
+            "width": 720
+          }
+        ],
+        "footer_button_fonts": [
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 108,
+            "text": "&Help"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 145,
+            "text": "&Defaults"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 117,
+            "text": "&Reset"
+          },
+          {
+            "font_height": 28,
+            "font_pixels": -1,
+            "font_points": 16,
+            "height": 43,
+            "size_hint_width": 118,
+            "text": "&Apply"
+          }
+        ],
+        "native_close_accepted": true,
+        "platform": "wayland",
+        "privileged_action_performed": false,
+        "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+        "root_type": "Main_QMLTYPE_166",
+        "screenshot_saved": true,
+        "session_kind": "private",
+        "shutdown_mode": "native_window_close",
+        "sidebar_layout": {
+          "current_page_width": 306,
+          "sidebar_width": 306,
+          "verified": true,
+          "visible_pages": 1
+        },
+        "test_observer": true,
+        "user_configuration_modified": false
+      },
+      "capture": [
+        {
+          "run": 0,
+          "exit_code": 0,
+          "process_lifetime_seconds": 3.3213556109985802,
+          "lifetime_is_not_startup_or_frame_time": true,
+          "application_font_point_size": 16,
+          "card_geometry": [
+            {
+              "color": "#2b2d2f",
+              "height": 309,
+              "radius": 12,
+              "width": 720
+            },
+            {
+              "color": "#2b2d2f",
+              "height": 162,
+              "radius": 12,
+              "width": 720
+            }
+          ],
+          "footer_button_fonts": [
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 108,
+              "text": "&Help"
+            },
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 145,
+              "text": "&Defaults"
+            },
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 117,
+              "text": "&Reset"
+            },
+            {
+              "font_height": 28,
+              "font_pixels": -1,
+              "font_points": 16,
+              "height": 43,
+              "size_hint_width": 118,
+              "text": "&Apply"
+            }
+          ],
+          "native_close_accepted": true,
+          "platform": "wayland",
+          "privileged_action_performed": false,
+          "root_base_url": "file:///usr/share/ro-kde-systemsettings/qml/systemsettings/Main.qml",
+          "root_type": "Main_QMLTYPE_166",
+          "screenshot_saved": true,
+          "session_kind": "private",
+          "shutdown_mode": "native_window_close",
+          "sidebar_layout": {
+            "current_page_width": 306,
+            "sidebar_width": 306,
+            "verified": true,
+            "visible_pages": 1
+          },
+          "test_observer": true,
+          "user_configuration_modified": false
+        }
+      ],
+      "screenshot_sha256": "f7d863487c58574e40cf2c6cd7e54b52b12661ea84a597535603d149a4e9d72b"
+    }
+  },
+  "limits": [
+    "Not all widget states/controls covered; QTabBar and QGroupBox titles lack dedicated runtime typography assertions.",
+    "Native captures use private session bus; not hardware or privileged save acceptance.",
+    "Large-font QML Tümünü Ayarla text is still elided; full accessibility remains open.",
+    "No compositor frame-time or current performance acceptance."
+  ],
+  "new_attestation": "BLOCKED / NOT VERIFIED"
+}

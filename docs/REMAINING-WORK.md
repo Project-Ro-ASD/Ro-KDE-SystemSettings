@@ -73,11 +73,17 @@ yetkilendirme sonucunu veriyor; başarısızlık ve iptal yolu da kanıtlı.
 
 ## 3. Kalan görünüm ve erişilebilirlik açıklarını gider — açık
 
+2026-10-24: beş sabit 13 px QSS kuralı kaldırıldı. Üç Breeze widget'ında
+16 pt tercihine uyum ve görünür odak geçti; 10 pt altı ekran görüntüsü byte
+eşit. Native Fonts'ta açık/koyu × 10/16 pt önce/sonra 8 açılış temiz,
+footer 16 pt yazısı 18 → 28 px; 10 pt ölçüleri aynı.
+[Ölçümler ve sınırlar](WIDGET-TEXT-TEST.md). “Tümünü Ayarla…” kesilmesi,
+QTabBar/QGroupBox başlıklarının runtime kontrolü ve genel kabul açık.
+
 Sekiz tema/ölçek kaydı mevcut. Sıradaki hedefler: aktif/pasif pencere,
 hover, klavye focus, disabled ve seçili durumlar; tema/vurgu değişiminde
-açık kalan KCM'lerin yeniden renklenmesi. QSS'deki `outline: none` ve sabit
-13 px yazı kuralları özellikle incelenmeli; büyük yazıda alt düğmeler için
-genel kabul henüz yok. Sorunlar ölçülerek, özgün kart/sidebar/oval geometrisi
+açık kalan KCM'lerin yeniden renklenmesi. Üç seçili widget
+odağı görünür bulundu; bütün focus durumları için genel kabul henüz yok. Sorunlar ölçülerek, özgün kart/sidebar/oval geometrisi
 korunarak düzeltilmeli. Ekran okuyucu kabulü ayrıca gerekli.
 
 **Kapanış ölçütü:** kontrol okunabilir, klavyeyle erişilebilir ve odak görünür;
