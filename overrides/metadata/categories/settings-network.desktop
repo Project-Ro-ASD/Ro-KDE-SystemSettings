@@ -2,6 +2,7 @@
 Type=Service
 X-KDE-System-Settings-Category=network
 X-KDE-System-Settings-Parent-Category=rootcategory
+X-KDE-System-Settings-Category-Module=kcm_networkmanagement
 X-KDE-Weight=30
 Icon=preferences-system-network-connection
 

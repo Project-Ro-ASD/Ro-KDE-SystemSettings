@@ -128,8 +128,9 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
     QQuickItem *targetDelegate = nullptr;
     const int originalCategory = sidebar ? sidebar->property("activeCategoryRow").toInt() : -1;
     if (route == "category") {
-        const QString targetName = qEnvironmentVariable("RO_SYSTEMSETTINGS_DATA_DIR").isEmpty()
-            ? QStringLiteral("Default Applications") : QStringLiteral("Apps & Windows");
+        const QString targetName = qEnvironmentVariable("RO_REVIEW_UNSAVED_TARGET",
+            qEnvironmentVariable("RO_SYSTEMSETTINGS_DATA_DIR").isEmpty()
+            ? QStringLiteral("Default Applications") : QStringLiteral("Apps & Windows"));
         auto *back = navigationButton(quick, "<", "Back");
         if (back) { clickQuickItem(quick, back); QTest::qWait(300); }
         auto *stack = navigationStack(quick);
@@ -143,7 +144,7 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
             if (index.data().toString() == targetName) target = index;
         }
         result["category_names"] = names;
-        if (!target.isValid() || target.row() == originalCategory) {
+        if (!target.isValid()) {
             result["verified"] = false;
             result["error"] = "Different target category not found";
             return result;
@@ -151,6 +152,7 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
         result["target_category_row"] = target.row();
         result["target_category_name"] = targetName;
         result["original_category_row"] = originalCategory;
+        result["same_row_before_selection"] = target.row() == originalCategory;
         targetDelegate = findQuickItem(quick->rootObject(), [&](QQuickItem *item) {
             return item->isVisible() && item->isEnabled() && item->property("text").toString() == target.data().toString()
                 && item->metaObject()->indexOfSignal("clicked()") >= 0;
@@ -260,6 +262,7 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
     }
 
     bool dialogSeen = false, clicked = false;
+    QSignalSpy nativeCategorySignals(sidebar, SIGNAL(activeCategoryRowChanged()));
     QJsonArray buttons;
     QTimer responder;
     responder.setInterval(40);
@@ -318,6 +321,7 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
     result["dialog_button_clicked"] = clicked;
     result["dialog_buttons"] = buttons;
     result["request_returned_true"] = accepted;
+    result["native_category_activation_signals"] = nativeCategorySignals.count();
     const bool persisted = configBytes().contains(changed.toString().toUtf8());
     result["changed_font_persisted"] = persisted;
     result["config_bytes_unchanged"] = configBytes() == before;
@@ -334,9 +338,10 @@ static QJsonObject unsavedAction(QWidget *window, QQuickWidget *quick)
         result["active_category_after_action"] = sidebar->property("activeCategoryRow").toInt();
         result["sidebar_page_after_action"] = stack ? stack->property("currentIndex").toInt() : -1;
         routeCorrect = accepted && (cancelled ? bool(setting) && result["active_category_after_action"].toInt() == originalCategory
-            && (!roNavigation || result["sidebar_page_after_action"].toInt() == 0) : setting.isNull()
+            && nativeCategorySignals.count() == 0 && (!roNavigation || result["sidebar_page_after_action"].toInt() == 0) : setting.isNull()
+            && nativeCategorySignals.count() > 0
             && result["active_category_after_action"].toInt() == target.row()
-            && result["window_title"].toString().contains("Default Applications"));
+            && result["window_title"].toString().contains(qEnvironmentVariable("RO_REVIEW_UNSAVED_MODULE_TITLE", "Default Applications")));
     }
     result["verified"] = dirty && dialogSeen && clicked && routeCorrect
         && (choice == "apply" ? persisted : configBytes() == before)

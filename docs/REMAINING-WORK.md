@@ -35,6 +35,11 @@ Kategori ve bekleyen Fonts ayarıyla geri/ileri eklendi: genişletilmiş matris
 native KCM bağlantısı düzeltildi. Tüm kategori yolları, diğer KCM'ler, gerçek
 oturum servisleri ve Polkit nedeniyle 2. adım tümüyle kapanmadı.
 
+Networking için 12 ek vaka ve yeni kaynaklarla 31 regresyon vakası geçti.
+Başlangıç alt satırı/üst satır çakışması nedeniyle satır eşitliği tek başına
+kullanılmaz; yeni native aktivasyon sinyali beklenir. Networking native KCM'ye
+metadata ile bağlandı. Ağ profili/bağlantı değişimi ve Polkit hâlâ açık.
+
 Önce Fonts gibi geri alınabilir ayarlarda kaydedilmemiş değişiklikle başka
 KCM'ye geçiş denenmeli. İptal, kaydet ve vazgeç seçeneklerinin her biri;
 ileri/geri, arama sonucu ve pencere kapatmayla ayrı doğrulanmalı. Amaç yalnız
@@ -129,7 +134,7 @@ veya güncelleme bekletme yok. Bu koşul sağlanamıyorsa mimari BLOCKED kalır.
 - Yeni attestation: **BLOCKED / NOT VERIFIED**; reddedilen release doğrulaması
   tekrar veya başka yoldan tetiklenmez. Eski kanıtlar bunun yerine geçmez.
 
-Bir sonraki uygulama işi diğer ana kategori açılışlarını (özellikle ek ara
-seviye kullanan Networking) ve gerçek oturum/Polkit doğrulamasını tamamlamaktır.
+Bir sonraki uygulama işi kalan ana kategori açılışlarını ve gerçek
+oturum/Polkit doğrulamasını tamamlamaktır.
 Mimari ve köken incelemesi de üretime hazırlık önkoşulu olarak açık tutulur.
 Production kurulum/yayın, push, PR değişikliği, merge veya tag bu turda yapılmadı.

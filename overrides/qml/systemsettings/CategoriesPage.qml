@@ -15,6 +15,14 @@ import org.kde.systemsettings.nav 1.0
 Kirigami.ScrollablePage {
     id: mainColumn
     readonly property bool searchMode: searchField.text.length > 0
+    property int categoryActivationSerial: 0
+
+    Connections {
+        target: systemsettings
+        function onActiveCategoryRowChanged() {
+            mainColumn.categoryActivationSerial += 1;
+        }
+    }
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
@@ -180,12 +188,14 @@ Kirigami.ScrollablePage {
 
             onClicked: {
                 if (!enabled) { return; }
-                if (isKCM || mainColumn.searchMode || systemsettings.activeCategoryRow !== index) {
-                    systemsettings.loadModule(categoryView.model.index(index, 0));
-                }
+                const activationBefore = mainColumn.categoryActivationSerial;
+                systemsettings.loadModule(categoryView.model.index(index, 0));
                 // loadModule() may return after native unsaved-changes Cancel.
-                // Follow the category only once KDE confirms it became active.
-                if (!mainColumn.searchMode && (showArrow || isCategory) && systemsettings.activeCategoryRow === index) {
+                // A startup subcategory row can equal another top-level row;
+                // only a new native activation confirms this selection.
+                if (!mainColumn.searchMode && (showArrow || isCategory)
+                    && mainColumn.categoryActivationSerial !== activationBefore
+                    && systemsettings.activeCategoryRow === index) {
                     SettingsNav.level1Title = model.display;
                     SettingsNav.activeCategoryIndex = index;
                     SettingsNav.maxReachedLevel = 1;

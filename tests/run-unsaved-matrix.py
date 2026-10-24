@@ -16,6 +16,7 @@ p = argparse.ArgumentParser(description=__doc__)
 for name in ('stage', 'loader', 'observer', 'scheme', 'output'):
     p.add_argument('--' + name, type=Path, required=True)
 p.add_argument('--routes', nargs='+', choices=('close', 'search', 'category', 'history'), default=['close', 'search', 'category', 'history'])
+p.add_argument('--category-family', choices=('applications', 'network'), default='applications')
 a = p.parse_args()
 out = a.output.resolve()
 if not out.is_relative_to(ROOT / '.work') or out.exists():
@@ -28,12 +29,14 @@ def sha(path):
 report = {
     'source_base': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
     'scope': 'Wayland; private D-Bus; temporary HOME; original KDE binary and Fonts backend',
+    'category_family': a.category_family,
     'files_sha256': {name: sha(ROOT / name) for name in (
         'tests/quality-observer.cpp', 'tests/quality-unsaved.h',
         'tests/run-unsaved-matrix.py', 'scripts/review-native-visuals.py',
         'overrides/qml/systemsettings/SideBarItem.qml',
         'overrides/qml/systemsettings/CategoriesPage.qml',
-        'overrides/metadata/categories/settings-applications.desktop')},
+        'overrides/metadata/categories/settings-applications.desktop',
+        'overrides/metadata/categories/settings-network.desktop')},
     'observer_binary_sha256': sha(a.observer),
     'review_loader_sha256': sha(a.loader),
     'packages': subprocess.check_output(['rpm', '-q', 'plasma-systemsettings', 'plasma-pa',
@@ -56,6 +59,9 @@ for skin, route in itertools.product(('stock', 'ro'), a.routes):
                '--unsaved-activation', activation]
         if skin == 'ro':
             cmd += ['--loader', str(a.loader.resolve())]
+        if route == 'category' and a.category_family == 'network':
+            cmd += ['--unsaved-target', 'Networking' if skin == 'ro' else 'Wi-Fi & Internet',
+                    '--unsaved-module-title', 'Wi-Fi & Networking']
         done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=50)
         result_path = out / name / 'results.json'
         rows = json.loads(result_path.read_text()) if result_path.exists() else []

@@ -8,7 +8,7 @@ Initial upstream buckets:
 | --- | --- | --- |
 | System Settings shell/navigation | KDE systemsettings | `patches/systemsettings/` |
 | Workspace/Desktop KCMs | KDE plasma-desktop | `patches/plasma-desktop/` |
-| Network KCMs | KDE plasma-nm | `patches/plasma-nm/` |
+| Network KCMs | KDE plasma-nm | `patches/plasma-nm/`; native category mapping in `overrides/metadata/categories/settings-network.desktop` |
 | Power KCMs | KDE powerdevil | `patches/powerdevil/` |
 | Display KCMs | KDE kscreen | `patches/kscreen/` |
 | Default Applications KCM | KDE plasma-workspace | Provider unchanged; System Settings category mapping in `overrides/metadata/categories/settings-applications.desktop` |

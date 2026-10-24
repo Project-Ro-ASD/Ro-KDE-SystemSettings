@@ -80,6 +80,53 @@ Bu dar kapsam tüm kategori ağacını, tüm KCM'leri, donanım servislerini vey
 Polkit'i kapatmaz. Sidebar başlığı/taşma gibi bütün görsel durumlar için genel
 FULL UI PASS verilmez. Önceki 18-vaka ve hata kayıtları korunur.
 
+### Networking ve başlangıç satırı çakışması
+
+Networking eklendiğinde bir sınır daha görüldü: doğrudan Fonts açılışında
+`activeCategoryRow` değeri 2, Networking'in üst düzey satırı da 2 olabiliyor.
+Eski handler bu eşitliği “zaten açık” sayıp native `loadModule()` çağrısını
+atlıyordu; bekleyen ayar diyaloğu açılmadan sidebar başka gruba geçiyordu.
+Yalnız çağrı sonrasındaki satır eşitliğine bakmak da İptal'i ayırt edemez.
+
+Handler artık her gerçek seçim isteğini KDE'ye iletir. Ro'nun kategori geçişi,
+çağrı sırasında yeni `activeCategoryRowChanged` sinyali ve hedef satırın native
+durumla eşleşmesiyle doğrulanır. Sayaç tek bir QML integer property ve native
+signal bağlantısıdır; servis, polling veya yeni kayıt/Polkit yolu eklenmez.
+KDE v6.7.5 `SidebarMode::loadModule()` başarılı kategori aktivasyonunda sinyali
+verir, `resolveChanges()` İptal döndürdüğünde önce çıkar. Başka KDE minor
+yığınlarındaki runtime davranışı bu testten çıkarılmaz.
+
+`settings-network.desktop`, mevcut native kategori modülü anahtarıyla
+`kcm_networkmanagement`'a bağlandı. Aynı QML ile yalnız bu anahtar geçici
+stage'den kaldırıldığında beklenen başarısızlık yeniden oluştu: kategori
+aktivasyonu var ama geçerli modül başlığı yok. Anahtarla gerçek QWidget KCM'si
+açılır. Sağlayıcı test hostunda `plasma-nm-6.7.5-1.fc44` paketindedir.
+
+Networking/Wi-Fi & Internet seçimi için stock/Ro × fare/Return × üç seçenek
+**12/12 PASS**; önceki tam matris yeni kaynaklarla **31/31 PASS**. Toplam 43
+başarılı vaka yanında metadata kaldırma negatif testi ayrı saklanır.
+Satır numarası aynı kalan Ro İptal vakalarında gerçek diyalog görülür, aktivasyon
+sinyali sıfırdır ve bekleyen Fonts ayarı korunur. Kabul edilenlerde sinyal
+birdir ve native Wi-Fi & Networking modülü açılır.
+[Networking kanıtı](evidence/ro-ui-quality/network-category.json).
+
+NetworkManager'ın mevcut durum verisini gösteren native ekran yerelde
+incelendi. Ağ tanımlayıcıları içerdiğinden tam görüntü Git'e eklenmedi; yerel
+yolu ve SHA256 değeri kanıtta saklanır. Ağ profili kaydetme, bağlantı değiştirme
+ve Polkit onay/ret denenmedi. Geçici profilde kaydedilen ayar yalnız Fonts'tur.
+
+Yeni Networking alt kümesi:
+
+```sh
+python3 tests/run-unsaved-matrix.py \
+  --stage .work/network-category-review/ro-stage \
+  --loader .work/network-category-review/ro-build/libsystemsettings_override.so \
+  --observer .work/network-category-review/observer-final.so \
+  --scheme /usr/share/color-schemes/RoDark.colors \
+  --routes category --category-family network \
+  --output .work/network-category-review/new-network-matrix
+```
+
 Orijinal `/usr/bin/systemsettings`, gerçek Fonts KCM backend'i ve KDE'nin
 `KMessageDialog` diyaloğu kullanılır. Yeni bir kayıt/yetkilendirme yolu yazılmaz.
 Her vaka ayrı geçici HOME/config ve özel D-Bus oturumunda çalışır; hosta RPM

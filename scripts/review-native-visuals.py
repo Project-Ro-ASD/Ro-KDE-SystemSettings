@@ -23,6 +23,8 @@ p.add_argument('--actions', action='store_true', help='test native Fonts save/re
 p.add_argument('--unsaved-route', choices=('close', 'search', 'category', 'history'), help='exercise native unsaved-changes resolution in temporary HOME')
 p.add_argument('--unsaved-choice', choices=('apply', 'discard', 'cancel', 'retain'))
 p.add_argument('--unsaved-activation', choices=('pointer', 'keyboard'), default='pointer')
+p.add_argument('--unsaved-target', help='override the category label for a focused native KCM test')
+p.add_argument('--unsaved-module-title', help='expected native module title with --unsaved-target')
 p.add_argument('--cycles', type=int, default=100)
 p.add_argument('--scheme', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
@@ -47,6 +49,8 @@ if a.unsaved_route and ((a.unsaved_route == 'history') != (a.unsaved_choice == '
     p.error('history requires retain; other routes require apply/discard/cancel')
 if a.unsaved_route == 'history' and not a.loader:
     p.error('history tests the Ro Back/Forward controls and requires the review loader')
+if bool(a.unsaved_target) != bool(a.unsaved_module_title) or (a.unsaved_target and a.unsaved_route != 'category'):
+    p.error('category target and module title must be supplied together for category tests')
 if not 1 <= a.cycles <= 100 or a.runs < 1:
     p.error('cycles must be 1..100 and runs must be positive')
 out = a.output.resolve()
@@ -87,6 +91,9 @@ for run in range(a.runs):
         env['RO_REVIEW_UNSAVED_ROUTE'] = a.unsaved_route
         env['RO_REVIEW_UNSAVED_CHOICE'] = a.unsaved_choice
         env['RO_REVIEW_UNSAVED_ACTIVATION'] = a.unsaved_activation
+        if a.unsaved_target:
+            env['RO_REVIEW_UNSAVED_TARGET'] = a.unsaved_target
+            env['RO_REVIEW_UNSAVED_MODULE_TITLE'] = a.unsaved_module_title
     if a.native_shell:
         env['RO_SYSTEMSETTINGS_SKIN'] = '1'
         env['QML_IMPORT_PATH'] = str(a.stage.resolve() / 'usr/lib64/ro-kde-systemsettings/qml')

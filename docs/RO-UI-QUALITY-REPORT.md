@@ -128,6 +128,13 @@ Apps & Windows mevcut KDE metadata anahtarıyla `kcm_componentchooser`'a
 bağlandı ve gerçek Default Applications arayüzü kaydedildi.
 [Yeni kategori/navigasyon kanıtı](evidence/ro-ui-quality/category-navigation.json).
 
+Networking ekinde başlangıç satırı çakışması da yakalandı: gerçek seçim artık
+KDE'ye iletilir ve Ro navigasyonu yeni native aktivasyon sinyali olmadan değişmez.
+Networking mevcut metadata anahtarıyla `kcm_networkmanagement`'a bağlandı.
+Networking **12/12**, önceki regresyonlar **31/31 PASS**; gerçek NetworkManager
+durumu salt okunur görüntülendi. Ağ ayarı kaydetme ve Polkit bu sonuçlara dahil
+değildir. [Networking kanıtı](evidence/ro-ui-quality/network-category.json).
+
 - Ses KCM'i önceki gözlemcinin doğrudan `qApp->exit()` yolunda 134 ile çıktı.
   Yeni GDB karşılaştırmasında stock ve Ro aynı `PulseAudioQt::Context`
   statik temizliği → QML Loader → QQuickPane → QPixmap SIGABRT zincirini
