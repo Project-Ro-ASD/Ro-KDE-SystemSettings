@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-24",
+  "scope": "Native KDE installed font policy and existing Plasma authentication agent only; no privileged KCM Apply/save",
+  "runs": {
+    "cancel": {
+      "action": "org.kde.fontinst.manage",
+      "interactive": true,
+      "expected": "cancelled",
+      "scope": "installed policy/agent authorization only for the original native test PID",
+      "helper_executed": false,
+      "kcm_save_invoked": false,
+      "password_collected": false,
+      "privileged_kcm_save": "NOT VERIFIED",
+      "new_attestation": "BLOCKED / NOT VERIFIED",
+      "source_base": "38fd61ed8e289d269cb09307240028a225ab46c5",
+      "files_sha256": {
+        "scripts/review-native-polkit.py": "6743d1199d748f95bb60bf76e4af2a895453e768fbdab0848b387f1ef9e34848",
+        "scripts/review-native-visuals.py": "21171e67b9acbfdf126a8579b0e6426126ad9c389d22e88946eab6734e20816b",
+        "tests/quality-observer.cpp": "e5963cff08967458732c886a31d62a5fab23b601e4d3afbfe900c4ae759ae359"
+      },
+      "observer_binary_sha256": "76af46c48a64d1e763c2ab39d4482c3e9e61e008bbdeb25da372d8f186f441a9",
+      "installed_policy_sha256": "a0a6035ded189bfba0329397bb6266c91b989b05d2573a0592ef83a2f75a1664",
+      "capture_command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--real-session-read-only",
+        "--hold-open-seconds",
+        "180",
+        "--module",
+        "kcm_fonts",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/polkit-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/polkit-review/interactive-cancel/subject"
+      ],
+      "subject": {
+        "pid": 438472,
+        "start_time_ticks": "4088642",
+        "uid": 1000,
+        "bus_pid_matches_own_child": true
+      },
+      "policy_check_command": [
+        "pkcheck",
+        "--action-id",
+        "org.kde.fontinst.manage",
+        "--process",
+        "438472,4088642,1000",
+        "--allow-user-interaction"
+      ],
+      "returncode": 1,
+      "outcome": "not-authorized",
+      "stdout": "polkit\\56result=auth_admin_keep\npolkit\\56retains_authorization_after_challenge=true\n",
+      "stderr": "Not authorized.\n",
+      "expected_outcome_matched": false,
+      "own_window_close_requested": true,
+      "capture_exit": 0
+    },
+    "authorized": {
+      "action": "org.kde.fontinst.manage",
+      "interactive": true,
+      "expected": "authorized",
+      "scope": "installed policy/agent authorization only for the original native test PID",
+      "helper_executed": false,
+      "kcm_save_invoked": false,
+      "password_collected": false,
+      "privileged_kcm_save": "NOT VERIFIED",
+      "new_attestation": "BLOCKED / NOT VERIFIED",
+      "source_base": "38fd61ed8e289d269cb09307240028a225ab46c5",
+      "files_sha256": {
+        "scripts/review-native-polkit.py": "6743d1199d748f95bb60bf76e4af2a895453e768fbdab0848b387f1ef9e34848",
+        "scripts/review-native-visuals.py": "21171e67b9acbfdf126a8579b0e6426126ad9c389d22e88946eab6734e20816b",
+        "tests/quality-observer.cpp": "e5963cff08967458732c886a31d62a5fab23b601e4d3afbfe900c4ae759ae359"
+      },
+      "observer_binary_sha256": "76af46c48a64d1e763c2ab39d4482c3e9e61e008bbdeb25da372d8f186f441a9",
+      "installed_policy_sha256": "a0a6035ded189bfba0329397bb6266c91b989b05d2573a0592ef83a2f75a1664",
+      "capture_command": [
+        "python3",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/scripts/review-native-visuals.py",
+        "--real-session-read-only",
+        "--hold-open-seconds",
+        "180",
+        "--module",
+        "kcm_fonts",
+        "--stage",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-stage",
+        "--loader",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/network-category-review/ro-build/libsystemsettings_override.so",
+        "--observer",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/polkit-review/observer.so",
+        "--scheme",
+        "/usr/share/color-schemes/RoDark.colors",
+        "--output",
+        "/home/smurat/Ro-ASD/Ro-KDE-SystemSettings/.work/polkit-review/interactive-authorized/subject"
+      ],
+      "subject": {
+        "pid": 438874,
+        "start_time_ticks": "4091638",
+        "uid": 1000,
+        "bus_pid_matches_own_child": true
+      },
+      "policy_check_command": [
+        "pkcheck",
+        "--action-id",
+        "org.kde.fontinst.manage",
+        "--process",
+        "438874,4091638,1000",
+        "--allow-user-interaction"
+      ],
+      "returncode": 0,
+      "outcome": "authorized",
+      "stdout": "polkit\\56result=auth_admin_keep\npolkit\\56temporary_authorization_id=tmpauthz0\npolkit\\56retains_authorization_after_challenge=true\n",
+      "stderr": "",
+      "expected_outcome_matched": true,
+      "own_window_close_requested": true,
+      "capture_exit": 0
+    }
+  },
+  "human_observation": {
+    "cancel": "User explicitly confirmed native password dialog appeared and they pressed Cancel.",
+    "authorize": "pkcheck returned authorized; password was neither collected nor logged."
+  },
+  "interpretation": {
+    "cancel": "Observed Cancel with authorization denied (exit 1). Strict expected cancelled (exit 3) assertion FAILED; raw outcome preserved.",
+    "authorize": "PASS: exit 0 authorized; expected outcome matched.",
+    "privileged_kcm_save": "NOT VERIFIED",
+    "new_attestation": "BLOCKED / NOT VERIFIED"
+  },
+  "observer_provenance_note": "Frozen observer binary from the prepared Polkit test was used. Working-tree quality-observer.cpp additionally contained pending footer typography telemetry; its source hash is recorded in raw runs and must not be presented as the exact source of the frozen binary."
+}

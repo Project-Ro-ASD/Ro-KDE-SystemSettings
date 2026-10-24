@@ -46,6 +46,23 @@ python3 scripts/review-native-polkit.py \
 açık tutulan pencere geçici profile aittir. Kapatma ve timeout temizliği
 yalnız doğrulanan kendi PID/start-time kimliğine uygulanır.
 
-**İnsan etkileşimli onay/iptal/ret: NOT VERIFIED / kullanıcı katılımı bekliyor.**
+## Gerçek oturumda insan etkileşimli sonuçlar — 2026-10-24
+
+Kullanıcı hazır olduğunu belirttikten sonra önce İptal, sonra onay denendi.
+İlk sorguda kullanıcı sistem parola penceresini görüp **İptal** seçtiğini
+sohbette açıkça doğruladı. `pkcheck` **exit 1 / not-authorized** döndürdü.
+Bu nedenle `--expect cancelled` (exit 3) otomatik kontrolü **FAIL** oldu;
+ham sonuç değiştirilmedi. Gözlenen İptal davranışı yetki vermedi, fakat
+çıkış kodu tek başına iptali diğer ret nedenlerinden ayırmıyor.
+
+İkinci sorgu **exit 0 / authorized**, beklenen sonuç **PASS** döndürdü.
+Her iki testte orijinal System Settings PID'si doğrulandı; yalnız kendi
+penceresi kapatıldı ve capture exit 0 oldu. Helper çalıştırılmadı, ayar
+kaydedilmedi, parola okunmadı veya kaydedilmedi.
+[Ham iki sonuç ve kapsam](evidence/ro-ui-quality/polkit-interactive.json).
+
+Bu kanıt kurulu KDE politikası ve mevcut Plasma auth agent'ı içindir.
+Stock/Ro ayrıcalıklı KCM Apply karşılaştırması, kimlik doğrulama başarısızlığı
+ve bağımsız policy ret senaryosu **NOT VERIFIED** kalır.
 **Ayrıcalıklı native KCM save: NOT VERIFIED.** Yeni attestation
 **BLOCKED / NOT VERIFIED**; bu sorgu bunun yerine geçmez.

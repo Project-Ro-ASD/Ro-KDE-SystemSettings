@@ -47,6 +47,15 @@ yerleşim ve tek satırlık eylem bildirimlerini koruduğumuzu denetler. Bu test
 tek başına bütün handler gövdelerinin veya görsel davranışın eşitliği iddiası
 değildir; ekran ve runtime kontrolleri ayrıca gerekir.
 
+## Polkit politika/agent kontrolü — 2026-10-24
+
+Gerçek Plasma oturumunda kullanıcı ilk parola penceresinde İptal seçtiğini
+doğruladı; yetki verilmedi (exit 1). Exit 3 bekleyen otomatik kontrol FAIL
+olarak korundu. İkinci onay sorgusu exit 0 / authorized PASS oldu.
+Bu yalnız KDE font politikası/agent sorgusudur; helper ve KCM save çağrılmadı.
+Ayrıcalıklı KCM Apply ve stock/Ro karşılaştırması NOT VERIFIED kalır.
+[Kanıt ve sınırlar](POLKIT-TEST.md).
+
 ## Yeni doğrulamalar
 
 Makinece okunabilir sonuçlar, komut çıktıları, ortam/paket bilgileri ve SHA256
@@ -152,7 +161,8 @@ değildir. [Networking kanıtı](evidence/ro-ui-quality/network-category.json).
   Sonraki [gerçek oturum salt okunur karşılaştırması](REAL-SESSION-TESTS.md)
   8/8 açılış/kapanış geçti: stock ve Ro 8 Mouse aygıt kaydı ve kayıtlı
   PowerDevil servisi okudu. Ayar değiştirme, ses I/O ve Polkit buna dahil değildir.
-- Gerçek Polkit parola/onay/reddetme, diğer kategorilerde ve diğer KCM'lerle bütün
+- Ayrıcalıklı KCM Apply, stock/Ro yetkilendirme karşılaştırması ve bağımsız ret testi,
+  diğer kategorilerde ve diğer KCM'lerle bütün
   kaydedilmemiş ayar yolları, bütün kontrollerin aktif/pasif/hover/focus durumları, ekran okuyucu,
   uzun günlük kullanım ve oturum yeniden başlatma **NOT VERIFIED**.
 - PSS kısa ölçümü ve sınırlı render izleme, “animasyon takılmaz” garantisi

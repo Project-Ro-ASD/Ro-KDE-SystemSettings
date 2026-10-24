@@ -49,13 +49,13 @@ Gerçek Plasma kullanıcı D-Bus'unda stock/Ro Mouse, Sound, Power Management,
 Notifications açılış/kapanışı **8/8 PASS**. Stock/Ro Mouse 8 backend aygıt kaydı
 okuyor; PowerDevil servisi ikisinde de kayıtlı. Özel bus referansında sırasıyla
 0/false. [Gerçek oturum kapsamı](REAL-SESSION-TESTS.md). Target ayar kaydı ve
-interaktif Polkit denenmedi; 2. adımın bunları kapsayan kabulü hâlâ açık.
+ayrıcalıklı KCM kaydı denenmedi; 2. adımın bunları kapsayan kabulü hâlâ açık.
 
-Polkit hazırlığı: orijinal native test PID'si için etkileşimsiz KDE font
-politikası sorgusu kimlik doğrulama istedi ve yetki vermedi. Helper/KCM save
-çalıştırılmadı. [Polkit kapsamı](POLKIT-TEST.md). İptal/onay için kullanıcıya
-hazır olup olmadığı soruldu; yanıt gelmeden interaktif sorgu başlatılmaz.
-Bu insan adımı beklerken sonraki başlıkların bağımsız analizleri yapılabilir.
+Polkit: gerçek oturumda kullanıcı İptal seçimini doğruladı, sorgu exit 1 ile
+yetki vermedi; exit 3 bekleyen otomatik kontrol FAIL olarak korundu. Ardından
+onay sorgusu exit 0 / authorized PASS oldu. Helper/KCM save çalıştırılmadı.
+[Ham sonuçlar ve sınırlar](POLKIT-TEST.md). Ayrıcalıklı KCM Apply, stock/Ro
+karşılaştırması ve bağımsız ret/başarısız kimlik doğrulama senaryoları açık.
 
 Önce Fonts gibi geri alınabilir ayarlarda kaydedilmemiş değişiklikle başka
 KCM'ye geçiş denenmeli. İptal, kaydet ve vazgeç seçeneklerinin her biri;
@@ -151,7 +151,8 @@ veya güncelleme bekletme yok. Bu koşul sağlanamıyorsa mimari BLOCKED kalır.
 - Yeni attestation: **BLOCKED / NOT VERIFIED**; reddedilen release doğrulaması
   tekrar veya başka yoldan tetiklenmez. Eski kanıtlar bunun yerine geçmez.
 
-Bir sonraki uygulama işi gerçek oturum servisleriyle salt okunur KCM
-doğrulaması ve ardından Polkit onay/iptal/ret testidir.
+Sıradaki uygulama işi sabit 13 px widget yazılarının büyük yazı tercihine
+uymasını özgün geometriyle doğrulamaktır. Gerçek oturumda işlevsel KCM
+ve ayrıcalıklı kayıt karşılaştırmaları da açık kalır.
 Mimari ve köken incelemesi de üretime hazırlık önkoşulu olarak açık tutulur.
 Production kurulum/yayın, push, PR değişikliği, merge veya tag bu turda yapılmadı.
