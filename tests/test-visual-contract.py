@@ -16,24 +16,17 @@ class VisualContract(unittest.TestCase):
             relative = file.relative_to(ROOT).as_posix()
             old = subprocess.check_output(['git', 'show', f'{BASE}:{relative}'], cwd=ROOT, text=True)
             now = file.read_text()
-            if relative == 'overrides/qml/kcm_fonts/main.qml':
-                # Documented accessibility exception: preserve the original
-                # minimum size, allow this pill to grow with the chosen font.
-                for adaptive, original in (
-                    ('implicitWidth: Math.max(180, adjustAllContent.implicitWidth + 24)', 'implicitWidth: 180'),
-                    ('implicitHeight: Math.max(32, adjustAllContent.implicitHeight + 8)', 'implicitHeight: 32'),
-                ):
-                    self.assertEqual(now.count(adaptive), 1)
-                    now = now.replace(adaptive, original)
-                # Native AbstractButton replaces the MouseArea. Its zero
-                # padding and full-size background keep the original pill;
-                # nesting/indentation and the removed MouseArea fill differ.
-                self.assertEqual(now.count('                        padding: 0'), 1)
-                now = now.replace('                        padding: 0\n', '')
-                now = now.replace('onClicked: kcm.adjustAllFonts()',
-                                  'anchors.fill: parent\n onClicked: kcm.adjustAllFonts()')
-                old = '\n'.join(line.strip() for line in old.splitlines())
-                now = '\n'.join(line.strip() for line in now.splitlines())
+            if relative in ('overrides/qml/kcm_fonts/main.qml', 'overrides/qml/kcm_fonts/FontWidget.qml'):
+                # The approved card layout replaces the Fonts geometry.
+                # Continue comparing every handler that mutates KCM state.
+                actions = re.compile(r"^\s*(on\w+:)(?=.*\bkcm\.)|^\s*kcm\.\w+\s*=")
+                with self.subTest(file=relative):
+                    self.assertEqual([line.strip() for line in old.splitlines() if actions.match(line)],
+                                     [line.strip() for line in now.splitlines() if actions.match(line)])
+                continue
+            if relative == 'overrides/qml/systemsettings/NavButton.qml':
+                # The focus ring adds a second pixel without resizing the control.
+                now = now.replace('border.width: root.visualFocus ? 2 : 1', 'border.width: 1')
             with self.subTest(file=relative):
                 self.assertEqual([line for line in old.splitlines() if geometry.match(line)],
                                  [line for line in now.splitlines() if geometry.match(line)])

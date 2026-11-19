@@ -11,6 +11,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.systemsettings
 import org.kde.systemsettings.nav 1.0
+import "." as RoSidebar
 
 Kirigami.ScrollablePage {
     id: subCategoryColumn
@@ -19,8 +20,21 @@ Kirigami.ScrollablePage {
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
 
+    SystemPalette {
+        id: sidebarPalette
+        colorGroup: SystemPalette.Active
+    }
+
+    background: Rectangle {
+        color: sidebarPalette.window
+    }
+
     header: Kirigami.AbstractApplicationHeader {
         id: pageHeader
+
+        background: Rectangle {
+            color: sidebarPalette.window
+        }
 
         contentItem: RowLayout {
             id: rowLayout
@@ -55,6 +69,7 @@ Kirigami.ScrollablePage {
 
             QQC2.Label {
                 id: headerTitle
+                color: sidebarPalette.windowText
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: subCategoryColumn.title
@@ -65,8 +80,9 @@ Kirigami.ScrollablePage {
                 textFormat: Text.PlainText
             }
 
-            HamburgerMenuButton {
+            RoSidebar.HamburgerMenuButton {
                 id: hamburgerMenuButton
+                palette.buttonText: sidebarPalette.buttonText
 
                 KeyNavigation.left: forwardNavBtn
                 KeyNavigation.down: subCategoryView
@@ -126,7 +142,9 @@ Kirigami.ScrollablePage {
             }
         }
 
-        delegate: CategoryItem {
+        delegate: RoSidebar.CategoryItem {
+            foregroundColor: sidebarPalette.text
+            selectionForegroundColor: sidebarPalette.highlightedText
             id: delegate
 
             required property int index

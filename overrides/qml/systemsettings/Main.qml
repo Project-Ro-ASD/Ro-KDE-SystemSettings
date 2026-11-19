@@ -10,6 +10,11 @@ import org.kde.kirigami as Kirigami
 Item {
     id: root
 
+    SystemPalette {
+        id: sidebarPalette
+        colorGroup: SystemPalette.Active
+    }
+
     readonly property real headerHeight: sideBar.headerHeight
 
     implicitHeight: sideBar.implicitHeight
@@ -25,7 +30,7 @@ Item {
         }
         Kirigami.Theme.inherit: false
         Kirigami.Theme.colorSet: Kirigami.Theme.Header
-        color: Kirigami.Theme.backgroundColor
+        color: sidebarPalette.window
         width: separator.width
         height: sideBar.pageStack.currentItem?.header ? sideBar.pageStack.currentItem.header.height : 48
     }

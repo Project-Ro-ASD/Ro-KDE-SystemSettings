@@ -42,8 +42,8 @@ QQC2.Slider {
         implicitHeight: 18
         radius: 9
         color: Kirigami.Theme.backgroundColor
-        border.color: control.pressed ? Kirigami.Theme.highlightColor : (control.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
-        border.width: control.pressed || control.hovered ? 2 : 1
+        border.color: control.pressed || control.hovered || control.visualFocus ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2)
+        border.width: control.pressed || control.hovered || control.visualFocus ? 2 : 1
 
         Rectangle {
             anchors.centerIn: parent

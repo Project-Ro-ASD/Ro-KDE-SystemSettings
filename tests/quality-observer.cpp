@@ -258,6 +258,30 @@ static void observe()
         for (auto *widget : window->findChildren<QQuickWidget *>()) cards(widget->rootObject(), cardGeometry);
         result["card_geometry"] = cardGeometry;
         result["sidebar_layout"] = sidebarLayout(quick);
+        if (qEnvironmentVariableIsSet("RO_REVIEW_DESKTOP_STYLE_PROBE")) {
+            QQmlComponent probe(quick->engine());
+            probe.setData(R"(
+                import QtQuick
+                import org.kde.desktop as Desktop
+                Item {
+                    Desktop.Slider { id: slider }
+                    Desktop.RadioButton { id: radio; text: "Ro" }
+                    readonly property bool roSlider: slider.handle.handleDiameter === 18
+                    readonly property bool roRadio: radio.indicator.children.length > 0
+                        && radio.indicator.children[0].radius === 10
+                        && radio.indicator.children[0].children.length > 0
+                        && radio.indicator.children[0].children[0].radius === 4
+                    readonly property string sliderHandleType: String(slider.handle)
+                    readonly property string radioIndicatorType: String(radio.indicator)
+                }
+            )", QUrl());
+            const std::unique_ptr<QObject> object(probe.create());
+            QJsonObject identity{{"created", bool(object)}, {"errors", probe.errorString()},
+                {"scope", "Read-only desktop control instances in the original native engine; not all KCM usage"}};
+            if (object) for (auto *key : {"roSlider", "roRadio", "sliderHandleType", "radioIndicatorType"})
+                identity[QString::fromLatin1(key)] = QJsonValue::fromVariant(object->property(key));
+            result["desktop_style_probe"] = identity;
+        }
         QJsonArray footerFonts;
         for (auto *box : window->findChildren<QDialogButtonBox *>()) {
             if (!box->button(QDialogButtonBox::Apply)) continue;
@@ -277,6 +301,7 @@ static void observe()
             auto *label = findQuickItem(widget->rootObject(), [](QQuickItem *item) {
                 return item->objectName() == "roAdjustAllFontsLabel";
             });
+            if (!label && pill) label = pill->property("contentItem").value<QQuickItem *>();
             if (!label) label = findQuickItem(widget->rootObject(), [](QQuickItem *item) {
                 return item->property("text").toString() == QStringLiteral("Tümünü Ayarla…");
             });

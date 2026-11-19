@@ -12,6 +12,7 @@ QQC2.AbstractButton {
     implicitHeight: 30
 
     hoverEnabled: true
+    Accessible.name: tooltip
 
     QQC2.ToolTip.visible: hovered && tooltip !== ""
     QQC2.ToolTip.text: tooltip
@@ -21,28 +22,10 @@ QQC2.AbstractButton {
         implicitWidth: 30
         implicitHeight: 30
         radius: 8
-        color: {
-            if (!root.enabled) {
-                return "transparent";
-            }
-            if (root.pressed) {
-                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12);
-            }
-            if (root.hovered) {
-                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.07);
-            }
-            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.03);
-        }
-        border.color: {
-            if (!root.enabled) {
-                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04);
-            }
-            if (root.hovered) {
-                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.15);
-            }
-            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08);
-        }
-        border.width: 1
+        color: !root.enabled ? "transparent" : root.down ? root.palette.mid
+              : root.hovered ? root.palette.base : root.palette.button
+        border.color: root.visualFocus ? root.palette.highlight : root.palette.mid
+        border.width: root.visualFocus ? 2 : 1
 
         Behavior on color {
             ColorAnimation { duration: Kirigami.Units.shortDuration }
@@ -59,7 +42,7 @@ QQC2.AbstractButton {
         font.family: "Noto Sans, Inter, Roboto, sans-serif"
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        color: root.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
+        color: root.palette.buttonText
         opacity: root.enabled ? 0.95 : 0.3
     }
 }

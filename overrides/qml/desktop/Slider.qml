@@ -39,8 +39,8 @@ T.Slider {
             : Math.round(controlRoot.topPadding + (1.0 - controlRoot.visualPosition) * (controlRoot.availableHeight - height))
 
         color: Kirigami.Theme.backgroundColor
-        border.color: controlRoot.pressed ? Kirigami.Theme.highlightColor : (controlRoot.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
-        border.width: controlRoot.pressed || controlRoot.hovered ? 2 : 1
+        border.color: controlRoot.pressed || controlRoot.hovered || controlRoot.visualFocus ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2)
+        border.width: controlRoot.pressed || controlRoot.hovered || controlRoot.visualFocus ? 2 : 1
 
         // Yumuşak gölge / vurgu efekti
         Rectangle {

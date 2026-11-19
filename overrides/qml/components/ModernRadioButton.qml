@@ -23,8 +23,9 @@ QQC2.RadioButton {
         y: Math.round(control.topPadding + (control.availableHeight - height) / 2)
         radius: 10
         color: control.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
-        border.color: control.checked ? Kirigami.Theme.highlightColor : (control.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
-        border.width: control.checked ? 0 : 1.5
+        border.color: control.visualFocus && control.checked ? Kirigami.Theme.highlightedTextColor
+                      : (control.checked || control.hovered || control.visualFocus ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
+        border.width: control.visualFocus ? 2 : (control.checked ? 0 : 1.5)
 
         Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
         Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
