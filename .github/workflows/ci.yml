@@ -51,6 +51,9 @@ jobs:
       - name: Mark git directory safe
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
+      - name: Install spec build dependencies
+        run: dnf builddep -y packaging/fedora/ro-kde-systemsettings.spec
+
       - name: Build RPM and SRPM
         run: bash tests/test-build-rpm.sh
 

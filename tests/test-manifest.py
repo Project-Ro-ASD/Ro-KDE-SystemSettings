@@ -21,11 +21,11 @@ with tempfile.TemporaryDirectory() as tmp:
     command = ['python3', str(repo / 'scripts/generate-manifest.py'), str(root)]
     subprocess.run(command, env=env, check=True)
     manifest = json.loads((root / 'component-artifact-manifest-v1.json').read_text())
-    assert len(manifest['artifacts']) == 2
+    assert len(manifest['artifacts']) == 3
     for artifact in manifest['artifacts']:
         assert artifact['producer_artifact_sha256'] == hashlib.sha256((root / artifact['filename']).read_bytes()).hexdigest()
     subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], cwd=root, check=True)
-    binary = next(root.glob('*.x86_64.rpm'))
+    binary = next(root.glob('ro-kde-systemsettings-*.x86_64.rpm'))
     with binary.open('ab') as out:
         out.write(b'tampered')
     assert subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], cwd=root).returncode != 0

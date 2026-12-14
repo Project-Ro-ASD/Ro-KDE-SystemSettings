@@ -7,7 +7,9 @@ mkdir release-rpms
 shopt -s nullglob
 sources=("$TOPDIR"/SRPMS/*.src.rpm)
 [[ ${#sources[@]} == 1 ]]
-cp "$RPM_FILE" "${sources[0]}" release-rpms/
+pages=("$TOPDIR"/RPMS/x86_64/ro-systemsettings-page-"$VERSION"-*.x86_64.rpm)
+[[ ${#pages[@]} == 1 ]]
+cp "$RPM_FILE" "${pages[0]}" "${sources[0]}" release-rpms/
 rpmlint release-rpms/*.rpm | tee /tmp/ro-systemsettings-rpmlint.log
 # Fedora scoring can return success despite low-scoring E diagnostics.
 if grep -E ': E: ' /tmp/ro-systemsettings-rpmlint.log; then exit 1; fi

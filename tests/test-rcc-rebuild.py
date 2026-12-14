@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory(prefix='ro-rcc-') as directory:
     source.mkdir()
     shutil.copy(root / 'CMakeLists.txt', source)
     shutil.copytree(root / 'overrides', source / 'overrides')
-    subprocess.run(['cmake', '-S', str(source), '-B', str(build)], check=True)
+    subprocess.run(['cmake', '-S', str(source), '-B', str(build), '-DBUILD_RO_KCM=OFF'], check=True)
     command = ['cmake', '--build', str(build), '--target', 'generate_rcc']
     subprocess.run(command, check=True)
     resource = build / 'overrides.rcc'
