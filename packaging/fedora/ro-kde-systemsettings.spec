@@ -11,8 +11,14 @@ ExclusiveArch:  x86_64
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  cmake
+BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
+BuildRequires:  kf6-kcmutils-devel
+BuildRequires:  kf6-kconfig-devel
+BuildRequires:  kf6-kcoreaddons-devel
+BuildRequires:  kf6-ki18n-devel
+BuildRequires:  kf6-kirigami-devel
 BuildRequires:  kf6-rpm-macros
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
@@ -29,6 +35,15 @@ Settings. Experimental QML resources and the inactive loader are included for
 review; custom sidebar, accordion and card activation is not yet supported.
 The Fedora System Settings executable and authentication paths are preserved.
 
+%package -n ro-systemsettings-page
+Summary:        Ro page for KDE System Settings
+Requires:       plasma-systemsettings
+
+%description -n ro-systemsettings-page
+The Ro page adds a top-level Ro category to KDE System Settings. It edits the
+Ro secondary color and the shared settings of the Ro Plasma widgets stored in
+rorc.
+
 %prep
 %autosetup -n Ro-KDE-SystemSettings-%{version} -p1
 
@@ -41,7 +56,7 @@ The Fedora System Settings executable and authentication paths are preserved.
 
 %check
 desktop-file-validate packaging/fedora/ro-systemsettings.desktop
-for catalog in overrides/translations/*.po; do
+for catalog in overrides/translations/*.po kcm/po/*/*.po; do
     msgfmt --check-format -o /dev/null "$catalog"
 done
 
@@ -61,6 +76,12 @@ done
 %lang(tr) %{_datadir}/ro-kde-systemsettings/locale/
 %{_datadir}/ro-kde-systemsettings/applications/
 %{_datadir}/applications/ro-systemsettings.desktop
+
+%files -n ro-systemsettings-page
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so
+%{_datadir}/systemsettings/categories/settings-ro.desktop
+%{_datadir}/applications/kcm_ro_settings.desktop
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_settings.mo
 
 %changelog
 * Thu Oct 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.1.1-1.roasd1
