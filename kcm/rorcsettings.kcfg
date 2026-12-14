@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name="rorc"/>
+
+  <group name="Launcher">
+    <entry name="menuLabel" type="String">
+      <label>Text label for the launcher panel button</label>
+      <default></default>
+    </entry>
+    <entry name="appNameFormat" type="Int">
+      <label>Application name format: 0 = name only, 1 = generic name only, 2 = name (generic), 3 = generic (name)</label>
+      <default>0</default>
+    </entry>
+    <entry name="favoritesDisplay" type="Int">
+      <label>How to display favorites: 0 = grid, 1 = list</label>
+      <default>0</default>
+    </entry>
+    <entry name="applicationsDisplay" type="Int">
+      <label>How to display applications: 0 = grid, 1 = list</label>
+      <default>1</default>
+    </entry>
+    <entry name="alphaSort" type="Bool">
+      <label>Sort applications alphabetically</label>
+      <default>false</default>
+    </entry>
+    <entry name="compactMode" type="Bool">
+      <label>Use a compact display style for list items</label>
+      <default>false</default>
+    </entry>
+    <entry name="switchCategoryOnHover" type="Bool">
+      <label>Switch categories on hover</label>
+      <default>false</default>
+    </entry>
+    <entry name="showRecentFiles" type="Bool">
+      <label>Show the recent files card below favorites</label>
+      <default>true</default>
+    </entry>
+    <entry name="highlightNewlyInstalledApps" type="Bool">
+      <label>Highlight newly installed applications</label>
+      <default>true</default>
+    </entry>
+    <entry name="paneSwap" type="Bool">
+      <label>Swap the sidebar and content panes</label>
+      <default>false</default>
+    </entry>
+    <entry name="primaryActions" type="Int">
+      <label>Footer actions: 0 = power, 1 = session, 2 = custom, 3 = power and session</label>
+      <default>0</default>
+    </entry>
+    <entry name="showActionButtonCaptions" type="Bool">
+      <label>Show captions for the footer action buttons</label>
+      <default>true</default>
+    </entry>
+  </group>
+
+  <group name="Weather">
+    <entry name="source" type="String">
+      <label>Weather data source for the selected place</label>
+      <default></default>
+    </entry>
+    <entry name="temperatureUnit" type="Int">
+      <label>Temperature unit: 0 = Celsius, 1 = Fahrenheit</label>
+      <default>0</default>
+    </entry>
+  </group>
+
+  <group name="ControlCenter">
+    <entry name="layout" type="String">
+      <label>Control center layout</label>
+      <default>tray</default>
+    </entry>
+  </group>
+
+  <group name="Clock">
+    <entry name="use24hFormat" type="Int">
+      <label>Time format: 0 = 12-hour, 1 = locale, 2 = 24-hour</label>
+      <default>2</default>
+    </entry>
+    <entry name="showSeconds" type="Bool">
+      <label>Show seconds</label>
+      <default>false</default>
+    </entry>
+    <entry name="showDate" type="Bool">
+      <label>Show the date in the panel</label>
+      <default>false</default>
+    </entry>
+    <entry name="firstDayOfWeek" type="Int">
+      <label>First day of week: -1 = locale, 1 = Monday ... 7 = Sunday</label>
+      <default>-1</default>
+    </entry>
+    <entry name="worldClockZones" type="StringList">
+      <label>Time zones shown in the world clock</label>
+      <default></default>
+    </entry>
+  </group>
+</kcfg>

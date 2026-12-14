@@ -8,6 +8,12 @@ include(GNUInstallDirs)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Quick Qml QuickWidgets Widgets QuickControls2)
 
+option(BUILD_RO_KCM "Build the Ro settings page" ON)
+
+if(BUILD_RO_KCM)
+    add_subdirectory(kcm)
+endif()
+
 # Preload override library
 set(LOADER_SOURCES
     overrides/qml/systemsettings_loader.cpp

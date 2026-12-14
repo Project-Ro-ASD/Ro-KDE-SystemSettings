@@ -34,6 +34,10 @@ tests/                  Component ve runtime smoke testleri
 VERSION                  Component sürümü
 ```
 
+## Ro ayarlar sayfası
+
+`kcm/` altında `kcm_ro_settings` adlı ayrı bir System Settings sayfası ve üst düzey `Ro` kategorisi bulunur. Sayfa, Ro'nun ara rengini (`kdeglobals` → `[Ro] SecondaryColor`) ve Ro Plasma widget'larının ortak ayarlarını (`~/.config/rorc`) düzenler. Kaydederken renk değişikliğini D-Bus ile bildirir ve çalışan widget'lara Plasma betiği üzerinden değerleri gönderir. Sayfa ayrı bir `ro-systemsettings-page` RPM alt paketinde paketlenir; ayrıntılar ve `rorc` sözleşmesi [docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md) içindedir.
+
 ## Patch yaklaşımı
 
 Değişikliklerde tercih sırası:

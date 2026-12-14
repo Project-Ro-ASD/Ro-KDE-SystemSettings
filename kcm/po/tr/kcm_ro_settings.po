@@ -1,0 +1,319 @@
+# SPDX-FileCopyrightText: 2026 Project Ro-ASD
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: ro-kde-systemsettings\n"
+"Report-Msgid-Bugs-To: https://github.com/Project-Ro-ASD/Ro-KDE-SystemSettings\n"
+"POT-Creation-Date: 2026-12-14 00:00+0000\n"
+"PO-Revision-Date: 2026-12-14 00:00+0000\n"
+"Last-Translator: Ro-ASD Maintainers <maintainers@project-ro-asd.org>\n"
+"Language-Team: Turkish <kde-i18n-doc@kde.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title:section"
+msgid "Colours"
+msgstr "Renkler"
+
+msgctxt "@label"
+msgid "Secondary color:"
+msgstr "Ara renk:"
+
+msgctxt "@option:radio secondary color"
+msgid "Follow the accent color"
+msgstr "Vurgu rengine uy"
+
+msgctxt "@option:radio secondary color"
+msgid "Off"
+msgstr "Kapalı"
+
+msgctxt "@option:radio accent color"
+msgid "Default"
+msgstr "Varsayılan"
+
+msgctxt "@option:radio accent color"
+msgid "Pink"
+msgstr "Pembe"
+
+msgctxt "@option:radio accent color"
+msgid "Red"
+msgstr "Kırmızı"
+
+msgctxt "@option:radio accent color"
+msgid "Orange"
+msgstr "Turuncu"
+
+msgctxt "@option:radio accent color"
+msgid "Yellow"
+msgstr "Sarı"
+
+msgctxt "@option:radio accent color"
+msgid "Green"
+msgstr "Yeşil"
+
+msgctxt "@option:radio accent color"
+msgid "Teal"
+msgstr "Turkuaz"
+
+msgctxt "@option:radio accent color"
+msgid "Blue"
+msgstr "Mavi"
+
+msgctxt "@option:radio accent color"
+msgid "Lilac"
+msgstr "Lila"
+
+msgctxt "@option:radio accent color"
+msgid "Purple"
+msgstr "Mor"
+
+msgctxt "@option:radio accent color"
+msgid "Gray"
+msgstr "Gri"
+
+msgctxt "@title:section"
+msgid "Launcher"
+msgstr "Başlatıcı"
+
+msgctxt "@label:textbox"
+msgid "Button label:"
+msgstr "Düğme etiketi:"
+
+msgctxt "@info:placeholder"
+msgid "No label"
+msgstr "Etiket yok"
+
+msgctxt "@label:listbox"
+msgid "Application name format:"
+msgstr "Uygulama adı biçimi:"
+
+msgctxt "@option:inlistbox application name format"
+msgid "Name only"
+msgstr "Yalnız ad"
+
+msgctxt "@option:inlistbox application name format"
+msgid "Generic name only"
+msgstr "Yalnız genel ad"
+
+msgctxt "@option:inlistbox application name format"
+msgid "Name (generic)"
+msgstr "Ad (genel)"
+
+msgctxt "@option:inlistbox application name format"
+msgid "Generic (name)"
+msgstr "Genel (ad)"
+
+msgctxt "@label:listbox"
+msgid "Favorites display:"
+msgstr "Sık kullanılanlar görünümü:"
+
+msgctxt "@label:listbox"
+msgid "Applications display:"
+msgstr "Uygulamalar görünümü:"
+
+msgctxt "@option:inlistbox display mode"
+msgid "Grid"
+msgstr "Izgara"
+
+msgctxt "@option:inlistbox display mode"
+msgid "List"
+msgstr "Liste"
+
+msgctxt "@label:listbox"
+msgid "Footer actions:"
+msgstr "Alt bilgi eylemleri:"
+
+msgctxt "@option:inlistbox footer actions"
+msgid "Power"
+msgstr "Güç"
+
+msgctxt "@option:inlistbox footer actions"
+msgid "Session"
+msgstr "Oturum"
+
+msgctxt "@option:inlistbox footer actions"
+msgid "Custom"
+msgstr "Özel"
+
+msgctxt "@option:inlistbox footer actions"
+msgid "Power and session"
+msgstr "Güç ve oturum"
+
+msgctxt "@option:check"
+msgid "Sort alphabetically"
+msgstr "Alfabetik sırala"
+
+msgctxt "@option:check"
+msgid "Compact mode"
+msgstr "Kompakt kip"
+
+msgctxt "@option:check"
+msgid "Switch category on hover"
+msgstr "Üzerine gelince kategori değiştir"
+
+msgctxt "@option:check"
+msgid "Show recent files"
+msgstr "Son dosyaları göster"
+
+msgctxt "@option:check"
+msgid "Highlight newly installed applications"
+msgstr "Yeni kurulan uygulamaları vurgula"
+
+msgctxt "@option:check"
+msgid "Swap panes"
+msgstr "Bölmeleri değiştir"
+
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Eylem düğmesi başlıklarını göster"
+
+msgctxt "@title:section"
+msgid "Weather"
+msgstr "Hava durumu"
+
+msgctxt "@label:textbox"
+msgid "Location:"
+msgstr "Konum:"
+
+msgctxt "@info:placeholder"
+msgid "Search for a city"
+msgstr "Şehir arayın"
+
+msgctxt "@info"
+msgid "No places found"
+msgstr "Yer bulunamadı"
+
+msgctxt "@label:listbox"
+msgid "Temperature unit:"
+msgstr "Sıcaklık birimi:"
+
+msgctxt "@option:inlistbox temperature unit"
+msgid "Celsius (°C)"
+msgstr "Santigrat (°C)"
+
+msgctxt "@option:inlistbox temperature unit"
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenhayt (°F)"
+
+msgctxt "@title:section"
+msgid "Control Center"
+msgstr "Kontrol Merkezi"
+
+msgctxt "@label:listbox"
+msgid "Layout:"
+msgstr "Düzen:"
+
+msgctxt "@option:inlistbox control center layout"
+msgid "Tray (no side tabs)"
+msgstr "Sistem tepsisi (yan sekme yok)"
+
+msgctxt "@option:inlistbox control center layout"
+msgid "Classic"
+msgstr "Klasik"
+
+msgctxt "@option:inlistbox control center layout"
+msgid "Tiles"
+msgstr "Kutucuklar"
+
+msgctxt "@option:inlistbox control center layout"
+msgid "Ring"
+msgstr "Halka"
+
+msgctxt "@option:inlistbox control center layout"
+msgid "Panel"
+msgstr "Panel"
+
+msgctxt "@action:button"
+msgid "Reset tile order"
+msgstr "Kutucuk sırasını sıfırla"
+
+msgctxt "@title:section"
+msgid "Clock"
+msgstr "Saat"
+
+msgctxt "@label:listbox"
+msgid "Time format:"
+msgstr "Saat biçimi:"
+
+msgctxt "@option:inlistbox time format"
+msgid "12-hour"
+msgstr "12 saatlik"
+
+msgctxt "@option:inlistbox time format"
+msgid "Use locale format"
+msgstr "Yerel biçimi kullan"
+
+msgctxt "@option:inlistbox time format"
+msgid "24-hour"
+msgstr "24 saatlik"
+
+msgctxt "@option:check"
+msgid "Show seconds"
+msgstr "Saniyeleri göster"
+
+msgctxt "@option:check"
+msgid "Show date in panel"
+msgstr "Panelde tarihi göster"
+
+msgctxt "@label:listbox"
+msgid "First day of week:"
+msgstr "Haftanın ilk günü:"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Use locale setting"
+msgstr "Yerel ayarı kullan"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Monday"
+msgstr "Pazartesi"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Tuesday"
+msgstr "Salı"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Thursday"
+msgstr "Perşembe"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Friday"
+msgstr "Cuma"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Saturday"
+msgstr "Cumartesi"
+
+msgctxt "@option:inlistbox first day of week"
+msgid "Sunday"
+msgstr "Pazar"
+
+msgctxt "@title:section"
+msgid "World clocks"
+msgstr "Dünya saatleri"
+
+msgctxt "@label"
+msgid "Cities:"
+msgstr "Şehirler:"
+
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Kaldır"
+
+msgctxt "@action:button"
+msgid "Add…"
+msgstr "Ekle…"
+
+msgctxt "@title:dialog"
+msgid "Add city"
+msgstr "Şehir ekle"
+
+msgctxt "@info:placeholder"
+msgid "Search city or time zone…"
+msgstr "Şehir veya saat dilimi arayın…"
