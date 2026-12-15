@@ -1,0 +1,18 @@
+{
+  "comment": "Groups of overrides/qml/overrides.qrc for the Ro skin manifest. A group is shown only when the running versions match 'validated' (major.minor) and every group in 'needs' is active; otherwise the stock KDE screen is used. Update 'validated' only after checking the screens against the new upstream version (docs/SKIN-MAINTENANCE.md).",
+  "validated_defaults": {
+    "plasma": "6.8"
+  },
+  "groups": [
+    {"id": "ro-nav", "prefix": "/qt/qml/org/kde/systemsettings/nav/", "import_module": "org/kde/systemsettings/nav"},
+    {"id": "shell", "prefix": "/qt/qml/org/kde/systemsettings/", "needs": ["ro-nav"]},
+    {"id": "kcm_access", "prefix": "/kcm/kcm_access/", "needs": ["ro-nav"]},
+    {"id": "kcm_*", "prefix": "/kcm/"},
+    {"id": "kirigami-forms", "prefix": "/qt/qml/org/kde/kirigami/", "validated": {"kf": "6.33"}},
+    {"id": "desktop-controls", "prefix": "/qt/qml/org/kde/desktop/", "validated": {"kf": "6.33"}},
+    {"id": "breeze-impl", "prefix": "/qt/qml/org/kde/breeze/impl/"}
+  ],
+  "translations": {"dir": "overrides/translations"},
+  "categories": {"dir": "overrides/metadata/categories"},
+  "stylesheet": {"file": "overrides/theme/tabs.qss"}
+}

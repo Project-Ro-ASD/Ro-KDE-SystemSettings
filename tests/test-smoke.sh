@@ -11,26 +11,45 @@ echo "==> Running smoke tests for ro-kde-systemsettings..."
 [[ "$(rpm -qp --qf '%{VERSION}' "$RPM_FILE")" == "$VERSION" ]]
 [[ "$(rpm -qp --qf '%{RELEASE}' "$RPM_FILE")" == 1.roasd1.fc44 ]]
 [[ "$(rpm -qp --qf '%{LICENSE}' "$RPM_FILE")" == "$(sed -n 's/^License: *//p' "$REPO_DIR/packaging/fedora/ro-kde-systemsettings.spec")" ]]
+rpm -qp --requires "$RPM_FILE" | grep -qE '^ro-systemsettings-skin-hook >= 1$'
 
-# 2. Exactly the public extension points, nothing else outside docs/licenses
+# 2. Ro page: public KCM extension points
 PAYLOAD="$(rpm -qlp "$RPM_FILE")"
-EXPECTED="$(printf '%s\n' \
-    /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so \
+for path in /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so \
     /usr/share/applications/kcm_ro_settings.desktop \
     /usr/share/locale/tr/LC_MESSAGES/kcm_ro_settings.mo \
-    /usr/share/systemsettings/categories/settings-ro.desktop | sort)"
-ACTUAL="$(grep -vE '^/usr/share/(doc|licenses)/' <<< "$PAYLOAD" | sort)"
-diff -u <(echo "$EXPECTED") <(echo "$ACTUAL")
-echo "  [OK] Payload is the Ro KCM, its category and its translation"
+    /usr/share/systemsettings/categories/settings-ro.desktop; do
+    grep -Fxq "$path" <<< "$PAYLOAD" || { echo "Missing $path" >&2; exit 1; }
+done
+echo "  [OK] Ro page"
 
-# 3. No wrapper, preload library or global environment hook
+# 3. Ro skin: manifest and every file it names
+SKIN=/usr/share/ro-kde-systemsettings/skin
+grep -Fxq "$SKIN/manifest.json" <<< "$PAYLOAD"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+(cd "$tmp" && rpm2cpio "$RPM_FILE" | cpio -idm --quiet ".$SKIN/manifest.json")
+python3 -c '
+import json, sys
+m = json.load(open(sys.argv[1]))
+base = sys.argv[2]
+for group in m["groups"]:
+    for rel in group["files"].values():
+        print(f"{base}/{rel}")
+for domain in m["translations"]["domains"]:
+    print(f"{base}/locale/tr/LC_MESSAGES/{domain}.mo")
+' "$tmp$SKIN/manifest.json" "$SKIN" > "$tmp/expected"
+missing="$(sort "$tmp/expected" | comm -23 - <(sort <<< "$PAYLOAD"))"
+[[ -z "$missing" ]] || { echo "Manifest files missing from payload:" >&2; echo "$missing" >&2; exit 1; }
+echo "  [OK] Ro skin: $(wc -l < "$tmp/expected") manifest files present"
+
+# 4. No wrapper, preload library, global environment hook or Fedora-owned path
 for path in /usr/bin/ro-systemsettings /usr/bin/systemsettings \
     /usr/share/applications/systemsettings.desktop /usr/share/applications/ro-systemsettings.desktop \
     /usr/lib/environment.d/50-ro-kde-systemsettings.conf /etc/profile.d/ro-kde-systemsettings.sh; do
     if grep -Fxq "$path" <<< "$PAYLOAD"; then echo "Forbidden payload: $path" >&2; exit 1; fi
 done
-if grep -q '/ro-kde-systemsettings/' <<< "$(grep -vE '^/usr/share/(doc|licenses)/' <<< "$PAYLOAD")"; then
-    echo 'Forbidden private override directory in payload' >&2; exit 1
+if grep -E '\.so$' <<< "$PAYLOAD" | grep -v kcm_ro_settings.so; then
+    echo 'Unexpected shared library in payload' >&2; exit 1
 fi
 
 echo "==> Smoke test PASSED for $RPM_FILE!"

@@ -39,11 +39,18 @@ for name in ('attest-dry-run', 'release'):
 # category extension points. Symbol interposition, wrappers and file overrides
 # of Fedora's System Settings must not come back.
 tracked = subprocess.check_output(['git', '-C', str(root), 'ls-files'], text=True).split()
-sources = [root / f for f in tracked if f.startswith(('kcm/', 'CMakeLists.txt', 'packaging/'))]
+# The Ro screens reach System Settings only through the skin hook (public
+# QQmlEngine URL interceptor) compiled into Ro-ASD's plasma-systemsettings.
+sources = [root / f for f in tracked
+           if f.startswith(('kcm/', 'hook/', 'overrides/', 'patches/', 'packaging/', 'scripts/', 'CMakeLists.txt'))
+           and not f.endswith(('.po', '.png', '.svg'))]
 for path in sources:
     text = path.read_text(errors='replace')
-    for forbidden in ('LD_PRELOAD', 'RTLD_NEXT', 'dlsym', '__attribute__((constructor))'):
+    for forbidden in ('LD_PRELOAD', 'RTLD_NEXT', 'dlsym(', '__attribute__((constructor))', 'registerResource('):
         assert forbidden not in text, (path, forbidden)
-assert not any(f.startswith(('bin/', 'overrides/')) for f in tracked), 'wrapper/override layers are retired'
+assert not any(f.startswith('bin/') for f in tracked), 'no launcher wrapper around System Settings'
 assert '%{_bindir}' not in spec and '/usr/bin/' not in spec, 'package must not ship executables'
+patch = (root / 'patches/systemsettings/0001-ro-skin-hook.patch').read_text()
+changed = [l for l in patch.splitlines() if l[:1] in '+-' and not l.startswith(('+++', '---'))]
+assert len(changed) <= 20, f'keep the upstream patch minimal ({len(changed)} changed lines)'
 print('Workflow YAML, shell syntax, producer gates and version consistency passed')

@@ -1,0 +1,8 @@
+{
+  "fedora_nevr": "plasma-systemsettings-6.8.4-1.fc44",
+  "source_repo": "Fedora 44 - updates (source)",
+  "source0": "systemsettings-6.8.4.tar.xz",
+  "source0_sha256": "08e5995f07aa7cf534f68816b98eea6ee2d2dafcc8dcef2bc0556c9079a3b404",
+  "upstream_tag": "v6.8.4",
+  "qt_private_api": "6.11"
+}

@@ -2,8 +2,10 @@
 Name:           ro-kde-systemsettings
 Version:        0.2.0
 Release:        1.roasd1%{?dist}
-Summary:        Ro page for KDE Plasma System Settings
-License:        GPL-3.0-or-later
+Summary:        Ro page and Ro screens for KDE Plasma System Settings
+# Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
+# their upstream notices (docs/LICENSING.md).
+License:        GPL-3.0-only AND GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only
 URL:            https://github.com/Project-Ro-ASD/Ro-KDE-SystemSettings
 Source0:        https://github.com/Project-Ro-ASD/Ro-KDE-SystemSettings/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
@@ -14,6 +16,7 @@ BuildRequires:  cmake
 BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
+BuildRequires:  python3
 BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kf6-kconfig-devel
 BuildRequires:  kf6-kcoreaddons-devel
@@ -23,6 +26,8 @@ BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 
 Requires:       plasma-systemsettings
+# The Ro screens need Ro-ASD's System Settings build with the skin hook.
+Requires:       ro-systemsettings-skin-hook >= 1
 Requires:       kf6-kirigami
 # QML modules imported by kcm/ui/main.qml (weather sources, world clock zones)
 Requires:       qt6qml(org.kde.plasma.plasma5support)
@@ -52,12 +57,13 @@ for catalog in kcm/po/*/*.po; do
 done
 
 %files
-%license LICENSE
+%license LICENSE LICENSES/
 %doc README.md docs/RO-SETTINGS-PAGE.md
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so
 %{_datadir}/systemsettings/categories/settings-ro.desktop
 %{_datadir}/applications/kcm_ro_settings.desktop
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_settings.mo
+%{_datadir}/ro-kde-systemsettings/
 
 %changelog
 * Tue Dec 15 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.0-1.roasd1

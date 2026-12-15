@@ -1,0 +1,81 @@
+Ro-ASD: Ro skin hook for System Settings
+
+Calls hook/roskin.cpp (copied into app/ by the Ro-ASD spec): reads the Ro
+skin manifest and binds Ro catalogs in main(), installs a QQmlAbstractUrlInterceptor
+on the System Settings QML engine and searches Ro category files first.
+Inert unless ro-kde-systemsettings installs a skin manifest.
+
+Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
+
+--- a/app/CMakeLists.txt
++++ b/app/CMakeLists.txt
+@@ -10,6 +10,8 @@
+     SettingsBase.h
+     SidebarMode.cpp
+     SidebarMode.h
++    roskin.cpp
++    roskin.h
+     ExternalAppModule.cpp
+     ExternalAppModule.h
+     kcmmetadatahelpers.h
+--- a/app/main.cpp
++++ b/app/main.cpp
+@@ -20,6 +20,7 @@
+ #include <iostream>
+ 
+ #include "SettingsBase.h"
++#include "roskin.h"
+ #include "kcmmetadatahelpers.h"
+ 
+ int main(int argc, char *argv[])
+@@ -50,6 +51,8 @@
+     QCoreApplication::setApplicationName(binaryName);
+ 
+     QApplication application(argc, argv);
++    // Ro-ASD: read the Ro skin manifest and bind its catalogs before any i18n() call.
++    RoSkin::init(QStringLiteral(PROJECT_VERSION));
+     // The ki18n application domain must be set before we make any i18n() calls.
+     KLocalizedString::setApplicationDomain(QByteArrayLiteral("systemsettings"));
+ 
+--- a/app/SettingsBase.cpp
++++ b/app/SettingsBase.cpp
+@@ -34,6 +34,8 @@
+ #include <KStandardActions>
+ #include <KXMLGUIFactory>
+ 
++#include "roskin.h"
++
+ SettingsBase::SettingsBase(SidebarMode::ApplicationMode mode, const QString &startupModule, const QStringList &startupModuleArgs, QWidget *parent)
+     : KMainWindow(parent)
+     , m_mode(mode)
+@@ -97,7 +99,9 @@
+     auto source = m_mode == SidebarMode::InfoCenter ? MetaDataSource::KInfoCenter : MetaDataSource::SystemSettings;
+     pluginModules = findKCMsMetaData(source) << findExternalKCMModules(source);
+ 
+-    const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::AppDataLocation, QStringLiteral("categories"), QStandardPaths::LocateDirectory);
++    // Ro-ASD: Ro category files come first and replace stock files of the same name.
++    const QStringList dirs = RoSkin::categoryDirs()
++        + QStandardPaths::locateAll(QStandardPaths::AppDataLocation, QStringLiteral("categories"), QStandardPaths::LocateDirectory);
+     categories = KFileUtils::findAllUniqueFiles(dirs, QStringList(QStringLiteral("*.desktop")));
+ 
+     rootModule = new MenuItem(true, nullptr);
+--- a/app/SidebarMode.cpp
++++ b/app/SidebarMode.cpp
+@@ -35,6 +35,8 @@
+ #include <QQuickWidget>
+ #include <QStandardPaths>
+ 
++#include "roskin.h"
++
+ FocusHackWidget::FocusHackWidget(QWidget *parent)
+     : QWidget(parent)
+ {
+@@ -227,6 +229,8 @@
+     d->mainLayout->setContentsMargins(0, 0, 0, 0);
+     d->mainLayout->setSpacing(0);
+     d->engine = std::make_shared<QQmlEngine>();
++    // Ro-ASD: Ro screens for the shell and KCMs (inactive without the Ro skin package).
++    RoSkin::install(d->engine.get());
+     qApp->setProperty("__qmlEngine", QVariant::fromValue(d->engine.get()));
+     d->moduleView = new ModuleView(d->engine, d->mainWidget);
+     connect(d->moduleView, &ModuleView::moduleChanged, this, &SidebarMode::moduleLoaded);
