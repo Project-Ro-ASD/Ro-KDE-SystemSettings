@@ -3,7 +3,7 @@ X-KDE-System-Settings-Category-Module=kcm_kscreen
 Type=Service
 X-KDE-System-Settings-Category=display
 X-KDE-System-Settings-Parent-Category=input-devices
-X-KDE-Weight=210
+X-KDE-Weight=10
 Icon=preferences-desktop-display
 
 Name=Display & Monitor

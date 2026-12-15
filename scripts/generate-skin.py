@@ -126,6 +126,11 @@ def main():
         manifest["stylesheet"] = {"file": source.name,
                                   "validated": dict(defaults, **stylesheet.get("validated", {}))}
 
+    placement = config.get("placement")
+    if placement:
+        manifest["placement"] = {"modules": placement["modules"],
+                                 "validated": dict(defaults, **placement.get("validated", {}))}
+
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(f"Ro skin: {sum(len(g['files']) for g in groups.values())} files in {len(groups)} groups -> {out}")
 

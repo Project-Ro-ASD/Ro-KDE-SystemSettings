@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Project Ro-ASD
+# SPDX-License-Identifier: GPL-3.0-or-later
+# System Settings entry that opens KDE Connect (it has no settings module of its own).
+[Desktop Entry]
+Type=Application
+Exec=kdeconnect-app
+TryExec=kdeconnect-app
+Icon=kdeconnect
+Name=Phone Connection
+Name[tr]=Telefon Bağlantısı
+Comment=Connect your phone to share files, notifications and the clipboard
+Comment[tr]=Dosya, bildirim ve pano paylaşmak için telefonunu bağla
+X-KDE-System-Settings-Parent-Category=network
+X-KDE-Weight=30

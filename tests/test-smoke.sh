@@ -18,7 +18,8 @@ PAYLOAD="$(rpm -qlp "$RPM_FILE")"
 for path in /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so \
     /usr/share/applications/kcm_ro_settings.desktop \
     /usr/share/locale/tr/LC_MESSAGES/kcm_ro_settings.mo \
-    /usr/share/systemsettings/categories/settings-ro.desktop; do
+    /usr/share/systemsettings/categories/settings-ro.desktop \
+    /usr/share/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop; do
     grep -Fxq "$path" <<< "$PAYLOAD" || { echo "Missing $path" >&2; exit 1; }
 done
 echo "  [OK] Ro page"

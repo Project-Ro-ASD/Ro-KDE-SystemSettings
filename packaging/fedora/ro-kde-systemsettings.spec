@@ -74,6 +74,9 @@ done
 %{_datadir}/applications/kcm_ro_settings.desktop
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_settings.mo
 %{_datadir}/ro-kde-systemsettings/
+%dir %{_datadir}/plasma/systemsettings
+%dir %{_datadir}/plasma/systemsettings/externalmodules
+%{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
 * Tue Dec 15 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.0-1.roasd1

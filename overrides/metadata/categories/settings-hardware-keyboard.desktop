@@ -3,7 +3,7 @@ X-KDE-System-Settings-Category-Module=kcm_keyboard
 Type=Service
 X-KDE-System-Settings-Category=keyboard
 X-KDE-System-Settings-Parent-Category=input-devices
-X-KDE-Weight=20
+X-KDE-Weight=40
 Icon=preferences-desktop-keyboard
 
 Name=Keyboard

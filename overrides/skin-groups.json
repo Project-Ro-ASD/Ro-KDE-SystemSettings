@@ -4,15 +4,124 @@
     "plasma": "6.8"
   },
   "groups": [
-    {"id": "ro-nav", "prefix": "/qt/qml/org/kde/systemsettings/nav/", "import_module": "org/kde/systemsettings/nav"},
-    {"id": "shell", "prefix": "/qt/qml/org/kde/systemsettings/", "needs": ["ro-nav"]},
-    {"id": "kcm_access", "prefix": "/kcm/kcm_access/", "needs": ["ro-nav"]},
-    {"id": "kcm_*", "prefix": "/kcm/"},
-    {"id": "kirigami-forms", "prefix": "/qt/qml/org/kde/kirigami/", "validated": {"kf": "6.33"}},
-    {"id": "desktop-controls", "prefix": "/qt/qml/org/kde/desktop/", "validated": {"kf": "6.33"}},
-    {"id": "breeze-impl", "prefix": "/qt/qml/org/kde/breeze/impl/"}
+    {
+      "id": "ro-nav",
+      "prefix": "/qt/qml/org/kde/systemsettings/nav/",
+      "import_module": "org/kde/systemsettings/nav"
+    },
+    {
+      "id": "shell",
+      "prefix": "/qt/qml/org/kde/systemsettings/",
+      "needs": [
+        "ro-nav"
+      ]
+    },
+    {
+      "id": "kcm_access",
+      "prefix": "/kcm/kcm_access/",
+      "needs": [
+        "ro-nav"
+      ]
+    },
+    {
+      "id": "kcm_*",
+      "prefix": "/kcm/"
+    },
+    {
+      "id": "kirigami-forms",
+      "prefix": "/qt/qml/org/kde/kirigami/",
+      "validated": {
+        "kf": "6.33"
+      }
+    },
+    {
+      "id": "desktop-controls",
+      "prefix": "/qt/qml/org/kde/desktop/",
+      "validated": {
+        "kf": "6.33"
+      }
+    },
+    {
+      "id": "breeze-impl",
+      "prefix": "/qt/qml/org/kde/breeze/impl/"
+    }
   ],
-  "translations": {"dir": "overrides/translations"},
-  "categories": {"dir": "overrides/metadata/categories"},
-  "stylesheet": {"file": "overrides/theme/tabs.qss"}
+  "translations": {
+    "dir": "overrides/translations"
+  },
+  "categories": {
+    "dir": "overrides/metadata/categories"
+  },
+  "stylesheet": {
+    "file": "overrides/theme/tabs.qss"
+  },
+  "placement": {
+    "comment": "Ro sidebar order (2026-12-15): Tez Ayarlar, Bağlantılar, Donanım, Görünüş ve Stil, Uygulamalar ve Pencereler, Çalışma Alanı, Erişilebilirlik, Güvenlik ve Gizlilik, Dil ve Zaman, Sistem. Modules listed here get this parent category and weight instead of the ones in their KDE metadata.",
+    "modules": {
+      "kcm_landingpage": {
+        "parent": "quick-settings",
+        "weight": 10
+      },
+      "kcm_ro_settings": {
+        "parent": "quick-settings",
+        "weight": 20
+      },
+      "kcm_networkmanagement": {
+        "parent": "network",
+        "weight": 10
+      },
+      "kcm_bluetooth": {
+        "parent": "network",
+        "weight": 20
+      },
+      "kcm_krdpserver": {
+        "parent": "network",
+        "weight": 40
+      },
+      "kcm_proxy": {
+        "parent": "network",
+        "weight": 50
+      },
+      "kcm_kaccounts": {
+        "parent": "network",
+        "weight": 60
+      },
+      "kcm_push_notifications": {
+        "parent": "network",
+        "weight": 70
+      },
+      "kcm_pulseaudio": {
+        "parent": "input-devices",
+        "weight": 20
+      },
+      "kcm_tablet": {
+        "parent": "input-devices",
+        "weight": 60
+      },
+      "kcm_gamecontroller": {
+        "parent": "input-devices",
+        "weight": 70
+      },
+      "kcm_printer_manager": {
+        "parent": "input-devices",
+        "weight": 80
+      },
+      "kcm_bolt": {
+        "parent": "input-devices",
+        "weight": 100
+      },
+      "kcm_colord": {
+        "parent": "input-devices",
+        "weight": 110
+      },
+      "kcm_audiocd": {
+        "parent": "input-devices",
+        "weight": 120
+      },
+      "kcm_access": {
+        "parent": "accessibility",
+        "weight": 10
+      }
+    }
+  }
 }

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Project Ro-ASD
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Service
+X-KDE-System-Settings-Category=accessibility
+X-KDE-System-Settings-Parent-Category=rootcategory
+X-KDE-System-Settings-Category-Module=kcm_access
+X-KDE-Weight=60
+Icon=preferences-desktop-accessibility
+Name=Accessibility
+Name[tr]=Erişilebilirlik

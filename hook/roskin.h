@@ -16,6 +16,8 @@
 
 #pragma once
 
+#include <KPluginMetaData>
+#include <QList>
 #include <QString>
 #include <QStringList>
 
@@ -42,4 +44,9 @@ void install(QQmlEngine *engine);
 
 // Extra category directories, searched before the stock ones.
 QStringList categoryDirs();
+
+// Ro placement of modules: returns the list with the parent category (and
+// weight) of the modules named in the manifest's "placement" part replaced.
+// Unchanged when the skin or that part is inactive.
+QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules);
 }

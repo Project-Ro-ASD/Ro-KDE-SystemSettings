@@ -30,6 +30,10 @@ add_custom_command(
     COMMENT "Staging the Ro System Settings skin"
 )
 add_custom_target(ro_skin ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/skin/manifest.json)
+# Phone Connection entry under Connections (System Settings external module).
+install(FILES overrides/externalmodules/ro-kdeconnect.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/systemsettings/externalmodules
+)
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/skin/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/ro-kde-systemsettings/skin
 )

@@ -2,7 +2,8 @@ Ro-ASD: Ro skin hook for System Settings
 
 Calls hook/roskin.cpp (copied into app/ by the Ro-ASD spec): reads the Ro
 skin manifest and binds Ro catalogs in main(), installs a QQmlAbstractUrlInterceptor
-on the System Settings QML engine and searches Ro category files first.
+on the System Settings QML engine, applies the Ro module placement and searches
+Ro category files first.
 Inert unless ro-kde-systemsettings installs a skin manifest.
 
 Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
@@ -39,18 +40,21 @@ Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
  
 --- a/app/SettingsBase.cpp
 +++ b/app/SettingsBase.cpp
-@@ -34,6 +34,8 @@
+@@ -33,6 +33,7 @@
+ #include <KLocalizedString>
  #include <KStandardActions>
  #include <KXMLGUIFactory>
- 
 +#include "roskin.h"
-+
+ 
  SettingsBase::SettingsBase(SidebarMode::ApplicationMode mode, const QString &startupModule, const QStringList &startupModuleArgs, QWidget *parent)
      : KMainWindow(parent)
-     , m_mode(mode)
-@@ -97,7 +99,9 @@
+@@ -95,9 +96,12 @@
+ {
+     // Prepare the menu of all modules
      auto source = m_mode == SidebarMode::InfoCenter ? MetaDataSource::KInfoCenter : MetaDataSource::SystemSettings;
-     pluginModules = findKCMsMetaData(source) << findExternalKCMModules(source);
+-    pluginModules = findKCMsMetaData(source) << findExternalKCMModules(source);
++    // Ro-ASD: Ro placement of modules (unchanged without the Ro skin package).
++    pluginModules = RoSkin::placeModules(findKCMsMetaData(source) << findExternalKCMModules(source));
  
 -    const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::AppDataLocation, QStringLiteral("categories"), QStandardPaths::LocateDirectory);
 +    // Ro-ASD: Ro category files come first and replace stock files of the same name.
@@ -61,16 +65,15 @@ Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
      rootModule = new MenuItem(true, nullptr);
 --- a/app/SidebarMode.cpp
 +++ b/app/SidebarMode.cpp
-@@ -35,6 +35,8 @@
+@@ -34,6 +34,7 @@
+ #include <QQuickItem>
  #include <QQuickWidget>
  #include <QStandardPaths>
- 
 +#include "roskin.h"
-+
+ 
  FocusHackWidget::FocusHackWidget(QWidget *parent)
      : QWidget(parent)
- {
-@@ -227,6 +229,8 @@
+@@ -227,6 +228,8 @@
      d->mainLayout->setContentsMargins(0, 0, 0, 0);
      d->mainLayout->setSpacing(0);
      d->engine = std::make_shared<QQmlEngine>();

@@ -48,6 +48,7 @@ struct Manifest {
     QJsonObject translations;
     QJsonObject categories;
     QJsonObject stylesheet;
+    QJsonObject placement;
 };
 
 QString majorMinor(const QString &version)
@@ -179,8 +180,9 @@ Manifest &manifest(const QString &plasmaVersion = {})
     m.translations = root.value(QStringLiteral("translations")).toObject();
     m.categories = root.value(QStringLiteral("categories")).toObject();
     m.stylesheet = root.value(QStringLiteral("stylesheet")).toObject();
+    m.placement = root.value(QStringLiteral("placement")).toObject();
     // Optional parts are checked against the same running versions.
-    for (QJsonObject *part : {&m.translations, &m.categories, &m.stylesheet}) {
+    for (QJsonObject *part : {&m.translations, &m.categories, &m.stylesheet, &m.placement}) {
         if (!part->isEmpty()) {
             const QString reason = checkVersions(part->value(QStringLiteral("validated")).toObject(), running);
             part->insert(QStringLiteral("active"), reason.isEmpty());
@@ -359,6 +361,30 @@ void install(QQmlEngine *engine)
             qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
         }
     }
+}
+
+QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules)
+{
+    const QJsonObject &part = manifest().placement;
+    if (!part.value(QStringLiteral("active")).toBool()) {
+        return modules;
+    }
+    const QJsonObject places = part.value(QStringLiteral("modules")).toObject();
+    for (KPluginMetaData &module : modules) {
+        const QJsonObject place = places.value(module.pluginId()).toObject();
+        if (place.isEmpty()) {
+            continue;
+        }
+        QJsonObject raw = module.rawData();
+        raw.insert(QStringLiteral("X-KDE-System-Settings-Parent-Category"), place.value(QStringLiteral("parent")).toString());
+        raw.remove(QStringLiteral("X-KDE-System-Settings-Parent-Category-V2"));
+        if (place.contains(QStringLiteral("weight"))) {
+            raw.insert(QStringLiteral("X-KDE-Weight"), place.value(QStringLiteral("weight")).toInt());
+        }
+        // Keep the plugin file so the module still loads from the same place.
+        module = KPluginMetaData(raw, module.fileName());
+    }
+    return modules;
 }
 
 QStringList categoryDirs()
