@@ -20,7 +20,18 @@ cp "$pkg/plasma-systemsettings.spec.fedora" "$top/SPECS/plasma-systemsettings.sp
 cp "$REPO_DIR"/hook/roskin.cpp "$REPO_DIR"/hook/roskin.h "$REPO_DIR"/patches/systemsettings/*.patch "$top/SOURCES/"
 
 read -r source0 sha < <(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); print(b["source0"], b["source0_sha256"])' "$pkg/baseline.json")
-spectool -g -C "$top/SOURCES" -S "$top/SPECS/plasma-systemsettings.spec"
+# KDE's download redirector picks a random mirror; retry, then fall back to the
+# same tarball inside Fedora's SRPM. The SHA256 from baseline.json decides either way.
+for attempt in 1 2 3; do
+    [[ -f "$top/SOURCES/$source0" ]] && break
+    spectool -g -C "$top/SOURCES" -S "$top/SPECS/plasma-systemsettings.spec" || true
+done
+if [[ ! -f "$top/SOURCES/$source0" ]]; then
+    nevr="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["fedora_nevr"])' "$pkg/baseline.json")"
+    srpm_dir="$(mktemp -d)"
+    dnf download --source --destdir "$srpm_dir" "$nevr"
+    (cd "$top/SOURCES" && rpm2cpio "$srpm_dir"/*.src.rpm | cpio -idm --quiet "$source0")
+fi
 echo "$sha  $top/SOURCES/$source0" | sha256sum -c -
 
 python3 "$pkg/apply-ro-asd-spec.py" "$top/SPECS/plasma-systemsettings.spec"
