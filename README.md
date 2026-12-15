@@ -1,44 +1,41 @@
 # Ro-KDE-SystemSettings
 
-Ro-ASD'nin KDE Plasma **Sistem Ayarları**'na eklediği **Ro sayfası**.
+KDE Plasma **Sistem Ayarları**'nın Ro görünümü ve Ro'ya özgü ayarları.
 
-Bu depo KDE'nin Sistem Ayarları uygulamasını çatallamaz, sarmalamaz ve değiştirmez. Fedora'nın `plasma-systemsettings` paketi olduğu gibi kullanılır; Ro'ya özgü ayarlar KDE'nin herkese açık eklenti noktasıyla, sıradan bir **KCM** (ayar modülü) olarak eklenir. KDE güncellendiğinde bu depoda taşınacak bir yama yoktur.
+KDE'nin Sistem Ayarları çatallanmaz ve dışarıdan müdahale edilmez. Fedora'nın
+`plasma-systemsettings` paketi tek küçük bir yamayla ("Ro kancası") yeniden
+derlenir. Kanca, Ro ekip tasarımlarını Sistem Ayarları'nın kendi QML motoruna
+Qt'nin herkese açık API'siyle yükler. Ayrıntı: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Ne ekler?
+## Ne içerir?
 
-- Sistem Ayarları'nda üst düzey **Ro** kategorisi (`settings-ro.desktop`)
-- Bu kategoride **Ro** sayfası (`kcm_ro_settings`):
-  - Ro ara rengi (`kdeglobals` → `[Ro] SecondaryColor`)
-  - Ro Plasma widget'larının ortak ayarları (`~/.config/rorc`)
+- **Ro kabuğu:** yan menü, kategori kartları, Geri/İleri gezinme, Tez Ayarlar sayfası
+- **Ro tasarımlı KCM sayfaları:** Fare, Erişilebilirlik, Ekran, Ses, Yazı Tipleri,
+  Bildirimler, Güç, Giriş Ekranı, Genel Davranış, Öntanımlı Uygulamalar,
+  Canlandırmalar, Güncellemeler, Hakkında, Karşılama
+- **Ro sayfası** (`kcm_ro_settings`): ara renk ve Ro Plasma widget'larının ayarları
+  ([docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md))
 
-Ayrıntılar ve `rorc` sözleşmesi: [docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md).
+## Paketler
 
-## Görünüm nereden gelir?
+| Paket | Kaynak | Ne |
+| --- | --- | --- |
+| `plasma-systemsettings` (`.roasdN`) | `packaging/fedora/plasma-systemsettings/`, `hook/`, `patches/` | Fedora'nın System Settings'i + Ro kancası |
+| `ro-kde-systemsettings` | `packaging/fedora/ro-kde-systemsettings.spec` | Ro ekranları (`overrides/`), Ro sayfası (`kcm/`) |
 
-Sistem Ayarları'nın görünümü bu depodan değil, sistemin seçili stilinden ve renk şemasından gelir. Ro görünümü **Ro-Style** (Qt widget stili "Ro") ve Ro-Theme tarafından sağlanır; Sistem Ayarları da diğer KDE uygulamaları gibi bunu kendiliğinden kullanır.
+## Güvenlik ağı
 
-## Mimari ilke
+Her ekran grubu doğrulandığı Plasma/KF/Qt sürümünü taşır. Çalışan sürüm
+farklıysa o grup için stok KDE ekranı açılır; yarı bozuk Ro ekranı görünmez.
+`RO_SYSTEMSETTINGS_SKIN=0 systemsettings` Ro ekranlarını tamamen kapatır.
+Yeni KDE sürümlerinde yapılacaklar: [docs/SKIN-MAINTENANCE.md](docs/SKIN-MAINTENANCE.md).
 
-| İhtiyaç | Yol | Yer |
-|---|---|---|
-| Ro'ya özel ayar | KCM eklentisi | bu depo, `kcm/` |
-| Ro kategorisi | `systemsettings/categories/*.desktop` | bu depo, `kcm/` |
-| Görünüm | Qt stili + renk şeması | Ro-Style, Ro-Theme |
-| Dağıtım kimliği ("Hakkında") | `os-release`, `kcm-about-distrorc` | ro-asd-branding |
-| Modül gizleme, varsayılanlar | KDE kiosk / `/etc/xdg` | ro-asd-defaults |
-
-Sembol kancalama (LD_PRELOAD), başlatıcı sarmalayıcı, KDE QML dosyalarının kopyalanması ve Fedora dosyalarının üzerine yazılması bu depoda yasaktır; `tests/test-contract.py` bunu denetler. Ayrıntı: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Geliştirme
+## Geliştirme ve test
 
 ```bash
-cmake -B build -S . && cmake --build build
 python3 scripts/validate.py
 python3 tests/test-contract.py
 ```
 
-RPM derleme ve kurulum testleri tek kullanımlık Fedora 44 konteynerinde çalışır: [tests/README.md](tests/README.md).
-
-## Paket
-
-`ro-kde-systemsettings` (Fedora 44, x86_64): KCM eklentisi, Ro kategorisi ve Türkçe çeviri. Yayın akışı: [packaging/fedora/README.md](packaging/fedora/README.md).
+Paket derleme, kurulum ve ekran testleri tek kullanımlık Fedora 44
+konteynerinde: [tests/README.md](tests/README.md).

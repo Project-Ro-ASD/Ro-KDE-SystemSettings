@@ -1,31 +1,35 @@
-# Fedora 44 verification
+# Verification
 
 On the host, without installing anything:
 
 ```sh
 python3 scripts/validate.py
-python3 tests/test-contract.py   # requires PyYAML; includes the architecture guard
+python3 tests/test-contract.py   # workflows, versions, architecture guard, patch size
 bash tests/check-workflows.sh    # downloads pinned actionlint
 ```
 
-Builds and every RPM transaction run in a disposable Fedora 44 x86_64
-container with a writable copy of the repository (Git metadata required; new
-files must be tracked for the source archive):
+Everything else runs in a disposable Fedora 44 x86_64 container with a
+writable copy of the repository (Git metadata required):
 
 ```sh
+bash tests/prepare-fedora44.sh                       # tools, all languages
+RO_FAST_BUILD=1 bash tests/build-plasma-systemsettings.sh .work/hook-rpms
+dnf install -y .work/hook-rpms/plasma-systemsettings-*.x86_64.rpm
 dnf builddep -y packaging/fedora/ro-kde-systemsettings.spec
-bash tests/test-build-rpm.sh       # RPM + SRPM, payload smoke
-bash tests/test-bundle.sh          # rpmlint, manifest/checksum +/- tests
-bash tests/fetch-previous-rpm.sh   # pinned published 0.1.0 RPM
-bash tests/run-fedora44.sh "" .work/previous.rpm
+bash tests/test-build-rpm.sh                         # RPM + SRPM, payload smoke
+bash tests/test-bundle.sh                            # rpmlint, manifest/checksum +/- tests
+bash tests/fetch-previous-rpm.sh
+bash tests/run-fedora44.sh "" .work/previous.rpm     # install, upgrade from 0.1.0, remove
+dnf install -y plasma-discover release-rpms/ro-kde-systemsettings-*.x86_64.rpm
+bash tests/test-skin-runtime.sh .work/skin-screens   # Ro screens gate
 ```
 
-`run-fedora44.sh` checks file conflicts against every installed package,
-installs the candidate, verifies linking and that `kcmshell6 --list` sees
-`kcm_ro_settings`, loads the page offscreen through `kcmshell6` for 12 seconds
-rejecting QML/plugin errors, removes it, then performs a real DNF upgrade from
-0.1.0 and checks that every old launcher/override path is gone and Fedora's
-System Settings is intact (`rpm -V plasma-systemsettings`).
+`test-skin-runtime.sh` opens every Ro screen on a private X server
+(`review-skin-screens.sh`), requires zero QML errors and every manifest group
+active, and runs `check-skin-i18n.py` (every translatable string has Turkish).
+Screenshots and logs stay in the output directory for review;
+`REVIEW_MODES="1 0"` also captures the stock screens for comparison.
 
-Offscreen runs cannot prove visual correctness; check the page in a real
-Plasma session before release.
+Containers lack PipeWire, PowerDevil and input devices, so Sound, Power and
+Mouse show their "service unavailable" states there. Check them, and kscreen
+on Wayland, in a real Plasma session before a release.

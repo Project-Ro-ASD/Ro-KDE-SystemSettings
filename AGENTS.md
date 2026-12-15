@@ -11,27 +11,28 @@ and .roasd/component.json.
 ## Scope
 
 Allowed:
-- the `kcm_ro_settings` module (C++, QML, KConfig XT, translations)
-- further Ro KCMs under the `ro` System Settings category
-- Fedora packaging and tests for those modules
+- the Ro screens in `overrides/` (the Ro team's redesign of System Settings and
+  KCM QML), their manifest groups and Turkish additions
+- the Ro skin hook (`hook/`) and its upstream patch (`patches/systemsettings/`)
+- the Ro page KCM (`kcm/`)
+- Fedora packaging, CI and the Fedora watch
 
 Not here:
-- look and feel of System Settings or KDE controls: Ro-Style / Ro-Theme
-- distribution identity and the About page: ro-asd-branding
-- desktop/system defaults, kiosk restrictions: ro-asd-defaults
+- system-wide look of Qt/KDE apps: Ro-Style / Ro-Theme
+- distribution identity: ro-asd-branding; desktop defaults: ro-asd-defaults
 
 ## Hard rules
 
-- No `LD_PRELOAD`, `dlsym`/`RTLD_NEXT` interposition or library constructors.
-- No launcher wrapping `/usr/bin/systemsettings`, no second System Settings
-  menu entry.
-- No copied KDE KCM/System Settings source or QML, no files owned by Fedora
-  packages.
+- No `LD_PRELOAD`, symbol interposition, library constructors or `QResource`
+  shadowing; Ro screens load only through the hook's public QQmlEngine URL
+  interceptor. No launcher wrapper, no files owned by other Fedora packages.
+- Keep `patches/systemsettings/` to call sites only (the contract test caps it);
+  logic belongs in `hook/`.
+- Porting a Ro screen to a new upstream version keeps the Ro design and uses the
+  upstream `i18n` strings verbatim. Raise `validated` in
+  `overrides/skin-groups.json` only after `tests/test-skin-runtime.sh` passes and
+  the screens were checked (docs/SKIN-MAINTENANCE.md).
 - Preserve KDE security and authentication flows.
-- A change that needs System Settings code goes to KDE upstream; a downstream
-  patch needs a separate, documented architecture decision.
-
-`tests/test-contract.py` enforces these rules in CI.
 
 ## Git workflow
 
