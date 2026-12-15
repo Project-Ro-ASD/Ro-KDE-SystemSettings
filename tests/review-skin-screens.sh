@@ -22,6 +22,7 @@ export DISPLAY=:99 QT_QPA_PLATFORM=xcb XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=
     KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde LANG=tr_TR.UTF-8 LANGUAGE=tr \
     QT_LOGGING_RULES='org.ro.systemsettings.skin=true' QT_FORCE_STDERR_LOGGING=1
 
+own='ro-systemsettings-skin-|qrc:/kcm/|/kcm/|kf\.kcmutils|org/kde/systemsettings|org/kde/kirigami|org/kde/desktop|org/kde/breeze'
 errors='ReferenceError|TypeError|is not a type|is not installed|Cannot assign|failed to load|Error loading|Unable to assign|Cannot read property|module ".*" plugin ".*" not found|Type .* unavailable|non-existent property'
 for skin in ${REVIEW_MODES:-1 0}; do
     for module in "${modules[@]}"; do
@@ -33,7 +34,9 @@ for skin in ${REVIEW_MODES:-1 0}; do
         sleep 10
         import -window root "$out/$name.png" 2>/dev/null || true
         wait $pid 2>/dev/null || true
-        count="$(grep -cE "$errors" "$out/$name.log" || true)"
+        # Count only errors of System Settings' own screens; other processes started
+        # with the session (e.g. Plasma Welcome) write to the same log.
+        count="$(grep -E "$errors" "$out/$name.log" | grep -cE "$own" || true)"
         printf '%-40s qml-errors=%s\n' "$name" "$count" | tee -a "$out/summary.txt"
     done
 done
