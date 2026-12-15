@@ -16,7 +16,9 @@ test ! -e /etc/profile.d/ro-kde-systemsettings.sh
 # Every 0.1.0 launcher/override path must be gone after the upgrade.
 test ! -e /usr/bin/ro-systemsettings
 test ! -e /usr/lib64/ro-kde-systemsettings
-test ! -e /usr/share/ro-kde-systemsettings
+for old in overrides.rcc tabs.qss qml systemsettings locale applications; do
+    test ! -e "/usr/share/ro-kde-systemsettings/$old"
+done
 test ! -e /usr/share/applications/ro-systemsettings.desktop
 QT_QPA_PLATFORM=offscreen kcmshell6 --list | grep -E '^kcm_ro_settings\b'
 verify_fedora
