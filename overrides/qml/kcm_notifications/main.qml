@@ -669,6 +669,38 @@ KCM.SimpleKCM {
                     color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
+                // Row 1b: Keep job popup open during progress
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.mediumSpacing
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 2
+                        QtControls.Label {
+                            text: i18nc("Keep application job popup open for entire duration of job", "Keep popup open during progress")
+                            font.weight: Font.DemiBold
+                        }
+                    }
+
+                    QtControls.Switch {
+                        checked: kcm.jobSettings.permanentPopups
+                        onClicked: kcm.jobSettings.permanentPopups = checked
+
+                        KCM.SettingStateBinding {
+                            configObject: kcm.jobSettings
+                            settingName: "PermanentPopups"
+                            extraEnabledConditions: applicationJobsEnabledCheck.checked
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+                }
+
                 // Row 2: Notification badges in task manager
                 RowLayout {
                     Layout.fillWidth: true

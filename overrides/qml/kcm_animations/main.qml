@@ -346,6 +346,48 @@ KCM.SimpleKCM {
                 }
             }
 
+            // ==========================================
+            // KART 3: Diğer Efekt Ayarları
+            // ==========================================
+            Rectangle {
+                id: effectsKCMCard
+                readonly property var kcmData: kcm.effectsKCMData()
+
+                Layout.fillWidth: true
+                visible: "icon" in kcmData && "name" in kcmData
+                radius: 12
+                Kirigami.Theme.inherit: false
+                Kirigami.Theme.colorSet: Kirigami.Theme.View
+                color: Kirigami.Theme.backgroundColor
+                border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
+                border.width: 1
+                implicitHeight: effectsKCMRow.implicitHeight + Kirigami.Units.largeSpacing * 2
+
+                RowLayout {
+                    id: effectsKCMRow
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        top: parent.top
+                        margins: Kirigami.Units.largeSpacing
+                    }
+                    spacing: Kirigami.Units.largeSpacing
+
+                    QQC2.Label {
+                        text: i18nc("@title:group translate as short as possible", "More effects settings:")
+                        font.weight: Font.DemiBold
+                        Layout.fillWidth: true
+                        elide: Text.ElideRight
+                    }
+
+                    QQC2.Button {
+                        icon.name: effectsKCMCard.kcmData.icon ?? ""
+                        text: effectsKCMCard.kcmData.name ?? ""
+                        onClicked: kcm.launchEffectsKCM()
+                    }
+                }
+            }
+
             Item {
                 Layout.fillWidth: true
                 implicitHeight: Kirigami.Units.largeSpacing

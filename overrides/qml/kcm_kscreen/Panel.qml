@@ -44,7 +44,9 @@ ColumnLayout {
             color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
-            implicitHeight: panelView.implicitHeight + Kirigami.Units.largeSpacing * 2
+            // kscreen 8f62cca2/8bdcc408: StackLayout has no sensible implicitHeight;
+            // use the height hint of the currently shown output panel.
+            implicitHeight: (panelView.children[panelView.currentIndex]?.implicitHeight || panelView.implicitHeight) + Kirigami.Units.largeSpacing * 2
 
             StackLayout {
                 id: panelView

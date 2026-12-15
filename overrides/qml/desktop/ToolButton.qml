@@ -22,8 +22,11 @@ T.ToolButton {
     baselineOffset: contentItem ? contentItem.y + contentItem.baselineOffset : 0
 
     padding: 6
-    leftPadding: (controlRoot.display === T.AbstractButton.IconOnly) ? 8 : 14
-    rightPadding: (controlRoot.display === T.AbstractButton.IconOnly) ? 8 : 14
+    // Menu button (Accessible.role: Accessible.ButtonMenu): reserve room for the arrow
+    readonly property bool __hasMenuArrow: controlRoot.Accessible.role === Accessible.ButtonMenu
+    readonly property real __menuArrowSpace: __hasMenuArrow ? 14 : 0
+    leftPadding: ((controlRoot.display === T.AbstractButton.IconOnly) ? 8 : 14) + (mirrored ? __menuArrowSpace : 0)
+    rightPadding: ((controlRoot.display === T.AbstractButton.IconOnly) ? 8 : 14) + (mirrored ? 0 : __menuArrowSpace)
     topPadding: 6
     bottomPadding: 6
     spacing: 6
@@ -61,6 +64,16 @@ T.ToolButton {
             return Kirigami.Theme.textColor;
         }
         defaultIconColor: color
+    }
+
+    indicator: Kirigami.Icon {
+        visible: controlRoot.__hasMenuArrow
+        x: controlRoot.mirrored ? 6 : controlRoot.width - width - 6
+        y: Math.round((controlRoot.height - height) / 2)
+        width: 12
+        height: 12
+        source: "go-down-symbolic"
+        color: controlRoot.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
     }
 
     background: Rectangle {

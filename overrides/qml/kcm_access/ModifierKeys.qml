@@ -252,6 +252,59 @@ ColumnLayout {
                     }
                 }
             }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+            }
+
+            // Row 2: Niteleyici veya kilitleme tuşlarında bildirim göster
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.mediumSpacing
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    QQC2.Label {
+                        text: i18nc("@option:check", "Show notification when modifier or locking keys are used")
+                        font.weight: Font.DemiBold
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                }
+
+                QQC2.Switch {
+                    checked: kcm.keyboardSettings.keyboardNotifyModifiers
+                    onToggled: kcm.keyboardSettings.keyboardNotifyModifiers = checked
+
+                    KCMUtils.SettingStateBinding {
+                        configObject: kcm.keyboardSettings
+                        settingName: "KeyboardNotifyModifiers"
+                    }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+            }
+
+            // Row 3: Bildirimleri yapılandır
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.mediumSpacing
+
+                Item { Layout.fillWidth: true }
+
+                QQC2.Button {
+                    text: i18nc("@action:button", "Configure Notifications…")
+                    icon.name: "preferences-desktop-notification"
+                    onClicked: kcm.configureKNotify()
+                }
+            }
         }
     }
 }

@@ -107,7 +107,10 @@ T.ComboBox {
         // db47c03); Ro geometry kept.
         focus: false // ComboBox handles keyboard navigation itself
         y: controlRoot.height + 4
-        implicitWidth: Math.max(controlRoot.width, 160)
+        // Never narrower than the combo box, but wide enough for the widest entry
+        // (qqc2-desktop-style b01e832/d43f5b5 intent, using the KF 6.33 Menu content width).
+        implicitWidth: Math.max(controlRoot.width, 160,
+                                popupMenu.contentItem.implicitWidth + popupMenu.leftPadding + popupMenu.rightPadding)
         height: Math.min(implicitHeight, controlRoot.Window.height - topMargin - bottomMargin)
 
         Binding {

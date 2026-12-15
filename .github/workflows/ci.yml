@@ -37,19 +37,23 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: fedora:44
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
-      - name: Install build tools and dependencies
-        run: |
-          dnf install -y git python3 gettext rpm-build rpmdevtools rpmlint cmake gcc-c++ \
-            kf6-rpm-macros qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtquickcontrols2-devel \
-            desktop-file-utils plasma-systemsettings kf6-kirigami dbus-daemon
+      - name: Install Git
+        run: dnf install -y git
 
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
-      - name: Mark git directory safe
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Prepare container (tools, all languages)
+        run: bash tests/prepare-fedora44.sh
+
+      # ro-kde-systemsettings requires the skin hook provided only by Ro-ASD's
+      # plasma-systemsettings rebuild, so the tests run on that rebuild.
+      - name: Build and install the plasma-systemsettings rebuild with the Ro skin hook
+        run: |
+          RO_FAST_BUILD=1 bash tests/build-plasma-systemsettings.sh .work/hook-rpms
+          dnf install -y .work/hook-rpms/plasma-systemsettings-*.x86_64.rpm
 
       - name: Install spec build dependencies
         run: dnf builddep -y packaging/fedora/ro-kde-systemsettings.spec
@@ -65,6 +69,20 @@ jobs:
 
       - name: Install, launch, upgrade, remove and verify Fedora integrity
         run: bash tests/run-fedora44.sh "" .work/previous.rpm
+
+      - name: Ro screens runtime gate (QML errors, active groups, translations)
+        run: |
+          dnf install -y plasma-discover release-rpms/ro-kde-systemsettings-*.x86_64.rpm
+          bash tests/test-skin-runtime.sh .work/skin-screens
+
+      - name: Upload Ro screen review
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: ro-skin-screens
+          path: .work/skin-screens/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

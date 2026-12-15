@@ -262,6 +262,59 @@ KCMUtils.SimpleKCM {
                                 }
                             }
                         }
+
+                        // Ara Çizgi
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: Kirigami.Theme.textColor
+                            opacity: 0.06
+                        }
+
+                        // Satır 4: Orta Tık Öykünmesi
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.6, rMidEmu.implicitHeight + 16)
+
+                            RowLayout {
+                                id: rMidEmu
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
+
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 2
+                                    Kirigami.Heading {
+                                        level: 5
+                                        font.weight: Font.DemiBold
+                                        text: i18ndc("kcmmouse", "@option:check 'both' refers to the left and right buttons'", "Press both simultaneously to middle-click")
+                                        wrapMode: Text.Wrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
+
+                                RowLayout {
+                                    spacing: Kirigami.Units.smallSpacing
+                                    QQC2.Switch {
+                                        id: middleEmulation
+                                        enabled: root.device?.supportsMiddleEmulation ?? false
+                                        checked: enabled && (root.device?.middleEmulation ?? false)
+                                        onToggled: {
+                                            if (root.device) {
+                                                root.device.middleEmulation = checked
+                                            }
+                                        }
+                                    }
+                                    Kirigami.ContextualHelpButton {
+                                        toolTipText: i18ndc("kcmmouse", "@info:tooltip from ContextualHelpButton", "Activating this setting increases click latency by 50ms. The extra delay is needed to correctly detect simultaneous left and right button presses.")
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -573,6 +626,10 @@ KCMUtils.SimpleKCM {
                                     Layout.preferredWidth: Math.min(parent.width * 0.48, 280)
                                     spacing: 2
 
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: Kirigami.Units.smallSpacing
+
                                     QQC2.Slider {
                                         id: scrollFactor
                                         Layout.fillWidth: true
@@ -642,6 +699,41 @@ KCMUtils.SimpleKCM {
                                             Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                                             Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                                         }
+                                    }
+
+                                    QQC2.SpinBox {
+                                        id: scrollFactorSpinBox
+                                        Layout.preferredWidth: 68
+                                        implicitHeight: 28
+                                        from: 0
+                                        to: 14
+                                        stepSize: 1
+                                        enabled: root.device !== null
+                                        value: scrollFactor.indexOf(root.device?.scrollFactor ?? 1)
+
+                                        background: Rectangle {
+                                            implicitWidth: 68
+                                            implicitHeight: 28
+                                            radius: 6
+                                            color: Kirigami.Theme.alternateBackgroundColor
+                                            border.color: scrollFactorSpinBox.activeFocus ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12)
+                                            border.width: 1
+                                        }
+
+                                        onValueModified: {
+                                            if (root.device) {
+                                                root.device.scrollFactor = scrollFactor.values[value]
+                                            }
+                                        }
+
+                                        textFromValue: function(val, locale) {
+                                            return Number(val + 1).toLocaleString(locale, "d", 0)
+                                        }
+
+                                        valueFromText: function(text, locale) {
+                                            return Number.fromLocaleString(locale, text) - 1
+                                        }
+                                    }
                                     }
 
                                     RowLayout {
@@ -764,6 +856,94 @@ KCMUtils.SimpleKCM {
                                     Kirigami.ContextualHelpButton {
                                         toolTipText: i18ndc("kcmmouse", "@info:whatsthis", "Bu özellik, orta tuşla sürükleme kullanan uygulamalarda çakışabilir. Öncelikle tekerleği bulunmayan cihazlar içindir.")
                                     }
+                                }
+                            }
+                        }
+
+                        QQC2.ButtonGroup { id: autoScrollRadioGroup }
+
+                        // Ara Çizgi
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: Kirigami.Theme.textColor
+                            opacity: 0.06
+                        }
+
+                        // Satır: Orta Tuşa Basılıyken Sarma
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.4, scrollModeHoldRow.implicitHeight + 16)
+
+                            RowLayout {
+                                id: scrollModeHoldRow
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing + Kirigami.Units.gridUnit
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
+
+                                QQC2.RadioButton {
+                                    id: scrollModeHold
+                                    Layout.fillWidth: true
+                                    text: i18ndc("kcmmouse", "@option:radio", "while pressing the middle button")
+                                    enabled: scrollOnButtonDown.checked
+                                    checked: !(root.device?.scrollButtonLock ?? false)
+                                    QQC2.ButtonGroup.group: autoScrollRadioGroup
+
+                                    onToggled: {
+                                        if (root.device) {
+                                            root.device.scrollButtonLock = false
+                                        }
+                                    }
+                                }
+
+                                Kirigami.ContextualHelpButton {
+                                    toolTipText: i18ndc("kcmmouse", "@info:whatsthis ContextualHelpButton tooltip", "This will interfere with applications that use middle-button drag, such as some image editors, document viewers, or video games. It may be used on any device, but is intended primarily as a substitute for scroll wheels on devices that do not have any.")
+                                }
+                            }
+                        }
+
+                        // Ara Çizgi
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: Kirigami.Theme.textColor
+                            opacity: 0.06
+                        }
+
+                        // Satır: Orta Tuşa Tıkladıktan Sonra Sarma
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.4, scrollModeLockRow.implicitHeight + 16)
+
+                            RowLayout {
+                                id: scrollModeLockRow
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing + Kirigami.Units.gridUnit
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
+
+                                QQC2.RadioButton {
+                                    id: scrollModeLock
+                                    Layout.fillWidth: true
+                                    text: i18ndc("kcmmouse", "@option:radio", "after clicking the middle button")
+                                    enabled: scrollOnButtonDown.checked
+                                    checked: root.device?.scrollButtonLock ?? false
+                                    QQC2.ButtonGroup.group: autoScrollRadioGroup
+
+                                    onToggled: {
+                                        if (root.device) {
+                                            root.device.scrollButtonLock = true
+                                        }
+                                    }
+                                }
+
+                                Kirigami.ContextualHelpButton {
+                                    toolTipText: i18ndc("kcmmouse", "@info:whatsthis ContextualHelpButton tooltip", "This will interfere with middle-clicks in general; middle-click twice when you want the application to receive a single middle-click. This includes middle-click dragging.")
                                 }
                             }
                         }

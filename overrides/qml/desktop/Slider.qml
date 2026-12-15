@@ -109,6 +109,37 @@ T.Slider {
             }
         }
 
+        // Tik işaretleri: Kirigami.StyleHints.tickMarkStepSize (qqc2-desktop-style 3fe0986).
+        // Adım 0 veya daha küçükse (varsayılan) çizilmez.
+        readonly property real tickStep: controlRoot.Kirigami.StyleHints.tickMarkStepSize
+        readonly property int tickCount: (tickStep > 0 && controlRoot.stepSize > 0 && controlRoot.to > controlRoot.from)
+            ? Math.min(Math.floor((controlRoot.to - controlRoot.from) / tickStep + 0.000001) + 1, 201)
+            : 0
+
+        Repeater {
+            model: bgItem.tickCount
+            delegate: Rectangle {
+                required property int index
+
+                readonly property real fraction: Math.min(1, index * bgItem.tickStep / (controlRoot.to - controlRoot.from))
+                readonly property real visualFraction: controlRoot.orientation === Qt.Horizontal && controlRoot.mirrored ? 1 - fraction : fraction
+                readonly property real handleSize: 18
+
+                implicitWidth: 1
+                implicitHeight: 4
+                width: controlRoot.orientation === Qt.Horizontal ? 1 : 4
+                height: controlRoot.orientation === Qt.Horizontal ? 4 : 1
+                x: controlRoot.orientation === Qt.Horizontal
+                    ? Math.round(controlRoot.leftPadding + handleSize / 2 + visualFraction * (controlRoot.availableWidth - handleSize))
+                    : Math.round(bgItem.width / 2 + bgItem.trackThickness / 2 + 3)
+                y: controlRoot.orientation === Qt.Horizontal
+                    ? Math.round(bgItem.height / 2 + bgItem.trackThickness / 2 + 3)
+                    : Math.round(controlRoot.topPadding + handleSize / 2 + (1.0 - visualFraction) * (controlRoot.availableHeight - handleSize))
+                color: Kirigami.Theme.textColor
+                opacity: controlRoot.enabled ? 0.4 : 0.2
+            }
+        }
+
         // Mouse tekerleği ile ayarlama desteği
         MouseArea {
             property int wheelDelta: 0

@@ -57,6 +57,8 @@ ColumnLayout {
 
             QQC2.Switch {
                 checked: element.enabled
+                // kscreen 8505df58: only allow disabling when the output supports it
+                enabled: !checked || (element.capabilities & KScreen.Output.Capability.Disable)
                 onToggled: element.enabled = checked
             }
         }
@@ -820,7 +822,7 @@ ColumnLayout {
 
     // 13. Ekran Yansıtma Kaynağı
     Item {
-        visible: element.replicationSourceModel && element.replicationSourceModel.count > 0
+        visible: element.replicationSourceModelWithNumbers && element.replicationSourceModelWithNumbers.length > 0
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowReplica.implicitHeight + 12)
 
@@ -844,9 +846,32 @@ ColumnLayout {
 
             QQC2.ComboBox {
                 implicitWidth: root.comboboxWidth
-                model: element.replicationSourceModel
+                // kscreen 1993fe12: display number badges next to names
+                model: element.replicationSourceModelWithNumbers
+                textRole: "display"
+
+                onModelChanged: enabled = (count > 1)
+                onCountChanged: enabled = (count > 1)
+
                 Component.onCompleted: currentIndex = element.replicationSourceIndex;
                 onActivated: element.replicationSourceIndex = currentIndex;
+
+                delegate: QQC2.ItemDelegate {
+                    width: ListView.view ? ListView.view.width : implicitWidth
+                    contentItem: RowLayout {
+                        spacing: Kirigami.Units.largeSpacing
+                        OutputNumberBadge {
+                            number: modelData.number
+                        }
+
+                        QQC2.Label {
+                            text: modelData.display
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                        }
+                    }
+                    highlighted: index === ListView.view?.currentIndex
+                }
             }
         }
     }

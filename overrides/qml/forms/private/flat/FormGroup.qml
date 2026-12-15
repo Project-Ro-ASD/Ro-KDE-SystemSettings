@@ -36,25 +36,31 @@ FT.FormGroup {
             bottomPadding: 2
         }
 
-        // Modern Kart Gövdesi (Deepin 23 Stili)
-        Rectangle {
+        // Kart gövdesi: arka plan `background` ile dışarı açıktır (KF 6.33, f7c8b8d7).
+        ColumnLayout {
+            id: innerLayout
             Layout.fillWidth: true
-            implicitHeight: innerLayout.implicitHeight + Platform.Units.largeSpacing
-            radius: 12
-            color: Qt.rgba(Platform.Theme.backgroundColor.r, Platform.Theme.backgroundColor.g, Platform.Theme.backgroundColor.b, 0.75)
-            border.color: Qt.rgba(Platform.Theme.textColor.r, Platform.Theme.textColor.g, Platform.Theme.textColor.b, 0.08)
-            border.width: 1
+            Layout.margins: Platform.Units.smallSpacing
+            spacing: 0
+        }
+    }
 
-            ColumnLayout {
-                id: innerLayout
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    top: parent.top
-                    margins: Platform.Units.smallSpacing
-                }
-                spacing: 0
-            }
+    // Modern Kart Arka Planı (Deepin 23 Stili). Küçük diyaloglar gibi yerlerde
+    // `background: null` ile kaldırılabilir.
+    background: Rectangle {
+        radius: 12
+        color: Qt.rgba(Platform.Theme.backgroundColor.r, Platform.Theme.backgroundColor.g, Platform.Theme.backgroundColor.b, 0.75)
+        border.color: Qt.rgba(Platform.Theme.textColor.r, Platform.Theme.textColor.g, Platform.Theme.textColor.b, 0.08)
+        border.width: 1
+    }
+
+    Binding {
+        when: root.background !== null
+        root.background {
+            parent: root
+            z: -1
+            anchors.fill: root.background.parent
+            anchors.topMargin: innerLayout.y - innerLayout.Layout.topMargin
         }
     }
 }

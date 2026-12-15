@@ -487,6 +487,141 @@ KCM.SimpleKCM {
                             opacity: 0.06
                         }
 
+                        // Exclude range from anti-aliasing
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: excludeRow.implicitHeight + Kirigami.Units.smallSpacing * 2
+
+                            RowLayout {
+                                id: excludeRow
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
+
+                                QtControls.Label {
+                                    text: i18n("Exclude range from anti-aliasing")
+                                    font.weight: Font.DemiBold
+                                    color: pagePalette.text
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                }
+
+                                QtControls.Switch {
+                                    id: excludeCheckBox
+                                    Accessible.name: i18n("Exclude range from anti-aliasing")
+                                    indicator: Rectangle {
+                                        implicitWidth: Kirigami.Units.gridUnit * 2
+                                        implicitHeight: Kirigami.Units.gridUnit
+                                        x: excludeCheckBox.leftPadding
+                                        y: (excludeCheckBox.height - height) / 2
+                                        radius: height / 2
+                                        color: excludeCheckBox.checked ? pagePalette.highlight : pagePalette.button
+                                        border.width: excludeCheckBox.visualFocus ? 2 : 1
+                                        border.color: excludeCheckBox.visualFocus ? pagePalette.highlightedText : pagePalette.mid
+                                        opacity: excludeCheckBox.enabled ? 1 : 0.5
+
+                                        Rectangle {
+                                            width: parent.height - Kirigami.Units.smallSpacing
+                                            height: width
+                                            y: (parent.height - height) / 2
+                                            x: y + (parent.width - width - 2 * y) * excludeCheckBox.visualPosition
+                                            radius: width / 2
+                                            color: excludeCheckBox.checked ? pagePalette.highlightedText : pagePalette.buttonText
+                                        }
+                                    }
+                                    checked: kcm.fontsAASettings.exclude
+                                    onToggled: kcm.fontsAASettings.exclude = checked
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "exclude"
+                                        extraEnabledConditions: !kcm.fontsAASettings.isAaImmutable && antiAliasingCheckBox.checked
+                                    }
+                                }
+                            }
+                        }
+
+                        // Excluded range (from - to)
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: excludeRangeRow.implicitHeight + Kirigami.Units.smallSpacing * 2
+                            enabled: antiAliasingCheckBox.enabled && antiAliasingCheckBox.checked
+
+                            RowLayout {
+                                id: excludeRangeRow
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
+
+                                Item { Layout.fillWidth: true }
+
+                                QtControls.SpinBox {
+                                    id: excludeFromSpinBox
+                                    stepSize: 1
+                                    onValueModified: kcm.fontsAASettings.excludeFrom = value
+                                    textFromValue: function(value, locale) { return i18n("%1 pt", value)}
+                                    valueFromText: function(text, locale) { return parseInt(text) }
+                                    editable: true
+                                    value: kcm.fontsAASettings.excludeFrom
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "excludeFrom"
+                                        extraEnabledConditions: excludeCheckBox.checked
+                                    }
+                                }
+
+                                QtControls.Label {
+                                    horizontalAlignment: Text.AlignHCenter
+                                    text: i18n("to")
+                                    textFormat: Text.PlainText
+                                    color: pagePalette.text
+                                    enabled: excludeCheckBox.checked
+                                }
+
+                                QtControls.SpinBox {
+                                    id: excludeToSpinBox
+                                    stepSize: 1
+                                    onValueModified: kcm.fontsAASettings.excludeTo = value
+                                    textFromValue: function(value, locale) { return i18n("%1 pt", value)}
+                                    valueFromText: function(text, locale) { return parseInt(text) }
+                                    editable: true
+                                    value: kcm.fontsAASettings.excludeTo
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "excludeTo"
+                                        extraEnabledConditions: excludeCheckBox.checked
+                                    }
+                                }
+
+                                Connections {
+                                    target: kcm.fontsAASettings
+                                    function onExcludeFromChanged() {
+                                        excludeFromSpinBox.value = kcm.fontsAASettings.excludeFrom;
+                                    }
+                                    function onExcludeToChanged() {
+                                        excludeToSpinBox.value = kcm.fontsAASettings.excludeTo;
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: pagePalette.text
+                            opacity: 0.06
+                        }
+
                         // Sub-pixel rendering
                         Item {
                             Layout.fillWidth: true
@@ -518,6 +653,12 @@ KCM.SimpleKCM {
                                     }
                                     model: kcm.subPixelOptionsModel
                                     textRole: "display"
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "subPixel"
+                                        extraEnabledConditions: antiAliasingCheckBox.checked && !kcm.fontsAASettings.isAaImmutable
+                                    }
                                 }
                             }
                         }
@@ -560,6 +701,12 @@ KCM.SimpleKCM {
                                     }
                                     model: kcm.hintingOptionsModel
                                     textRole: "display"
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "hinting"
+                                        extraEnabledConditions: antiAliasingCheckBox.checked && !kcm.fontsAASettings.isAaImmutable
+                                    }
                                 }
                             }
                         }

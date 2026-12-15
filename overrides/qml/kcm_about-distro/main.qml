@@ -29,6 +29,26 @@ KCMUtils.SimpleKCM {
         desktopFileName: "org.kde.kinfocenter"
     }
 
+    Component {
+        id: unhideDialog
+        Kirigami.PromptDialog {
+            // NB: should we ever have other entries that need this dialog then this needs refactoring on the Entry side.
+            //  Do NOT simply add if else logic here!
+            title: i18nc("@title", "Serial Number")
+            flatFooterButtons: true
+            standardButtons: Kirigami.Dialog.NoButton
+            customFooterActions: [
+                Kirigami.Action {
+                    text: i18nc("@action:button", "Copy")
+                    icon.name: "edit-copy-symbolic"
+                    onTriggered: source => kcm.storeInClipboard(subtitle)
+                    shortcut: StandardKey.Copy
+                }
+            ]
+            onClosed: destroy();
+        }
+    }
+
     QQC2.ScrollView {
         id: scrollView
         anchors.fill: parent
@@ -186,6 +206,16 @@ KCMUtils.SimpleKCM {
                     color: Kirigami.Theme.disabledTextColor
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.95
                 }
+
+                QQC2.Label {
+                    Layout.alignment: Qt.AlignHCenter
+                    visible: kcm.distroUrl.length > 0
+                    text: "<a href='%1'>%1</a>".arg(kcm.distroUrl)
+                    textFormat: Text.RichText
+                    onLinkActivated: link => Qt.openUrlExternally(link)
+
+                    HoverHandler { cursorShape: Qt.PointingHandCursor }
+                }
             }
 
             // ==========================================
@@ -251,10 +281,39 @@ KCMUtils.SimpleKCM {
                                         }
 
                                         Kirigami.SelectableLabel {
+                                            id: valueLabel
+                                            visible: !entry || !entry.isHidden()
                                             text: entry ? entry.localizedValue() : ""
                                             Layout.fillWidth: true
                                             horizontalAlignment: Text.AlignRight
                                             color: Kirigami.Theme.disabledTextColor
+                                            Keys.onShortcutOverride: event => {
+                                                event.accepted = (valueLabel.contentItem.activeFocus && valueLabel.selectedText && event.matches(StandardKey.Copy));
+                                            }
+                                            Keys.onPressed: event => {
+                                                if (event.matches(StandardKey.Copy)) {
+                                                    valueLabel.copy();
+                                                    event.accepted = true;
+                                                }
+                                            }
+                                        }
+
+                                        Item {
+                                            visible: !!entry && entry.isHidden()
+                                            Layout.fillWidth: true
+                                        }
+
+                                        QQC2.Button {
+                                            visible: !!entry && entry.isHidden()
+                                            property var dialog: null
+                                            icon.name: "view-visible-symbolic"
+                                            text: i18nc("@action:button show a hidden entry in an overlay", "Show")
+                                            onClicked: {
+                                                if (!dialog) {
+                                                    dialog = unhideDialog.createObject(root, { subtitle: entry.localizedValue() });
+                                                }
+                                                dialog.open();
+                                            }
                                         }
 
                                         Kirigami.Badge {
@@ -349,10 +408,39 @@ KCMUtils.SimpleKCM {
                                         }
 
                                         Kirigami.SelectableLabel {
+                                            id: hValueLabel
+                                            visible: !entry || !entry.isHidden()
                                             text: entry ? entry.localizedValue() : ""
                                             Layout.fillWidth: true
                                             horizontalAlignment: Text.AlignRight
                                             color: Kirigami.Theme.disabledTextColor
+                                            Keys.onShortcutOverride: event => {
+                                                event.accepted = (hValueLabel.contentItem.activeFocus && hValueLabel.selectedText && event.matches(StandardKey.Copy));
+                                            }
+                                            Keys.onPressed: event => {
+                                                if (event.matches(StandardKey.Copy)) {
+                                                    hValueLabel.copy();
+                                                    event.accepted = true;
+                                                }
+                                            }
+                                        }
+
+                                        Item {
+                                            visible: !!entry && entry.isHidden()
+                                            Layout.fillWidth: true
+                                        }
+
+                                        QQC2.Button {
+                                            visible: !!entry && entry.isHidden()
+                                            property var dialog: null
+                                            icon.name: "view-visible-symbolic"
+                                            text: i18nc("@action:button show a hidden entry in an overlay", "Show")
+                                            onClicked: {
+                                                if (!dialog) {
+                                                    dialog = unhideDialog.createObject(root, { subtitle: entry.localizedValue() });
+                                                }
+                                                dialog.open();
+                                            }
                                         }
 
                                         Kirigami.Badge {

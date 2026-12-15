@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.kwindowsystem
 import org.kde.systemsettings
 import org.kde.systemsettings.nav 1.0
 import "." as RoSidebar
@@ -62,7 +63,9 @@ Kirigami.ScrollablePage {
         },
         {
             icon: "cursor-arrow",
-            title: i18nc("@title Category name in sidebar, shake pointer to find it", "Shake Pointer")
+            title: i18nc("@title Category name in sidebar, shake pointer to find it", "Shake Pointer"),
+            // Same as kcm_access/main.qml: Shake Pointer is Wayland only.
+            available: KWindowSystem.isPlatformWayland
         }
     ]
 
@@ -131,7 +134,11 @@ Kirigami.ScrollablePage {
             required property int index
             required property var modelData
 
+            // Keep the list identical to kcm_access/main.qml: the index maps to its
+            // StackLayout page, so unavailable entries are hidden, not removed.
+            visible: modelData.available === undefined || modelData.available
             width: ListView.view?.width ?? 0
+            height: visible ? implicitHeight : 0
             text: modelData.title
             icon.name: modelData.icon
 

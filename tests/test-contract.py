@@ -27,7 +27,17 @@ for file in sorted((root / '.github/workflows').glob('*.yml')):
                 result = subprocess.run(['bash', '-n'], input=step['run'], text=True)
                 assert result.returncode == 0, step
     text = file.read_text()
-    for gate in ('tests/test-build-rpm.sh', 'tests/test-bundle.sh', 'tests/run-fedora44.sh'):
+    gates = {
+        'ci.yml': ('tests/build-plasma-systemsettings.sh', 'tests/test-build-rpm.sh', 'tests/test-bundle.sh',
+                   'tests/run-fedora44.sh', 'tests/test-skin-runtime.sh'),
+        'release.yml': ('tests/build-plasma-systemsettings.sh', 'tests/test-build-rpm.sh', 'tests/test-bundle.sh',
+                        'tests/run-fedora44.sh', 'tests/test-skin-runtime.sh'),
+        'release-plasma-systemsettings.yml': ('tests/build-plasma-systemsettings.sh', 'tests/test-skin-runtime.sh',
+                                              'actions/attest@'),
+        'fedora-watch.yml': ('scripts/fedora-watch.py',),
+    }
+    assert file.name in gates, f'unknown workflow {file.name}: add its gates to tests/test-contract.py'
+    for gate in gates[file.name]:
         assert gate in text, (file, gate)
     assert 'advisory' not in text
 release = yaml.safe_load((root / '.github/workflows/release.yml').read_text())

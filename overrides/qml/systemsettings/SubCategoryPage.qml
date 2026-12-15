@@ -157,12 +157,10 @@ Kirigami.ScrollablePage {
 
             leadingPadding: depth > 2 ? (( depth - 2 ) * Kirigami.Units.iconSizes.smallMedium) + Kirigami.Units.largeSpacing : 0
 
-            // Check if this item has deep sub-pages (like Erişilebilirlik)
-            showArrow: {
-                const name = (model.display || "").toLowerCase();
-                const ic = (model.iconName || "").toLowerCase();
-                return name.indexOf("erişilebilirlik") !== -1 || name.indexOf("accessibility") !== -1 || ic.indexOf("accessibility") !== -1;
-            }
+            // The Accessibility KCM has its own drill-down page. Match it by its
+            // (untranslated) module icon from kcm_access.json instead of the
+            // localized display name; the model exposes no module id role.
+            showArrow: model.isKCM === true && model.iconName === "preferences-desktop-accessibility"
 
             highlighted: ListView.isCurrentItem
 

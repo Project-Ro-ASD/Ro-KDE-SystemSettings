@@ -32,3 +32,10 @@ msgstr "Maviler"
 msgid "Morlar"
 msgstr "Morlar"
 
+msgctxt "@label:spinbox"
+msgid "Acceleration time"
+msgstr "İvmelenme Süresi"
+
+msgctxt "@label:spinbox"
+msgid "Pointer acceleration"
+msgstr "İşaretçi İvmelenmesi"

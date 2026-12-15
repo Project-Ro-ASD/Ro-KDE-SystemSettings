@@ -163,6 +163,42 @@ ColumnLayout {
                 visible: kcm.mouseSettings.mouseKeys
             }
 
+            // Row: İvmelenme süresi
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.mediumSpacing
+                visible: kcm.mouseSettings.mouseKeys
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    QQC2.Label {
+                        text: i18nc("@label:spinbox", "Acceleration time")
+                        font.weight: Font.DemiBold
+                    }
+                }
+
+                QQC2.SpinBox {
+                    id: accelerationTime
+                    from: 1
+                    to: 100
+                    value: kcm.mouseSettings.accelerationTime
+                    onValueChanged: kcm.mouseSettings.accelerationTime = value
+
+                    KCMUtils.SettingStateBinding {
+                        configObject: kcm.mouseSettings
+                        settingName: "AccelerationTime"
+                    }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+                visible: kcm.mouseSettings.mouseKeys
+            }
+
             // Row 4: Maksimum Hız
             RowLayout {
                 Layout.fillWidth: true
@@ -187,6 +223,42 @@ ColumnLayout {
                     KCMUtils.SettingStateBinding {
                         configObject: kcm.mouseSettings
                         settingName: "MaxSpeed"
+                    }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+                visible: kcm.mouseSettings.mouseKeys
+            }
+
+            // Row: İşaretçi ivmelenmesi
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.mediumSpacing
+                visible: kcm.mouseSettings.mouseKeys
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    QQC2.Label {
+                        text: i18nc("@label:spinbox", "Pointer acceleration")
+                        font.weight: Font.DemiBold
+                    }
+                }
+
+                QQC2.SpinBox {
+                    id: profileCurve
+                    from: -1000
+                    to: 5000
+                    value: kcm.mouseSettings.profileCurve
+                    onValueChanged: kcm.mouseSettings.profileCurve = value
+
+                    KCMUtils.SettingStateBinding {
+                        configObject: kcm.mouseSettings
+                        settingName: "ProfileCurve"
                     }
                 }
             }
