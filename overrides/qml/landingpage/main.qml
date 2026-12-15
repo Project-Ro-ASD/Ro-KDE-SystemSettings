@@ -506,11 +506,13 @@ KCMUtils.SimpleKCM {
                 // Genel Davranış Butonu
                 QQC2.Button {
                     Layout.fillWidth: true
-                    readonly property PlasmaCore.Action kcmAction: kcm.kcmAction("kcm_workspace")
-                    visible: kcmAction !== null
-                    icon.name: "preferences-system-windows"
-                    text: kcmAction?.text ?? i18nc("@title:group translate as short as possible", "More behavior settings:")
-                    onClicked: if (kcmAction) kcmAction.trigger();
+                    visible: kcm.kcmAction("kcm_workspace") !== null
+                    // Text and icon come from the module's own action (plasma-desktop landingpage v6.8.4).
+                    action: Kirigami.Action {
+                        readonly property PlasmaCore.Action kcmAction: kcm.kcmAction("kcm_workspace")
+                        fromQAction: kcmAction
+                        onTriggered: kcmAction.trigger()
+                    }
                 }
             }
         }
