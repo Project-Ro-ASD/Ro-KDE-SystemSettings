@@ -23,6 +23,7 @@ BuildRequires:  kcm-plasmalogin
 BuildRequires:  kscreen
 BuildRequires:  kwin-common
 BuildRequires:  plasma-desktop
+BuildRequires:  plasma-discover
 BuildRequires:  plasma-pa
 BuildRequires:  plasma-systemsettings
 BuildRequires:  plasma-workspace
