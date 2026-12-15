@@ -1,0 +1,16 @@
+# Ro-ASD additions to the upstream "kcm_powerdevilprofilesconfig" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgctxt "@option:check"
+msgid "Change screen brightness"
+msgstr "Ekran parlaklığını değiştir"
+
+msgctxt "@option:check"
+msgid "Change keyboard brightness"
+msgstr "Klavye parlaklığını değiştir"
+

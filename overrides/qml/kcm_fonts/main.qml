@@ -56,21 +56,6 @@ KCM.SimpleKCM {
         spacing: 0
 
         Kirigami.InlineMessage {
-            id: antiAliasingMessage
-            Layout.fillWidth: true
-            position: Kirigami.InlineMessage.Position.Header
-            showCloseButton: true
-            text: i18n("Some changes such as anti-aliasing or DPI will only affect newly started applications.")
-
-            Connections {
-                target: kcm
-                function onAliasingChangeApplied() {
-                    antiAliasingMessage.visible = true
-                }
-            }
-        }
-
-        Kirigami.InlineMessage {
             id: hugeFontsMessage
             Layout.fillWidth: true
             position: Kirigami.InlineMessage.Position.Header

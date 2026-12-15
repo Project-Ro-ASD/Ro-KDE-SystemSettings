@@ -1,0 +1,21 @@
+# Ro-ASD additions to the upstream "kcm_kscreen" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Birincil Ekran"
+msgstr "Birincil Ekran"
+
+msgid "Birincil Olarak Kullan"
+msgstr "Birincil Olarak Kullan"
+
+msgid "Renk Profili"
+msgstr "Renk Profili"
+
+msgctxt "Global scale factor expressed in percentage form"
+msgid "%%1"
+msgstr "%%1"
+

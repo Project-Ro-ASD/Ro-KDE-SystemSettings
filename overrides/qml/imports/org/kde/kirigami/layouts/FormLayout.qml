@@ -316,7 +316,7 @@ Item {
         }
         height: lay.implicitHeight + Platform.Units.largeSpacing * 3
         radius: 12
-        color: Kirigami.ColorUtils.linearInterpolation(Platform.Theme.backgroundColor, Platform.Theme.textColor, 0.04)
+        color: Platform.ColorUtils.linearInterpolation(Platform.Theme.backgroundColor, Platform.Theme.textColor, 0.04)
         border.color: Qt.rgba(Platform.Theme.textColor.r, Platform.Theme.textColor.g, Platform.Theme.textColor.b, 0.08)
         border.width: 1
         visible: lay.knownItems.length > 0 && !findAncestor(root, item => item !== cardBg && item.radius && item.radius >= 8)
@@ -445,11 +445,11 @@ Item {
                     return false;
                 }
             }
-            Primitives.MnemonicData.controlType: Primitives.MnemonicData.SecondaryLabel
+            Primitives.MnemonicData.controlType: Primitives.MnemonicData.FormLabel
             Primitives.MnemonicData.label: item?.KirigamiLayouts.FormData.label ?? ""
             text: (Primitives.MnemonicData.richTextLabel || "").replace(/:\s*$/, "")
             font.weight: item?.KirigamiLayouts.FormData.isSection ? Font.DemiBold : Font.Normal
-            color: item?.KirigamiLayouts.FormData.isSection ? Platform.Theme.textColor : Kirigami.ColorUtils.linearInterpolation(Platform.Theme.textColor, Platform.Theme.backgroundColor, 0.15)
+            color: item?.KirigamiLayouts.FormData.isSection ? Platform.Theme.textColor : Platform.ColorUtils.linearInterpolation(Platform.Theme.textColor, Platform.Theme.backgroundColor, 0.15)
             Accessible.name: (Primitives.MnemonicData.plainTextLabel || "").replace(/:\s*$/, "")
             type: item?.KirigamiLayouts.FormData.isSection ? KirigamiControls.Heading.Type.Primary : KirigamiControls.Heading.Type.Normal
 

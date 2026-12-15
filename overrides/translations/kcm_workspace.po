@@ -1,0 +1,64 @@
+# Ro-ASD additions to the upstream "kcm_workspace" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgctxt "@info:tooltip"
+msgid "Show descriptive tooltips when hovering over Plasma widgets and panel items"
+msgstr "Plasma araç takımları ve panel öğelerinin üzerine gelindiğinde açıklayıcı ipuçları göster"
+
+msgctxt "@info:whatsthis contextualhelpbutton tooltip"
+msgid "Show on-screen popups for volume, brightness, and audio changes"
+msgstr "Ses düzeyi, parlaklık ve ses değişikliklerinde ekran üstü açılır pencereler göster"
+
+msgctxt "@radio part of a complete sentence: 'Clicking in scrollbar track scrolls to the clicked location'"
+msgid "Scroll to clicked location"
+msgstr "Tıklanan konuma sar"
+
+msgctxt "@title:group prefix radiobutton group"
+msgid "Clicking in scrollbar track scrolls directly to position"
+msgstr "Sarma çubuğu yoluna tıklamak doğrudan o konuma sarar"
+
+msgctxt "@radio part of a complete sentence: 'Clicking in scrollbar track scrolls one page up or down'"
+msgid "Scroll one page up or down"
+msgstr "Bir sayfa yukarı veya aşağı sar"
+
+msgctxt "@info:tooltip"
+msgid "Enables animated transitions when scrolling with a wheel or keyboard"
+msgstr "Tekerlek veya klavyeyle sararken canlandırmalı geçişleri etkinleştirir"
+
+msgctxt "part of a sentence: 'Clicking files or folders selects them'"
+msgid "Clicking files or folders selects them"
+msgstr "Dosyalara veya klasörlere tıklamak onları seçer"
+
+msgctxt "part of a sentence: 'Clicking files or folders opens them'"
+msgid "Clicking files or folders opens them"
+msgstr "Dosyalara veya klasörlere tıklamak onları açar"
+
+msgctxt "@option:check part of a complete sentence: 'Middle click pastes selected text'"
+msgid "Middle click pastes selected text"
+msgstr "Orta tıklama seçili metni yapıştırır"
+
+msgctxt "@label for checkbox, part of a complete sentence: 'Middle-click pastes selected text'"
+msgid "Middle-click in text areas inserts clipboard selection"
+msgstr "Metin alanlarında orta tıklama pano seçimini ekler"
+
+msgctxt "Test double-click speed"
+msgid "Double-click the folder to test speed"
+msgstr "Hızı denemek için klasöre çift tıklayın"
+
+msgctxt "@info"
+msgid "Hold <shortcut>Shift</shortcut> to move, <shortcut>Ctrl</shortcut> to copy, and <shortcut>Shift+Ctrl</shortcut> to create a symlink"
+msgstr "Taşımak için <shortcut>Shift</shortcut>, kopyalamak için <shortcut>Ctrl</shortcut>, sembolik bağ oluşturmak için <shortcut>Shift+Ctrl</shortcut> tuşunu basılı tutun"
+
+msgctxt "@info"
+msgid "Hold <shortcut>Shift</shortcut> when dropping to show other options"
+msgstr "Diğer seçenekleri göstermek için bırakırken <shortcut>Shift</shortcut> tuşunu basılı tutun"
+
+msgctxt "@info:whatsthis contextualhelpbutton tooltip"
+msgid "Tablet Mode enabled when touchscreen detected without keyboard/mouse"
+msgstr "Klavye/fare olmadan dokunmatik ekran algılandığında Tablet Kipi etkinleşir"
+

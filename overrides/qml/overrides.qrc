@@ -24,7 +24,6 @@
         <file alias="ModifierKeys.qml">kcm_access/ModifierKeys.qml</file>
         <file alias="KeyboardFilters.qml">kcm_access/KeyboardFilters.qml</file>
         <file alias="MouseNavigation.qml">kcm_access/MouseNavigation.qml</file>
-        <file alias="ActivationShortcuts.qml">kcm_access/ActivationShortcuts.qml</file>
         <file alias="ScreenReader.qml">kcm_access/ScreenReader.qml</file>
         <file alias="ColorblindnessCorrection.qml">kcm_access/ColorblindnessCorrection.qml</file>
         <file alias="Invert.qml">kcm_access/Invert.qml</file>

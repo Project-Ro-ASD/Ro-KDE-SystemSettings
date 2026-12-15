@@ -17,6 +17,16 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
 BuildRequires:  python3
+# Upstream Turkish catalogs merged with the Ro additions (overrides/translations)
+BuildRequires:  kinfocenter
+BuildRequires:  kcm-plasmalogin
+BuildRequires:  kscreen
+BuildRequires:  kwin-common
+BuildRequires:  plasma-desktop
+BuildRequires:  plasma-pa
+BuildRequires:  plasma-systemsettings
+BuildRequires:  plasma-workspace
+BuildRequires:  powerdevil
 BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kf6-kconfig-devel
 BuildRequires:  kf6-kcoreaddons-devel

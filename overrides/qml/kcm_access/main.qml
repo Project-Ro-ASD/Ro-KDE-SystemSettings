@@ -50,9 +50,9 @@ KCMUtils.AbstractKCM {
             defaultnessKey: "mouseIsDefaults"
         },
         {
-            icon: "input-caps-on",
-            title: i18nc("@title Category name in sidebar", "Activation Shortcuts"),
-            defaultnessKey: "activationGesturesIsDefaults"
+            icon: "input-mouse-click-left",
+            title: i18nc("@title Category name in sidebar", "Dwell Clicker"),
+            defaultnessKey: "dwellClickerIsDefaults"
         },
         {
             icon: "text-speak",
@@ -182,7 +182,7 @@ KCMUtils.AbstractKCM {
                         ModifierKeys { Layout.fillWidth: true }
                         KeyboardFilters { Layout.fillWidth: true }
                         MouseNavigation { Layout.fillWidth: true }
-                        ActivationShortcuts { Layout.fillWidth: true }
+                        DwellClicker { Layout.fillWidth: true }
                         ScreenReader { Layout.fillWidth: true }
                         ColorblindnessCorrection { Layout.fillWidth: true }
                         Invert { Layout.fillWidth: true }

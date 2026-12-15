@@ -71,7 +71,7 @@ ColumnLayout {
 
     // 2. Birincil Ekran Seçimi
     Item {
-        visible: kcm.primaryOutputSupported && root.enabledOutputs.count >= 2
+        visible: root.enabledOutputs.count >= 2
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowPrimary.implicitHeight + 12)
 
@@ -139,7 +139,7 @@ ColumnLayout {
         }
     }
     Rectangle {
-        visible: kcm.primaryOutputSupported && root.enabledOutputs.count >= 2
+        visible: root.enabledOutputs.count >= 2
         Layout.fillWidth: true
         height: 1
         color: Kirigami.Theme.textColor
@@ -205,7 +205,7 @@ ColumnLayout {
 
     // 4. Arayüz Ölçeği
     Item {
-        visible: kcm.perOutputScaling && element.replicationSourceIndex == 0
+        visible: element.replicationSourceIndex == 0
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowScale.implicitHeight + 12)
 
@@ -312,7 +312,7 @@ ColumnLayout {
         }
     }
     Rectangle {
-        visible: kcm.perOutputScaling && element.replicationSourceIndex == 0
+        visible: element.replicationSourceIndex == 0
         Layout.fillWidth: true
         height: 1
         color: Kirigami.Theme.textColor
@@ -615,6 +615,60 @@ ColumnLayout {
         opacity: 0.06
     }
 
+    // 10b. HDR kalibrasyonu (Plasma 6.8, kscreen b258fa64)
+    Item {
+        visible: root.hdrActive && element.hdrColorProfileSource != KScreen.Output.ColorProfileSource.ICC
+        Layout.fillWidth: true
+        implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowHdrCalibration.implicitHeight + 12)
+
+        RowLayout {
+            id: rowHdrCalibration
+            anchors {
+                fill: parent
+                leftMargin: Kirigami.Units.smallSpacing
+                rightMargin: Kirigami.Units.smallSpacing
+            }
+            spacing: Kirigami.Units.largeSpacing
+
+            QQC2.Label {
+                text: i18n("HDR Parlaklık Kalibrasyonu")
+                font.weight: Font.DemiBold
+                Layout.preferredWidth: 200
+                color: Kirigami.Theme.textColor
+            }
+
+            Item { Layout.fillWidth: true }
+
+            RowLayout {
+                spacing: 6
+
+                QQC2.Button {
+                    id: hdrCalibrationButton
+                    text: i18nc("@action:button", "Calibrate HDR Brightness…")
+                    enabled: !kcm.needsSave
+                    onClicked: kcm.startHdrCalibrator(element.name)
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: text
+                    Accessible.description: i18n("Opens a window to calibrate HDR brightness")
+                    Accessible.onPressAction: onClicked()
+                }
+
+                Kirigami.ContextualHelpButton {
+                    visible: !hdrCalibrationButton.enabled
+                    toolTipText: xi18nc("@info:tooltip", "HDR calibration can only be started if all settings are applied.")
+                }
+            }
+        }
+    }
+    Rectangle {
+        visible: root.hdrActive && element.hdrColorProfileSource != KScreen.Output.ColorProfileSource.ICC
+        Layout.fillWidth: true
+        height: 1
+        color: Kirigami.Theme.textColor
+        opacity: 0.06
+    }
+
     // 11. Ekran Parlaklığı
     Item {
         visible: root.hdrActive || (element.capabilities & KScreen.Output.Capability.BrightnessControl)
@@ -766,7 +820,7 @@ ColumnLayout {
 
     // 13. Ekran Yansıtma Kaynağı
     Item {
-        visible: kcm.outputReplicationSupported && element.replicationSourceModel && element.replicationSourceModel.count > 0
+        visible: element.replicationSourceModel && element.replicationSourceModel.count > 0
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowReplica.implicitHeight + 12)
 

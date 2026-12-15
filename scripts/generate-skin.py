@@ -11,10 +11,12 @@ translation catalogs and writes manifest.json for the Ro skin hook
 Usage: generate-skin.py OUTPUT_DIR
 """
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,11 +89,23 @@ def main():
 
     translations = config.get("translations")
     if translations:
+        # overrides/translations/<domain>.po holds only Ro additions. The hook
+        # replaces a whole domain catalog, so each one is merged over the
+        # installed upstream catalog (Ro entries win) and shipped complete.
+        upstream_dir = Path(os.environ.get("RO_SKIN_UPSTREAM_LOCALE", "/usr/share/locale")) / "tr" / "LC_MESSAGES"
         domains = []
         for po in sorted((ROOT / translations["dir"]).glob("*.po")):
+            upstream = upstream_dir / (po.stem + ".mo")
+            if not upstream.is_file():
+                sys.exit(f"upstream catalog {upstream} is missing; install its package for the build")
             target = out / "locale" / "tr" / "LC_MESSAGES" / (po.stem + ".mo")
             target.parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(["msgfmt", "--check-format", "-o", str(target), str(po)], check=True)
+            with tempfile.TemporaryDirectory() as tmp:
+                base = Path(tmp) / "upstream.po"
+                merged = Path(tmp) / "merged.po"
+                subprocess.run(["msgunfmt", "-o", str(base), str(upstream)], check=True)
+                subprocess.run(["msgcat", "--use-first", "-o", str(merged), str(po), str(base)], check=True)
+                subprocess.run(["msgfmt", "--check-format", "-o", str(target), str(merged)], check=True)
             domains.append(po.stem)
         manifest["translations"] = {"dir": "locale", "domains": domains,
                                     "validated": dict(defaults, **translations.get("validated", {}))}

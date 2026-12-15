@@ -77,12 +77,12 @@ ColumnLayout {
                 }
 
                 QQC2.Switch {
-                    checked: kcm.screenReaderSettings.enabled
-                    onToggled: kcm.screenReaderSettings.enabled = checked
+                    // Plasma 6.8: kcm.screenReaderEnabled replaces kcm.screenReaderSettings
+                    checked: kcm.screenReaderEnabled
+                    onToggled: kcm.screenReaderEnabled = checked
 
-                    KCMUtils.SettingStateBinding {
-                        configObject: kcm.screenReaderSettings
-                        settingName: "Enabled"
+                    KCMUtils.SettingHighlighter {
+                        highlight: !kcm.screenReaderIsDefaults
                     }
                 }
             }
@@ -91,14 +91,14 @@ ColumnLayout {
                 Layout.fillWidth: true
                 height: 1
                 color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
-                visible: kcm.screenReaderSettings.enabled
+                visible: kcm.screenReaderEnabled
             }
 
             // Row 2: Orca Yapılandırmasını Başlat
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.mediumSpacing
-                visible: kcm.screenReaderSettings.enabled
+                visible: kcm.screenReaderEnabled
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -112,12 +112,19 @@ ColumnLayout {
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
+                    QQC2.Label {
+                        // Plasma 6.8: launch feedback from the KCM
+                        Layout.fillWidth: true
+                        visible: text.length > 0
+                        text: kcm.orcaLaunchFeedback
+                        wrapMode: Text.Wrap
+                        font: Kirigami.Theme.smallFont
+                    }
                 }
 
                 QQC2.Button {
                     text: i18nc("@action:button", "Ayarları Başlat…")
                     icon.name: "preferences-desktop-text-to-speech"
-                    enabled: !kcm.screenReaderSettings.isImmutable("Enabled")
                     onClicked: kcm.launchOrcaConfiguration()
                 }
             }

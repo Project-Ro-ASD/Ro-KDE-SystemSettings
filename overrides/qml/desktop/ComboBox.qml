@@ -3,6 +3,7 @@
 */
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Templates as T
 import QtQuick.Controls.impl as QQC2Impl
 import org.kde.kirigami as Kirigami
@@ -35,6 +36,8 @@ T.ComboBox {
     delegate: Desktop.MenuItem {
         required property var model
         required property int index
+        // KF 6.33: the popup is a ListView; KCM delegates rely on ListView.view.
+        width: ListView.view ? ListView.view.width : implicitWidth
         text: model[controlRoot.textRole]
         highlighted: controlRoot.highlightedIndex === index
     }
@@ -58,7 +61,6 @@ T.ComboBox {
         font: controlRoot.font
         color: controlRoot.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
         verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
 
         enabled: controlRoot.editable
         autoScroll: controlRoot.editable
@@ -99,11 +101,34 @@ T.ComboBox {
     }
 
     popup: Desktop.Menu {
+        id: popupMenu
+
+        // Ported to the KF 6.33 popup (ListView content, qqc2-desktop-style 146051a,
+        // db47c03); Ro geometry kept.
+        focus: false // ComboBox handles keyboard navigation itself
         y: controlRoot.height + 4
         implicitWidth: Math.max(controlRoot.width, 160)
-        Repeater {
-            id: repeater
-            model: controlRoot.delegateModel
+        height: Math.min(implicitHeight, controlRoot.Window.height - topMargin - bottomMargin)
+
+        Binding {
+            target: popupMenu.contentItem
+            property: "model"
+            value: popupMenu.visible ? controlRoot.delegateModel : null
+        }
+
+        Binding {
+            target: popupMenu.contentItem
+            property: "currentIndex"
+            value: controlRoot.highlightedIndex
+        }
+
+        Connections {
+            target: controlRoot
+            function onHighlightedIndexChanged(): void {
+                if (popupMenu.visible) {
+                    popupMenu.contentItem.positionViewAtIndex(controlRoot.highlightedIndex, ListView.Contain);
+                }
+            }
         }
     }
 }

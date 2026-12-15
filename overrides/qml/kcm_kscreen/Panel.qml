@@ -76,7 +76,6 @@ ColumnLayout {
     ColumnLayout {
         Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
-        visible: kcm.xwaylandClientsScaleSupported || kcm.tearingSupported || !kcm.perOutputScaling
 
         Kirigami.Heading {
             level: 4
@@ -105,112 +104,8 @@ ColumnLayout {
                 }
                 spacing: 0
 
-                // Row 1: Global scale
+                // Row 1: Legacy apps (X11) scaling (Plasma 6.8: always available on Wayland)
                 Item {
-                    visible: !kcm.perOutputScaling
-                    Layout.fillWidth: true
-                    implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowGlobalScale.implicitHeight + 12)
-
-                    RowLayout {
-                        id: rowGlobalScale
-                        anchors {
-                            fill: parent
-                            leftMargin: Kirigami.Units.smallSpacing
-                            rightMargin: Kirigami.Units.smallSpacing
-                        }
-                        spacing: Kirigami.Units.largeSpacing
-
-                        QQC2.Label {
-                            text: i18n("Genel Arayüz Ölçeği")
-                            font.weight: Font.DemiBold
-                            Layout.preferredWidth: 200
-                            color: Kirigami.Theme.textColor
-                        }
-
-                        Item { Layout.fillWidth: true }
-
-                        RowLayout {
-                            spacing: 8
-
-                            QQC2.Slider {
-                                id: globalScaleSlider
-                                Accessible.description: i18nc("@info accessible description of slider value", "in percent of regular scale")
-                                implicitWidth: 160
-                                from: 100
-                                to: 300
-                                stepSize: 25
-                                live: true
-                                value: kcm.globalScale * 100
-                                onMoved: kcm.globalScale = value / 100
-
-                                background: Rectangle {
-                                    x: globalScaleSlider.leftPadding
-                                    y: Math.round(globalScaleSlider.topPadding + (globalScaleSlider.availableHeight - height) / 2)
-                                    implicitWidth: 160
-                                    implicitHeight: 6
-                                    width: globalScaleSlider.availableWidth
-                                    height: 6
-                                    radius: 3
-                                    color: Kirigami.Theme.alternateBackgroundColor
-
-                                    Rectangle {
-                                        width: Math.max(0, Math.min(parent.width, globalScaleSlider.visualPosition * parent.width))
-                                        height: parent.height
-                                        radius: 3
-                                        color: globalScaleSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
-
-                                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
-                                    }
-                                }
-
-                                handle: Rectangle {
-                                    x: Math.round(globalScaleSlider.leftPadding + globalScaleSlider.visualPosition * (globalScaleSlider.availableWidth - width))
-                                    y: Math.round(globalScaleSlider.topPadding + (globalScaleSlider.availableHeight - height) / 2)
-                                    implicitWidth: 18
-                                    implicitHeight: 18
-                                    radius: 9
-                                    color: Kirigami.Theme.backgroundColor
-                                    border.color: globalScaleSlider.pressed ? Kirigami.Theme.highlightColor : (globalScaleSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
-                                    border.width: globalScaleSlider.pressed || globalScaleSlider.hovered ? 2 : 1
-
-                                    Rectangle {
-                                        anchors.centerIn: parent
-                                        width: parent.width + 6
-                                        height: parent.height + 6
-                                        radius: width / 2
-                                        color: Kirigami.Theme.highlightColor
-                                        opacity: globalScaleSlider.pressed ? 0.25 : (globalScaleSlider.hovered ? 0.12 : 0)
-                                        z: -1
-                                        Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
-                                    }
-
-                                    scale: globalScaleSlider.pressed ? 1.08 : (globalScaleSlider.hovered ? 1.04 : 1.0)
-                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
-                                    Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
-                                }
-                            }
-
-                            QQC2.Label {
-                                text: Math.round(globalScaleSlider.value) + "%"
-                                font.weight: Font.DemiBold
-                                Layout.preferredWidth: 45
-                                horizontalAlignment: Text.AlignRight
-                                color: Kirigami.Theme.textColor
-                            }
-                        }
-                    }
-                }
-                Rectangle {
-                    visible: !kcm.perOutputScaling
-                    Layout.fillWidth: true
-                    height: 1
-                    color: Kirigami.Theme.textColor
-                    opacity: 0.06
-                }
-
-                // Row 2: Legacy apps (X11) scaling
-                Item {
-                    visible: kcm.xwaylandClientsScaleSupported
                     Layout.fillWidth: true
                     implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowX11Scale.implicitHeight + 12)
 
@@ -253,16 +148,14 @@ ColumnLayout {
                     }
                 }
                 Rectangle {
-                    visible: kcm.xwaylandClientsScaleSupported && kcm.tearingSupported
                     Layout.fillWidth: true
                     height: 1
                     color: Kirigami.Theme.textColor
                     opacity: 0.06
                 }
 
-                // Row 3: Screen tearing
+                // Row 2: Screen tearing
                 Item {
-                    visible: kcm.tearingSupported
                     Layout.fillWidth: true
                     implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowTearing.implicitHeight + 12)
 

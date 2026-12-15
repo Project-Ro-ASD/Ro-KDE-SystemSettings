@@ -45,8 +45,8 @@ Kirigami.ScrollablePage {
             title: i18nc("@title Category name in sidebar", "Mouse Navigation")
         },
         {
-            icon: "input-caps-on",
-            title: i18nc("@title Category name in sidebar", "Activation Shortcuts")
+            icon: "input-mouse-click-left",
+            title: i18nc("@title Category name in sidebar", "Dwell Clicker")
         },
         {
             icon: "text-speak",
