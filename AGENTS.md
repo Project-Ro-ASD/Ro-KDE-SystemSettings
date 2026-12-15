@@ -1,71 +1,47 @@
 # AGENTS.md
 
-This repository is the Ro-ASD downstream customization layer for KDE Plasma System Settings.
+This repository adds the Ro page (a KCM) and the Ro category to KDE Plasma
+System Settings. It does not fork, wrap, patch or restyle System Settings.
 
 ## Read first
 
-Before making any implementation change, read README.md, docs/ARCHITECTURE.md, docs/UPSTREAM-COMPONENTS.md, docs/DEVELOPMENT.md, .roasd/component.json and .roasd/upstreams.json.
+README.md, docs/ARCHITECTURE.md, docs/RO-SETTINGS-PAGE.md, docs/DEVELOPMENT.md
+and .roasd/component.json.
 
 ## Scope
 
-This repository may own only System Settings-specific downstream changes.
+Allowed:
+- the `kcm_ro_settings` module (C++, QML, KConfig XT, translations)
+- further Ro KCMs under the `ro` System Settings category
+- Fedora packaging and tests for those modules
 
-Allowed examples:
-- System Settings shell/navigation changes
-- KCM labels, descriptions and category presentation
-- System Settings-specific icons or illustrations
-- narrowly scoped QML/UI adaptations
-- source patches required for Ro-ASD System Settings behavior
-- Fedora packaging for those changes
+Not here:
+- look and feel of System Settings or KDE controls: Ro-Style / Ro-Theme
+- distribution identity and the About page: ro-asd-branding
+- desktop/system defaults, kiosk restrictions: ro-asd-defaults
 
-Do not move these responsibilities into this repository:
-- global Plasma themes, icon themes, wallpapers or cursors: Ro-Theme
-- generic distribution branding: ro-asd-branding
-- generic desktop/system defaults: ro-asd-defaults
-- unrelated KDE application modifications
+## Hard rules
 
-## Working rules
+- No `LD_PRELOAD`, `dlsym`/`RTLD_NEXT` interposition or library constructors.
+- No launcher wrapping `/usr/bin/systemsettings`, no second System Settings
+  menu entry.
+- No copied KDE KCM/System Settings source or QML, no files owned by Fedora
+  packages.
+- Preserve KDE security and authentication flows.
+- A change that needs System Settings code goes to KDE upstream; a downstream
+  patch needs a separate, documented architecture decision.
 
-- Never vendor a full KDE source tree into this repository.
-- Use scripts/fetch-upstream.sh to create disposable upstream checkouts under .work/upstream/.
-- Prefer configuration or metadata override over source patch.
-- Prefer a narrow source patch over a fork.
-- Confirm the real KDE upstream owner before editing or creating a patch.
-- One patch should have one reason.
-- Record upstream project and base commit/tag for every patch.
-- Do not commit build directories, cloned upstream trees, RPM outputs, .orig or .rej files.
-- Do not add a production RPM spec or release workflow until there is a concrete payload and ownership is known.
-- Preserve KDE security and authentication flows. Do not replace authentication or privileged execution paths for visual customization.
+`tests/test-contract.py` enforces these rules in CI.
 
 ## Git workflow
 
-Do not work directly on main. Use a descriptive feature/, patch/ or docs/ branch and keep commits reviewable and scoped.
-
-## Before editing upstream code
-
-1. Run: bash scripts/check-env.sh
-2. Fetch only the needed upstream project: bash scripts/fetch-upstream.sh PROJECT
-3. Identify the exact upstream file and behavior.
-4. Decide whether the requested change belongs in an override or a patch.
-5. Record the upstream base revision in the resulting patch notes.
+Do not work directly on main. Use a descriptive branch and keep commits
+reviewable and scoped.
 
 ## Validation
 
-At minimum run:
-
     python3 scripts/validate.py
+    python3 tests/test-contract.py
 
-When a real patch or override exists, add a focused smoke test for it under tests/.
-
-## Handoff expectation
-
-When finishing a task, report:
-- what changed
-- which KDE upstream project owns the affected code
-- whether the solution is override or patch
-- upstream base revision used
-- tests run and their results
-- any compatibility or upgrade risk
-- files changed in this repository
-
-If the requested change crosses an ownership boundary, stop that part of the implementation and explain which Ro-ASD repository should own it.
+RPM builds and package transactions run only in a disposable Fedora 44
+container; see tests/README.md.

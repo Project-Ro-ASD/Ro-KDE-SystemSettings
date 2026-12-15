@@ -35,8 +35,15 @@ for name in ('attest-dry-run', 'release'):
     verification = [s['run'] for s in release['jobs'][name]['steps']
                     if 'gh attestation verify' in s.get('run', '')]
     assert verification and all('--source-digest "$GITHUB_SHA"' in s for s in verification)
-subprocess.run(['python3', str(root / 'scripts/check-license-audit.py')], check=True)
-subprocess.run(['python3', str(root / 'tests/test-launcher.py')], check=True)
-subprocess.run(['python3', str(root / 'tests/test-license-audit.py')], check=True)
-assert 'LD_PRELOAD=' not in (root / 'bin/ro-systemsettings').read_text()
+# Architecture guard: System Settings is extended only through public KCM and
+# category extension points. Symbol interposition, wrappers and file overrides
+# of Fedora's System Settings must not come back.
+tracked = subprocess.check_output(['git', '-C', str(root), 'ls-files'], text=True).split()
+sources = [root / f for f in tracked if f.startswith(('kcm/', 'CMakeLists.txt', 'packaging/'))]
+for path in sources:
+    text = path.read_text(errors='replace')
+    for forbidden in ('LD_PRELOAD', 'RTLD_NEXT', 'dlsym', '__attribute__((constructor))'):
+        assert forbidden not in text, (path, forbidden)
+assert not any(f.startswith(('bin/', 'overrides/')) for f in tracked), 'wrapper/override layers are retired'
+assert '%{_bindir}' not in spec and '/usr/bin/' not in spec, 'package must not ship executables'
 print('Workflow YAML, shell syntax, producer gates and version consistency passed')

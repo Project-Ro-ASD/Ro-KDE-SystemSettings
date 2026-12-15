@@ -1,84 +1,44 @@
 # Ro-KDE-SystemSettings
 
-Ro-ASD için KDE Plasma **System Settings (Sistem Ayarları)** entegrasyon ve downstream özelleştirme bileşeni.
+Ro-ASD'nin KDE Plasma **Sistem Ayarları**'na eklediği **Ro sayfası**.
 
-Bu depo yeni bir ayarlar uygulaması yazmaz. KDE'nin mevcut System Settings kabuğunu ve ilgili KCM bileşenlerini kullanmaya devam eder; Ro-ASD'ye özel isim, açıklama, System Settings'e özgü görsel, düzen ve gerektiğinde kaynak kod değişikliklerini küçük ve izlenebilir bir downstream katmanda tutar.
+Bu depo KDE'nin Sistem Ayarları uygulamasını çatallamaz, sarmalamaz ve değiştirmez. Fedora'nın `plasma-systemsettings` paketi olduğu gibi kullanılır; Ro'ya özgü ayarlar KDE'nin herkese açık eklenti noktasıyla, sıradan bir **KCM** (ayar modülü) olarak eklenir. KDE güncellendiğinde bu depoda taşınacak bir yama yoktur.
 
-## Amaç
+## Ne ekler?
 
-- KDE System Settings davranışını korumak
-- Ro-ASD'ye özel değişiklikleri upstream KDE kaynaklarından ayırmak
-- mümkün olduğunda patch yerine override kullanmak
-- KDE güncellemelerinde taşınması kolay küçük değişiklikler üretmek
-- Fedora/Ro-ASD paketleme ve test zinciri için tek sahiplik noktası oluşturmak
+- Sistem Ayarları'nda üst düzey **Ro** kategorisi (`settings-ro.desktop`)
+- Bu kategoride **Ro** sayfası (`kcm_ro_settings`):
+  - Ro ara rengi (`kdeglobals` → `[Ro] SecondaryColor`)
+  - Ro Plasma widget'larının ortak ayarları (`~/.config/rorc`)
 
-## Bu depo ne değildir?
+Ayrıntılar ve `rorc` sözleşmesi: [docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md).
 
-- `Ro-Settings` gibi bağımsız bir ayarlar uygulaması değildir.
-- Genel Plasma tema, icon theme, cursor veya wallpaper deposu değildir. Bunlar `Ro-Theme` sorumluluğundadır.
-- Genel dağıtım kimliği deposu değildir. Bu alan `ro-asd-branding` tarafından sahiplenilir.
-- Genel sistem/masaüstü varsayılanlarının sahibi değildir. Bu alan `ro-asd-defaults` sorumluluğundadır.
-- KDE kaynak ağacının tam fork'u değildir.
+## Görünüm nereden gelir?
 
-## Yapı
+Sistem Ayarları'nın görünümü bu depodan değil, sistemin seçili stilinden ve renk şemasından gelir. Ro görünümü **Ro-Style** (Qt widget stili "Ro") ve Ro-Theme tarafından sağlanır; Sistem Ayarları da diğer KDE uygulamaları gibi bunu kendiliğinden kullanır.
 
-```text
-.roasd/                 Ro-ASD component metadata
-assets/                 Yalnız System Settings'e özgü görseller
-docs/                   Mimari, ownership ve upstream haritası
-overrides/              Metadata / translation / QML override katmanı
-packaging/fedora/       Fedora RPM entegrasyonu
-patches/                Upstream KDE projesine göre ayrılmış patch'ler
-scripts/                Doğrulama ve bakım araçları
-tests/                  Component ve runtime smoke testleri
-VERSION                  Component sürümü
-```
+## Mimari ilke
 
-## Ro ayarlar sayfası
+| İhtiyaç | Yol | Yer |
+|---|---|---|
+| Ro'ya özel ayar | KCM eklentisi | bu depo, `kcm/` |
+| Ro kategorisi | `systemsettings/categories/*.desktop` | bu depo, `kcm/` |
+| Görünüm | Qt stili + renk şeması | Ro-Style, Ro-Theme |
+| Dağıtım kimliği ("Hakkında") | `os-release`, `kcm-about-distrorc` | ro-asd-branding |
+| Modül gizleme, varsayılanlar | KDE kiosk / `/etc/xdg` | ro-asd-defaults |
 
-`kcm/` altında `kcm_ro_settings` adlı ayrı bir System Settings sayfası ve üst düzey `Ro` kategorisi bulunur. Sayfa, Ro'nun ara rengini (`kdeglobals` → `[Ro] SecondaryColor`) ve Ro Plasma widget'larının ortak ayarlarını (`~/.config/rorc`) düzenler. Kaydederken renk değişikliğini D-Bus ile bildirir ve çalışan widget'lara Plasma betiği üzerinden değerleri gönderir. Sayfa ayrı bir `ro-systemsettings-page` RPM alt paketinde paketlenir; ayrıntılar ve `rorc` sözleşmesi [docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md) içindedir.
+Sembol kancalama (LD_PRELOAD), başlatıcı sarmalayıcı, KDE QML dosyalarının kopyalanması ve Fedora dosyalarının üzerine yazılması bu depoda yasaktır; `tests/test-contract.py` bunu denetler. Ayrıntı: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Patch yaklaşımı
-
-Değişikliklerde tercih sırası:
-
-1. mevcut KDE yapılandırma/metadata mekanizması
-2. güvenli asset veya metadata override
-3. dar kapsamlı QML/runtime override
-4. yalnız gerekiyorsa upstream kaynağa patch
-
-Tam KDE kaynak kodu bu depoya vendörlenmez.
-
-Bir patch eklenirken hangi KDE projesine ait olduğu, hangi upstream sürüm/commit üzerinde hazırlandığı ve neden gerekli olduğu belgelenir. İlk upstream haritası için [docs/UPSTREAM-COMPONENTS.md](docs/UPSTREAM-COMPONENTS.md) dosyasına bak.
-
-## Component bilgisi
-
-```text
-Ro-ASD type:       component
-class:             desktop-integration
-component id:      ro-kde-systemsettings
-next version:      0.1.1
-Fedora baseline:   44
-```
-
-Makinece okunabilir tanım `.roasd/component.json` dosyasındadır.
-
-## Doğrulama
+## Geliştirme
 
 ```bash
+cmake -B build -S . && cmake --build build
 python3 scripts/validate.py
+python3 tests/test-contract.py
 ```
 
-GitHub Actions aynı component sözleşmesini pull request ve `main` değişikliklerinde kontrol eder.
+RPM derleme ve kurulum testleri tek kullanımlık Fedora 44 konteynerinde çalışır: [tests/README.md](tests/README.md).
 
-## Durum
+## Paket
 
-Fedora 44 x86_64 için somut RPM/SRPM, CMake derlemesi ve Ro-Repo V2 üretici yayın akışı mevcuttur. Sonraki sürüm hazırlığı `0.1.1`'dir; henüz yayımlanmamıştır.
-
-`ro-systemsettings` Fedora'nın `/usr/bin/systemsettings` programını yalnızca kendi sürecine özel XDG/QML yolları ve QSS ile başlatır. Fedora paketi değiştirilmez; global oturum ortamı kurulmaz. Eski `0.1.0` paketinden yükseltme global environment/profile dosyalarını kaldırır. Menüde Ro girdisi `ro-systemsettings.desktop` olarak ayrıdır.
-
-Preload kararlılık nedeniyle kapalıdır. Özel QML kabuğu ve KCM kaynak değişimleri mevcut başlatıcıyla etkinleşmez; derlenen override kitaplığı ve RCC kullanılmıyor. [Etkinlik denetimi](docs/INTEGRATION-STATUS.md) ve [G14 kabul prosedürü](docs/PLASMA-ACCEPTANCE.md) bu sınırı açıklar. Fedora sürümüyle görsel/KCM kabul testi ve eksik upstream kaynak/lisans kayıtları üretim öncesi tamamlanmalıdır. [Paketleme ve yayın adımları](packaging/fedora/README.md), [testler](tests/README.md), [hazırlık kanıtları](docs/PRODUCER-READINESS.md).
-
-## Lisans
-
-Depo kökündeki `LICENSE` GPLv3 metnidir; paket farklı GPL/LGPL lisanslı KDE dosyaları da içerir. Dosya başlıkları korunur. RPM SPDX birleşimi, lisans seçimleri ve eksik köken kayıtları [docs/LICENSING.md](docs/LICENSING.md) içindedir; tüm paketi GPLv3 olarak yeniden lisanslamaz.
+`ro-kde-systemsettings` (Fedora 44, x86_64): KCM eklentisi, Ro kategorisi ve Türkçe çeviri. Yayın akışı: [packaging/fedora/README.md](packaging/fedora/README.md).

@@ -13,7 +13,12 @@ dnf upgrade -y "$RPM_FILE"
 [[ -z "$(rpm -V ro-kde-systemsettings)" ]]
 test ! -e /usr/lib/environment.d/50-ro-kde-systemsettings.conf
 test ! -e /etc/profile.d/ro-kde-systemsettings.sh
-QT_QPA_PLATFORM=offscreen /usr/bin/ro-systemsettings --help >/dev/null
+# Every 0.1.0 launcher/override path must be gone after the upgrade.
+test ! -e /usr/bin/ro-systemsettings
+test ! -e /usr/lib64/ro-kde-systemsettings
+test ! -e /usr/share/ro-kde-systemsettings
+test ! -e /usr/share/applications/ro-systemsettings.desktop
+QT_QPA_PLATFORM=offscreen kcmshell6 --list | grep -E '^kcm_ro_settings\b'
 verify_fedora
 rpm -ql ro-kde-systemsettings > /tmp/ro-systemsettings-installed-files
 dnf remove -y ro-kde-systemsettings

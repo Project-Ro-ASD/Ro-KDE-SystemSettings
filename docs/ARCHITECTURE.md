@@ -2,46 +2,41 @@
 
 ## Purpose
 
-Ro-KDE-SystemSettings is the Ro-ASD downstream customization layer for KDE Plasma System Settings.
-It is not a replacement settings application and it does not own general desktop theming.
+Ro-KDE-SystemSettings adds Ro-ASD specific settings to KDE Plasma System
+Settings. It is not a fork, a wrapper or a replacement of System Settings.
 
-## Ownership boundaries
+## Decision (2026-12-15)
 
-This repository may own:
+Earlier versions (0.1.x) tried to restyle System Settings from the outside: a
+launcher script with private XDG/QML paths and a Qt stylesheet, about 45 copied
+KCM QML files, private category and translation overrides, and an inactive
+`LD_PRELOAD` library that interposed `dlopen` and mangled Qt/Kirigami symbols.
+That approach could not be activated without symbol interposition, was fragile
+against every Qt/Plasma update, duplicated the System Settings menu entry and
+shipped copied KDE files without recorded provenance. It was retired in 0.2.0.
 
-- System Settings specific patches
-- System Settings category, page, label and description changes
-- System Settings specific icons or illustrations when they are not general theme assets
-- QML/UI adaptations that belong specifically to System Settings
-- Fedora packaging required to ship those downstream changes
+A fork of KDE systemsettings was also rejected: Plasma ships several feature
+releases per year and Fedora rebuilds follow them; a downstream fork would have
+to be rebased on every update and would break Fedora updates when it lagged.
 
-This repository must not become the source of truth for:
+## Extension points used
 
-- global Plasma themes, icon themes, wallpapers or cursors: Ro-Theme
-- distribution identity and generic branding contracts: ro-asd-branding
-- generic desktop/system defaults: ro-asd-defaults
-- unrelated KDE application patches
+| Need | KDE mechanism | Owner |
+| --- | --- | --- |
+| Ro-specific settings | KCM plugin (`kcmutils_add_qml_kcm`, KCMUtils public API) | this repository, `kcm/` |
+| Ro top-level category | `share/systemsettings/categories/*.desktop` | this repository, `kcm/` |
+| Look and feel | Qt widget style + color scheme (System Settings' QML controls are drawn through `qqc2-desktop-style`, i.e. the active Qt style) | Ro-Style, Ro-Theme |
+| Distribution identity | `/etc/os-release`, `kcm-about-distrorc` | ro-asd-branding |
+| Hiding modules, defaults | KDE kiosk (`[KDE Control Module Restrictions]`), `/etc/xdg` | ro-asd-defaults |
 
-## Downstream model
+## Rules
 
-Prefer the smallest possible downstream delta.
+- Never interpose symbols, preload libraries or wrap `/usr/bin/systemsettings`.
+- Never install files owned by Fedora packages or copy KDE KCM sources here.
+- New Ro settings become pages of `kcm_ro_settings` or new KCMs under the `ro`
+  category.
+- A change that truly requires System Settings code goes to KDE upstream first.
+  Only if that is impossible may a single, version-pinned patch be proposed,
+  as a separate architecture decision.
 
-1. Use configuration or metadata overrides when possible.
-2. Use asset overrides when the upstream contract allows them.
-3. Use patches only when an override cannot express the required change.
-4. Keep each patch scoped to one upstream project and one reason.
-5. Never vendor a complete KDE source tree into this repository.
-
-## Repository layers
-
-- `patches/`: source patches grouped by upstream KDE project
-- `overrides/`: metadata, translations and QML/runtime overrides
-- `assets/`: System Settings specific visual assets
-- `packaging/`: Fedora/RPM integration
-- `scripts/`: validation and maintenance helpers
-- `tests/`: smoke and contract tests
-- `docs/`: architecture and upstream mapping
-
-## Compatibility
-
-Every downstream change should record the upstream project and compatible version or commit range before it is considered release-ready.
+`tests/test-contract.py` enforces the first two rules on every CI run.

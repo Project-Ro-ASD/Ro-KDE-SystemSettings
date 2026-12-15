@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
     command = ['python3', str(repo / 'scripts/generate-manifest.py'), str(root)]
     subprocess.run(command, env=env, check=True)
     manifest = json.loads((root / 'component-artifact-manifest-v1.json').read_text())
-    assert len(manifest['artifacts']) == 3
+    assert len(manifest['artifacts']) == 2
     for artifact in manifest['artifacts']:
         assert artifact['producer_artifact_sha256'] == hashlib.sha256((root / artifact['filename']).read_bytes()).hexdigest()
     subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], cwd=root, check=True)

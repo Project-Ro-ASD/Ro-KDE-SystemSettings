@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the V2 producer manifest from the exact x86_64 RPM set and its SRPM."""
+"""Generate the V2 producer manifest from the exact x86_64 RPM and its SRPM."""
 import hashlib
 import json
 import os
@@ -10,7 +10,7 @@ import sys
 
 root = Path(sys.argv[1])
 version = (Path(__file__).resolve().parents[1] / 'VERSION').read_text().strip()
-BINARIES = ['ro-kde-systemsettings', 'ro-systemsettings-page']
+BINARIES = ['ro-kde-systemsettings']
 SOURCE = 'ro-kde-systemsettings'
 paths = sorted(root.glob('*.rpm'))
 if len(paths) != len(BINARIES) + 1:

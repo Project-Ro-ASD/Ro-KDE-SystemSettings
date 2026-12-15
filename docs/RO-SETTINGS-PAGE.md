@@ -53,7 +53,5 @@ plasmashell is not running the D-Bus call is ignored.
 
 ## Packaging
 
-The module is packaged separately as `ro-systemsettings-page`, which owns the
-KCM plugin, the category desktop file, the generated KCM desktop file and the
-Turkish translation. The main `ro-kde-systemsettings` package does not own
-these files.
+The module, the category desktop file, the generated KCM desktop file and the
+Turkish translation are packaged as `ro-kde-systemsettings`.

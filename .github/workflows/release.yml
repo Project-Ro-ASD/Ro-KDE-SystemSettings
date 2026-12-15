@@ -46,9 +46,6 @@ jobs:
           fi
           [[ "$(git rev-parse HEAD)" == "${GITHUB_SHA}" ]]
           python3 scripts/validate.py
-          python3 scripts/check-license-audit.py
-          python3 tests/test-launcher.py
-          python3 tests/test-license-audit.py
 
           RPM_VERSION="$(awk '/^Version:/ { print $2; exit }' packaging/fedora/ro-kde-systemsettings.spec)"
           [[ "${RPM_VERSION}" == "${COMPONENT_VERSION}" ]]
@@ -182,8 +179,8 @@ jobs:
           set -euo pipefail
           mapfile -t RPMS < <(find bundle -maxdepth 1 -type f -name '*.rpm' -printf '%f\n' | sort)
           printf '%s\n' "${RPMS[@]}"
-          [[ "${#RPMS[@]}" -eq 3 ]]
-          [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.x86_64\.rpm$')" -eq 2 ]]
+          [[ "${#RPMS[@]}" -eq 2 ]]
+          [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.x86_64\.rpm$')" -eq 1 ]]
           [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.src\.rpm$')" -eq 1 ]]
           if printf '%s\n' "${RPMS[@]}" | grep -qE 'debuginfo|debugsource'; then exit 1; fi
           if find bundle -maxdepth 1 -type f -name '*.rpm' | grep -qE '/.*(fc4[0-3]|fc45).*\.rpm$'; then exit 1; fi
@@ -244,7 +241,7 @@ jobs:
             { find bundle -maxdepth 1 -type f -name '*.rpm' -printf '%f\n'; printf '%s\n' SHA256SUMS component-artifact-manifest-v1.json; } | sort
           )
           mapfile -t ACTUAL < <(gh api "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets" --paginate --jq '.[].name' | sort)
-          [[ "${#EXPECTED[@]}" -eq 5 ]]
+          [[ "${#EXPECTED[@]}" -eq 4 ]]
           diff -u <(printf '%s\n' "${EXPECTED[@]}") <(printf '%s\n' "${ACTUAL[@]}")
 
           mkdir /tmp/verify-release
