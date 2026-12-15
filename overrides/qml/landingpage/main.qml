@@ -84,7 +84,7 @@ KCMUtils.SimpleKCM {
                             QQC2.Label {
                                 id: badgeLabel
                                 anchors.centerIn: parent
-                                text: "Fedora Linux 44"
+                                text: "Ro-ASD"
                                 color: Kirigami.Theme.highlightedTextColor
                                 font.weight: Font.Bold
                                 font.pixelSize: Kirigami.Theme.smallFont.pixelSize
