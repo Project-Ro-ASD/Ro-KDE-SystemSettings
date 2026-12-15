@@ -171,7 +171,8 @@ KCM.SimpleKCM {
                         }
                         onToggled: {
                             if (checked) {
-                                kcm.settings.user = autologinUser.currentText
+                                // Plasma 6.8 (plasma-login-manager 5cbc989): store the user name, prefer the current user
+                                kcm.settings.user = autologinUser.indexOfValue(kcm.currentUser) !== -1 ? kcm.currentUser : autologinUser.valueAt(0)
                                 kcm.settings.session = autologinSession.valueAt(0)
                             } else {
                                 kcm.settings.user = ""
@@ -220,9 +221,6 @@ KCM.SimpleKCM {
                             extraEnabledConditions: autologinBox.checked
                         }
                         Component.onCompleted: updateSelectedUser()
-                        function setUserFromEditText() {
-                            kcm.settings.user = editText;
-                        }
                         function updateSelectedUser() {
                             currentIndex = indexOfValue(kcm.settings.user);
                         }
@@ -404,7 +402,9 @@ KCM.SimpleKCM {
                                 checked: kcm.settings.preselectedUser != ""
                                 onToggled: {
                                     if (checked) {
-                                        kcm.settings.preselectedUser = customPreselectedUserComboBox.currentText
+                                        kcm.settings.preselectedUser = customPreselectedUserComboBox.indexOfValue(kcm.currentUser) !== -1
+                                            ? kcm.currentUser
+                                            : customPreselectedUserComboBox.valueAt(0)
                                     }
                                 }
                                 KCM.SettingHighlighter {
@@ -418,9 +418,7 @@ KCM.SimpleKCM {
                                 model: kcm.userModel
                                 textRole: "display"
                                 valueRole: "name"
-                                editable: true
-                                onActivated: kcm.settings.preselectedUser = currentText
-                                onEditTextChanged: kcm.settings.preselectedUser = editText;
+                                onActivated: kcm.settings.preselectedUser = currentValue
 
                                 Component.onCompleted: updateSelectedUser()
                                 Connections {
@@ -429,11 +427,7 @@ KCM.SimpleKCM {
                                 }
 
                                 function updateSelectedUser() {
-                                    const index = find(kcm.settings.preselectedUser);
-                                    if (index != -1) {
-                                        currentIndex = index;
-                                    }
-                                    editText = kcm.settings.preselectedUser;
+                                    currentIndex = indexOfValue(kcm.settings.preselectedUser);
                                 }
 
                                 KCM.SettingStateBinding {

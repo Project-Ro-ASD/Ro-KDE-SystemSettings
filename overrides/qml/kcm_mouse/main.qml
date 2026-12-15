@@ -29,13 +29,9 @@ KCMUtils.SimpleKCM {
         icon.name: "input-mouse-click-left-symbolic"
         text: i18ndc("kcmmouse", "@action:button", "Configure Extra Buttons…")
 
-        visible: {
-            if (root.backend.isAnonymousInputDevice) {
-                return false;
-            }
-            return root.backend.buttonMappingCount > 0
-                || root.backend.inputDevices.some(root.supportsExtraButtons);
-        }
+        // Plasma 6.8 dropped isAnonymousInputDevice (plasma-desktop 4aab3477f)
+        visible: root.backend.buttonMappingCount > 0
+                || root.backend.inputDevices.some(root.supportsExtraButtons)
 
         onTriggered: source => {
             root.KCMUtils.ConfigModule.push("bindings.qml");
@@ -122,7 +118,7 @@ KCMUtils.SimpleKCM {
                         Item {
                             Layout.fillWidth: true
                             implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.8, r1.implicitHeight + 16)
-                            visible: !root.backend.isAnonymousInputDevice && root.backend.inputDevices.length > 1
+                            visible: root.backend.inputDevices.length > 1
 
                             RowLayout {
                                 id: r1
@@ -172,7 +168,7 @@ KCMUtils.SimpleKCM {
                             height: 1
                             color: Kirigami.Theme.textColor
                             opacity: 0.06
-                            visible: !root.backend.isAnonymousInputDevice && root.backend.inputDevices.length > 1
+                            visible: root.backend.inputDevices.length > 1
                         }
 
                         // Satır 2: Aygıtı Etkinleştir
@@ -548,7 +544,6 @@ KCMUtils.SimpleKCM {
                         Item {
                             Layout.fillWidth: true
                             implicitHeight: Math.max(Kirigami.Units.gridUnit * 3.2, rScroll.implicitHeight + 16)
-                            visible: !root.backend.isAnonymousInputDevice
 
                             RowLayout {
                                 id: rScroll
