@@ -4,14 +4,25 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.kwindowsystem
 import org.kde.systemsettings
 import org.kde.systemsettings.nav 1.0
+import "." as RoSidebar
 
 Kirigami.ScrollablePage {
     id: subSubCategoryColumn
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
+
+    SystemPalette {
+        id: sidebarPalette
+        colorGroup: SystemPalette.Active
+    }
+
+    background: Rectangle {
+        color: sidebarPalette.window
+    }
 
     readonly property var elements: [
         {
@@ -35,8 +46,8 @@ Kirigami.ScrollablePage {
             title: i18nc("@title Category name in sidebar", "Mouse Navigation")
         },
         {
-            icon: "input-caps-on",
-            title: i18nc("@title Category name in sidebar", "Activation Shortcuts")
+            icon: "input-mouse-click-left",
+            title: i18nc("@title Category name in sidebar", "Dwell Clicker")
         },
         {
             icon: "text-speak",
@@ -52,12 +63,18 @@ Kirigami.ScrollablePage {
         },
         {
             icon: "cursor-arrow",
-            title: i18nc("@title Category name in sidebar, shake pointer to find it", "Shake Pointer")
+            title: i18nc("@title Category name in sidebar, shake pointer to find it", "Shake Pointer"),
+            // Same as kcm_access/main.qml: Shake Pointer is Wayland only.
+            available: KWindowSystem.isPlatformWayland
         }
     ]
 
     header: Kirigami.AbstractApplicationHeader {
         id: pageHeader
+
+        background: Rectangle {
+            color: sidebarPalette.window
+        }
 
         contentItem: RowLayout {
             id: rowLayout
@@ -68,7 +85,7 @@ Kirigami.ScrollablePage {
                 id: backNavBtn
                 symbol: "<"
                 enabled: true
-                tooltip: i18n("Geri")
+                tooltip: i18nc("@action:button go back", "Back")
                 onClicked: {
                     SettingsNav.goBack();
                 }
@@ -78,14 +95,15 @@ Kirigami.ScrollablePage {
                 id: forwardNavBtn
                 symbol: ">"
                 enabled: false
-                tooltip: i18n("İleri")
+                tooltip: i18nc("keyboard label", "Forward")
             }
 
             QQC2.Label {
                 id: headerTitle
+                color: sidebarPalette.windowText
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: SettingsNav.level2Title !== "" ? SettingsNav.level2Title : i18n("Erişilebilirlik")
+                text: SettingsNav.level2Title !== "" ? SettingsNav.level2Title : i18nc("Category", "Accessibility")
                 font.bold: true
                 font.pixelSize: 14
                 verticalAlignment: Text.AlignVCenter
@@ -93,8 +111,9 @@ Kirigami.ScrollablePage {
                 textFormat: Text.PlainText
             }
 
-            HamburgerMenuButton {
+            RoSidebar.HamburgerMenuButton {
                 id: hamburgerMenuButton
+                palette.buttonText: sidebarPalette.buttonText
             }
         }
     }
@@ -115,7 +134,11 @@ Kirigami.ScrollablePage {
             required property int index
             required property var modelData
 
+            // Keep the list identical to kcm_access/main.qml: the index maps to its
+            // StackLayout page, so unavailable entries are hidden, not removed.
+            visible: modelData.available === undefined || modelData.available
             width: ListView.view?.width ?? 0
+            height: visible ? implicitHeight : 0
             text: modelData.title
             icon.name: modelData.icon
 
@@ -129,6 +152,7 @@ Kirigami.ScrollablePage {
                     icon: icon.fromControlsIcon(delegate.icon)
                     title: delegate.text
                     selected: delegate.highlighted || delegate.pressed
+                    color: selected ? sidebarPalette.highlightedText : sidebarPalette.text
                 }
             }
 

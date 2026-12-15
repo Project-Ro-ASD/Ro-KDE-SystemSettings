@@ -1,0 +1,41 @@
+# Ro-ASD additions to the upstream "kcm_notifications" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Critical notifications in Do Not Disturb mode"
+msgstr "Rahatsız Etmeyin kipinde önemli bildirimler"
+
+msgid "Always show high priority alerts even when silenced"
+msgstr "Sessize alınmışken bile yüksek öncelikli uyarıları her zaman göster"
+
+msgid "Show low priority notification popups"
+msgstr "Düşük öncelikli bildirim açılır pencerelerini göster"
+
+msgid "Show low priority notifications in history"
+msgstr "Düşük öncelikli bildirimleri geçmişte göster"
+
+msgid "Show application jobs in notifications"
+msgstr "Uygulama işlerini bildirimlerde göster"
+
+msgid "Show notification badges in task manager"
+msgstr "Görev yöneticisinde bildirim rozetlerini göster"
+
+msgctxt "Keyboard shortcut to turn Do Not Disturb mode on and off"
+msgid "Manually toggle with shortcut"
+msgstr "Kısayol kullanarak elle aç/kapat"
+
+msgctxt "@label"
+msgid "Popup location"
+msgstr "Açılır pencere konumu"
+
+msgctxt "@action:button choose custom notification position"
+msgid "Custom…"
+msgstr "Özel…"
+
+msgctxt "Part of a sentence like, 'Hide popup after n seconds'"
+msgid "Hide popup after"
+msgstr "Açılır pencereyi şu süre sonra gizle"

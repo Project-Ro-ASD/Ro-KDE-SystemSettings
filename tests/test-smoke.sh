@@ -5,61 +5,52 @@ source "$(dirname "$0")/lib.sh"
 resolve_rpm "${1:-}"
 echo "==> Running smoke tests for ro-kde-systemsettings..."
 
-# 1. Inspect package metadata
-NAME="$(rpm -qp --qf '%{NAME}' "$RPM_FILE")"
-RPM_VERSION="$(rpm -qp --qf '%{VERSION}' "$RPM_FILE")"
-ARCH="$(rpm -qp --qf '%{ARCH}' "$RPM_FILE")"
-
-if [ "$NAME" != "ro-kde-systemsettings" ]; then
-    echo "FAIL: Expected package name ro-kde-systemsettings, got $NAME" >&2
-    exit 1
-fi
-if [ "$ARCH" != "x86_64" ]; then
-    echo "FAIL: Expected arch x86_64, got $ARCH" >&2
-    exit 1
-fi
-
-[[ "$RPM_VERSION" == "$VERSION" ]]
+# 1. Package identity
+[[ "$(rpm -qp --qf '%{NAME}' "$RPM_FILE")" == ro-kde-systemsettings ]]
+[[ "$(rpm -qp --qf '%{ARCH}' "$RPM_FILE")" == x86_64 ]]
+[[ "$(rpm -qp --qf '%{VERSION}' "$RPM_FILE")" == "$VERSION" ]]
 [[ "$(rpm -qp --qf '%{RELEASE}' "$RPM_FILE")" == 1.roasd1.fc44 ]]
 [[ "$(rpm -qp --qf '%{LICENSE}' "$RPM_FILE")" == "$(sed -n 's/^License: *//p' "$REPO_DIR/packaging/fedora/ro-kde-systemsettings.spec")" ]]
+rpm -qp --requires "$RPM_FILE" | grep -qE '^ro-systemsettings-skin-hook >= 1$'
 
-# 2. Check essential files in payload
-REQUIRED_FILES=(
-    "/usr/bin/ro-systemsettings"
-    "/usr/lib64/ro-kde-systemsettings/libsystemsettings_override.so"
-    "/usr/share/ro-kde-systemsettings/overrides.rcc"
-    "/usr/share/ro-kde-systemsettings/tabs.qss"
-    "/usr/share/ro-kde-systemsettings/applications/systemsettings.desktop"
-    "/usr/share/applications/ro-systemsettings.desktop"
-)
-
+# 2. Ro page: public KCM extension points
 PAYLOAD="$(rpm -qlp "$RPM_FILE")"
-for f in "${REQUIRED_FILES[@]}"; do
-    if ! echo "$PAYLOAD" | grep -qx "$f"; then
-        echo "FAIL: Missing required file in RPM payload: $f" >&2
-        exit 1
-    fi
-    echo "  [OK] Payload contains: $f"
+for path in /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so \
+    /usr/share/applications/kcm_ro_settings.desktop \
+    /usr/share/locale/tr/LC_MESSAGES/kcm_ro_settings.mo \
+    /usr/share/systemsettings/categories/settings-ro.desktop \
+    /usr/share/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop; do
+    grep -Fxq "$path" <<< "$PAYLOAD" || { echo "Missing $path" >&2; exit 1; }
 done
+echo "  [OK] Ro page"
 
-# 3. Check categories in payload
-CAT_COUNT="$(echo "$PAYLOAD" | grep -c '/usr/share/ro-kde-systemsettings/systemsettings/categories/.*\.desktop$' || true)"
-if [ "$CAT_COUNT" -lt 15 ]; then
-    echo "FAIL: Expected at least 15 category desktop files, found $CAT_COUNT" >&2
-    exit 1
-fi
-echo "  [OK] Payload contains $CAT_COUNT category desktop files"
+# 3. Ro skin: manifest and every file it names
+SKIN=/usr/share/ro-kde-systemsettings/skin
+grep -Fxq "$SKIN/manifest.json" <<< "$PAYLOAD"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+(cd "$tmp" && rpm2cpio "$RPM_FILE" | cpio -idm --quiet ".$SKIN/manifest.json")
+python3 -c '
+import json, sys
+m = json.load(open(sys.argv[1]))
+base = sys.argv[2]
+for group in m["groups"]:
+    for rel in group["files"].values():
+        print(f"{base}/{rel}")
+for domain in m["translations"]["domains"]:
+    print(f"{base}/locale/tr/LC_MESSAGES/{domain}.mo")
+' "$tmp$SKIN/manifest.json" "$SKIN" > "$tmp/expected"
+missing="$(sort "$tmp/expected" | comm -23 - <(sort <<< "$PAYLOAD"))"
+[[ -z "$missing" ]] || { echo "Manifest files missing from payload:" >&2; echo "$missing" >&2; exit 1; }
+echo "  [OK] Ro skin: $(wc -l < "$tmp/expected") manifest files present"
 
-# 4. Check translations in payload
-MO_COUNT="$(echo "$PAYLOAD" | grep -c '/usr/share/ro-kde-systemsettings/locale/tr/LC_MESSAGES/.*\.mo$' || true)"
-if [ "$MO_COUNT" -lt 4 ]; then
-    echo "FAIL: Expected at least 4 compiled translation files, found $MO_COUNT" >&2
-    exit 1
+# 4. No wrapper, preload library, global environment hook or Fedora-owned path
+for path in /usr/bin/ro-systemsettings /usr/bin/systemsettings \
+    /usr/share/applications/systemsettings.desktop /usr/share/applications/ro-systemsettings.desktop \
+    /usr/lib/environment.d/50-ro-kde-systemsettings.conf /etc/profile.d/ro-kde-systemsettings.sh; do
+    if grep -Fxq "$path" <<< "$PAYLOAD"; then echo "Forbidden payload: $path" >&2; exit 1; fi
+done
+if grep -E '\.so$' <<< "$PAYLOAD" | grep -v kcm_ro_settings.so; then
+    echo 'Unexpected shared library in payload' >&2; exit 1
 fi
-echo "  [OK] Payload contains $MO_COUNT Turkish translation files"
 
 echo "==> Smoke test PASSED for $RPM_FILE!"
-
-for path in /usr/bin/systemsettings /usr/share/applications/systemsettings.desktop /usr/lib/environment.d/50-ro-kde-systemsettings.conf /etc/profile.d/ro-kde-systemsettings.sh; do
-    if grep -Fxq "$path" <<< "$PAYLOAD"; then echo "Forbidden global payload: $path" >&2; exit 1; fi
-done

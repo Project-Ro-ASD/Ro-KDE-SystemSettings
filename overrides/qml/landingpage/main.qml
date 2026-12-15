@@ -33,7 +33,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: heroContent.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -93,7 +93,7 @@ KCMUtils.SimpleKCM {
                     }
 
                     QQC2.Label {
-                        text: i18n("KDE Plasma 6 Masaüstü Ortamı • Ro-ASD Tasarım Sistemi")
+                        text: i18n("KDE Plasma 6 Desktop Environment • Ro-ASD Design System")
                         opacity: 0.65
                         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                     }
@@ -107,7 +107,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: themeCardCol.implicitHeight + Kirigami.Units.largeSpacing * 2.5
@@ -136,11 +136,11 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         Kirigami.Heading {
                             level: 3
-                            text: i18n("Tema ve Görünüm")
+                            text: i18n("Theme and Appearance")
                             font.weight: Font.DemiBold
                         }
                         QQC2.Label {
-                            text: i18n("Sistem renk şemasını ve genel arayüz temasını seçin")
+                            text: i18n("Choose the system color scheme and the global theme")
                             opacity: 0.65
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
@@ -156,6 +156,8 @@ KCMUtils.SimpleKCM {
 
                     LookAndFeelBox {
                         id: lightLookAndFeelBox
+
+                        Layout.alignment: Qt.AlignTop
 
                         packageId: kcm.globalsSettings.defaultLightLookAndFeel
                         variant: LookAndFeel.Variant.Light
@@ -180,6 +182,8 @@ KCMUtils.SimpleKCM {
                     LookAndFeelBox {
                         id: darkLookAndFeelBox
 
+                        Layout.alignment: Qt.AlignTop
+
                         packageId: kcm.globalsSettings.defaultDarkLookAndFeel
                         variant: LookAndFeel.Variant.Dark
 
@@ -202,11 +206,14 @@ KCMUtils.SimpleKCM {
 
                     LookAndFeelBox {
                         id: automaticLookAndFeelBox
+
+                        Layout.alignment: Qt.AlignTop
+
                         popupEnabled: false
 
                         group: themeGroup
 
-                        text: i18nc("Switch between dark and light look and feel packages automatically", "Otomatik")
+                        text: i18nc("Switch between dark and light look and feel packages automatically", "Automatic")
 
                         checked: kcm.globalsSettings.automaticLookAndFeel
                         onToggled: kcm.globalsSettings.automaticLookAndFeel = true;
@@ -232,7 +239,7 @@ KCMUtils.SimpleKCM {
                             highlight: kcm.globalsSettings.automaticLookAndFeel || kcm.globalsSettings.lookAndFeelPackage != kcm.defaultLookAndFeelPackage
                         }
 
-                        QQC2.ToolTip.text: i18nc("@info:tooltip 1 is the name of a light global theme, 2 is the name of a dark global theme", "Gündüz “%1”, gece “%2” temasını kullan", lightLookAndFeelBox.text, darkLookAndFeelBox.text)
+                        QQC2.ToolTip.text: i18nc("@info:tooltip 1 is the name of a light global theme, 2 is the name of a dark global theme", "Use “%1” by day and “%2” at night", lightLookAndFeelBox.text, darkLookAndFeelBox.text)
                         QQC2.ToolTip.visible: automaticLookAndFeelBox.hovered
                         QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                     }
@@ -265,7 +272,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: behaviorCardCol.implicitHeight + Kirigami.Units.largeSpacing * 2.5
@@ -294,11 +301,11 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         Kirigami.Heading {
                             level: 3
-                            text: i18n("Masaüstü ve Canlandırma Hızı")
+                            text: i18n("Desktop and Animation Speed")
                             font.weight: Font.DemiBold
                         }
                         QQC2.Label {
-                            text: i18n("Pencere animasyonlarının akıcılığını ve dosya tıklama tercihlerini yapılandırın")
+                            text: i18n("Configure how smooth window animations are and how clicking files behaves")
                             opacity: 0.65
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
@@ -311,7 +318,7 @@ KCMUtils.SimpleKCM {
                     spacing: Kirigami.Units.smallSpacing
 
                     QQC2.Label {
-                        text: i18n("Canlandırma Hızı")
+                        text: i18n("Animation speed")
                         font.weight: Font.Medium
                     }
 
@@ -334,15 +341,15 @@ KCMUtils.SimpleKCM {
                             width: slider.availableWidth
                             height: 6
                             radius: 3
-                            color: "#e2e8f0"
+                            color: Kirigami.Theme.alternateBackgroundColor
 
                             Rectangle {
                                 width: Math.max(0, Math.min(parent.width, slider.visualPosition * parent.width))
                                 height: parent.height
                                 radius: 3
-                                color: slider.enabled ? "#007aff" : "#94a3b8"
+                                color: slider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                             }
                         }
 
@@ -352,8 +359,8 @@ KCMUtils.SimpleKCM {
                             implicitWidth: 18
                             implicitHeight: 18
                             radius: 9
-                            color: "#ffffff"
-                            border.color: slider.pressed ? "#007aff" : (slider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                            color: Kirigami.Theme.backgroundColor
+                            border.color: slider.pressed ? Kirigami.Theme.highlightColor : (slider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                             border.width: slider.pressed || slider.hovered ? 2 : 1
 
                             Rectangle {
@@ -361,15 +368,15 @@ KCMUtils.SimpleKCM {
                                 width: parent.width + 6
                                 height: parent.height + 6
                                 radius: width / 2
-                                color: "#007aff"
+                                color: Kirigami.Theme.highlightColor
                                 opacity: slider.pressed ? 0.25 : (slider.hovered ? 0.12 : 0)
                                 z: -1
-                                Behavior on opacity { NumberAnimation { duration: 150 } }
+                                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                             }
 
                             scale: slider.pressed ? 1.08 : (slider.hovered ? 1.04 : 1.0)
-                            Behavior on scale { NumberAnimation { duration: 150 } }
-                            Behavior on border.color { ColorAnimation { duration: 150 } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         onMoved: kcm.globalsSettings.animationDurationFactor = valueMapping[value]
@@ -379,7 +386,7 @@ KCMUtils.SimpleKCM {
                             return index >= 0 ? index : valueMapping.length - 1
                         }
 
-                        Accessible.name: i18nc("@title:slider", "Canlandırma hızı:")
+                        Accessible.name: i18nc("@title:slider", "Animation speed:")
 
                         KCMUtils.SettingStateBinding {
                             configObject: kcm.globalsSettings
@@ -389,13 +396,13 @@ KCMUtils.SimpleKCM {
 
                     RowLayout {
                         QQC2.Label {
-                            text: i18nc("Animation speed", "Yavaş")
+                            text: i18nc("Animation speed", "Slow")
                             opacity: 0.7
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
                         Item { Layout.fillWidth: true }
                         QQC2.Label {
-                            text: i18nc("Animation speed", "Anında")
+                            text: i18nc("Animation speed", "Instant")
                             opacity: 0.7
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
@@ -408,7 +415,7 @@ KCMUtils.SimpleKCM {
                     spacing: Kirigami.Units.smallSpacing
 
                     QQC2.Label {
-                        text: i18n("Dosyalara ve Klasörlere Tıklamak:")
+                        text: i18nc("part of a sentence: 'Clicking files or folders [opens them/selects them]'", "Clicking files or folders:")
                         font.weight: Font.Medium
                     }
 
@@ -419,7 +426,7 @@ KCMUtils.SimpleKCM {
 
                         QQC2.RadioButton {
                             id: doubleClick
-                            text: i18n("Öğeyi seçer (Açmak için çift tıklayın)")
+                            text: i18n("Selects the item (double-click to open)")
                             checked: !kcm.globalsSettings.singleClick
                             onToggled: kcm.globalsSettings.singleClick = false
                             QQC2.ButtonGroup.group: singleClickGroup
@@ -428,24 +435,24 @@ KCMUtils.SimpleKCM {
                                 implicitWidth: 20
                                 implicitHeight: 20
                                 radius: 10
-                                color: doubleClick.checked ? "#007aff" : "#ffffff"
-                                border.color: doubleClick.checked ? "#007aff" : (doubleClick.hovered ? "#007aff" : "#cbd5e1")
+                                color: doubleClick.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                                border.color: doubleClick.checked ? Kirigami.Theme.highlightColor : (doubleClick.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                                 border.width: doubleClick.checked ? 0 : 1.5
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
-                                Behavior on border.color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                                 Rectangle {
                                     anchors.centerIn: parent
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: "#ffffff"
+                                    color: Kirigami.Theme.highlightedTextColor
                                     opacity: doubleClick.checked ? 1.0 : 0.0
                                     scale: doubleClick.checked ? 1.0 : 0.3
 
-                                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                                 }
                             }
 
@@ -458,7 +465,7 @@ KCMUtils.SimpleKCM {
 
                         QQC2.RadioButton {
                             id: singleClick
-                            text: i18n("Öğeyi açar (Tek tıklama ile)")
+                            text: i18n("Opens the item (single click)")
                             checked: kcm.globalsSettings.singleClick
                             onToggled: kcm.globalsSettings.singleClick = true
                             QQC2.ButtonGroup.group: singleClickGroup
@@ -467,24 +474,24 @@ KCMUtils.SimpleKCM {
                                 implicitWidth: 20
                                 implicitHeight: 20
                                 radius: 10
-                                color: singleClick.checked ? "#007aff" : "#ffffff"
-                                border.color: singleClick.checked ? "#007aff" : (singleClick.hovered ? "#007aff" : "#cbd5e1")
+                                color: singleClick.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                                border.color: singleClick.checked ? Kirigami.Theme.highlightColor : (singleClick.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                                 border.width: singleClick.checked ? 0 : 1.5
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
-                                Behavior on border.color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                                 Rectangle {
                                     anchors.centerIn: parent
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: "#ffffff"
+                                    color: Kirigami.Theme.highlightedTextColor
                                     opacity: singleClick.checked ? 1.0 : 0.0
                                     scale: singleClick.checked ? 1.0 : 0.3
 
-                                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                                 }
                             }
 
@@ -499,11 +506,13 @@ KCMUtils.SimpleKCM {
                 // Genel Davranış Butonu
                 QQC2.Button {
                     Layout.fillWidth: true
-                    readonly property PlasmaCore.Action kcmAction: kcm.kcmAction("kcm_workspace")
-                    visible: kcmAction !== null
-                    icon.name: "preferences-system-windows"
-                    text: kcmAction?.text ?? i18n("Ek Davranış Ayarları")
-                    onClicked: if (kcmAction) kcmAction.trigger();
+                    visible: kcm.kcmAction("kcm_workspace") !== null
+                    // Text and icon come from the module's own action (plasma-desktop landingpage v6.8.4).
+                    action: Kirigami.Action {
+                        readonly property PlasmaCore.Action kcmAction: kcm.kcmAction("kcm_workspace")
+                        fromQAction: kcmAction
+                        onTriggered: kcmAction.trigger()
+                    }
                 }
             }
         }
@@ -514,7 +523,7 @@ KCMUtils.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 14
-            color: "#ffffff"
+            color: Kirigami.Theme.backgroundColor
             border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             visible: recentlyUsedRepeater.count > 0
@@ -544,11 +553,11 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         Kirigami.Heading {
                             level: 3
-                            text: i18n("En Sık Kullanılan Sayfalar")
+                            text: i18nc("@title:group for grid of buttons opening kcms", "Most used pages:")
                             font.weight: Font.DemiBold
                         }
                         QQC2.Label {
-                            text: i18n("Sık başvurduğunuz sistem ayarları modüllerine tek tıkla ulaşın")
+                            text: i18n("Reach the settings modules you use most with one click")
                             opacity: 0.65
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }

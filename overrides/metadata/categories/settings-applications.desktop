@@ -2,7 +2,8 @@
 Type=Service
 X-KDE-System-Settings-Category=applications
 X-KDE-System-Settings-Parent-Category=rootcategory
-X-KDE-Weight=50
+X-KDE-System-Settings-Category-Module=kcm_componentchooser
+X-KDE-Weight=40
 Icon=applications-all
 
 Name=Apps & Windows

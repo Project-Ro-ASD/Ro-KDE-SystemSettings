@@ -47,7 +47,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekranı Etkinleştir")
+                text: i18n("Enable Display")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -57,6 +57,8 @@ ColumnLayout {
 
             QQC2.Switch {
                 checked: element.enabled
+                // kscreen 8505df58: only allow disabling when the output supports it
+                enabled: !checked || (element.capabilities & KScreen.Output.Capability.Disable)
                 onToggled: element.enabled = checked
             }
         }
@@ -71,7 +73,7 @@ ColumnLayout {
 
     // 2. Birincil Ekran Seçimi
     Item {
-        visible: kcm.primaryOutputSupported && root.enabledOutputs.count >= 2
+        visible: root.enabledOutputs.count >= 2
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowPrimary.implicitHeight + 12)
 
@@ -98,7 +100,7 @@ ColumnLayout {
 
                 QQC2.Button {
                     visible: root.enabledOutputs.count >= 3
-                    text: i18n("Öncelikleri Değiştir…")
+                    text: i18n("Change Priorities…")
                     icon.name: "document-edit"
                     onClicked: root.reorder();
                 }
@@ -114,24 +116,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: primaryRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: primaryRadio.checked ? "#007aff" : (primaryRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: primaryRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: primaryRadio.checked ? Kirigami.Theme.highlightColor : (primaryRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: primaryRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: primaryRadio.checked ? 1.0 : 0.0
                             scale: primaryRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -139,7 +141,7 @@ ColumnLayout {
         }
     }
     Rectangle {
-        visible: kcm.primaryOutputSupported && root.enabledOutputs.count >= 2
+        visible: root.enabledOutputs.count >= 2
         Layout.fillWidth: true
         height: 1
         color: Kirigami.Theme.textColor
@@ -161,7 +163,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekran Çözünürlüğü")
+                text: i18n("Display Resolution")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -205,7 +207,7 @@ ColumnLayout {
 
     // 4. Arayüz Ölçeği
     Item {
-        visible: kcm.perOutputScaling && element.replicationSourceIndex == 0
+        visible: element.replicationSourceIndex == 0
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowScale.implicitHeight + 12)
 
@@ -219,7 +221,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Arayüz Ölçeği")
+                text: i18n("Interface Scale")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -249,15 +251,15 @@ ColumnLayout {
                         width: scaleSlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, scaleSlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: scaleSlider.enabled ? "#007aff" : "#94a3b8"
+                            color: scaleSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -267,8 +269,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: scaleSlider.pressed ? "#007aff" : (scaleSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: scaleSlider.pressed ? Kirigami.Theme.highlightColor : (scaleSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: scaleSlider.pressed || scaleSlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -276,15 +278,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: scaleSlider.pressed ? 0.25 : (scaleSlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: scaleSlider.pressed ? 1.08 : (scaleSlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
                 }
 
@@ -302,7 +304,7 @@ ColumnLayout {
                         top:  Math.max(spinbox.from, spinbox.to) * spinbox.factor
                     }
                     textFromValue: (value, locale) =>
-                        i18nc("Global scale factor expressed in percentage form", "%%1",
+                        i18nc("Global scale factor expressed in percentage form", "%1%",
                             parseFloat(value * 1.0 / factor * 100.0))
                     valueFromText: (text, locale) =>
                         Number.fromLocaleString(locale, text.replace("%", "")) * factor / 100.0
@@ -312,7 +314,7 @@ ColumnLayout {
         }
     }
     Rectangle {
-        visible: kcm.perOutputScaling && element.replicationSourceIndex == 0
+        visible: element.replicationSourceIndex == 0
         Layout.fillWidth: true
         height: 1
         color: Kirigami.Theme.textColor
@@ -334,7 +336,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekran Yönelimi")
+                text: i18n("Display Orientation")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -367,7 +369,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Yenileme Hızı")
+                text: i18n("Refresh rate:")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -426,7 +428,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Uyarlanabilir Eşitleme (VRR)")
+                text: i18n("Adaptive Sync (VRR)")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -472,7 +474,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("RGB Renk Aralığı")
+                text: i18n("RGB Color Range")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -529,7 +531,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Renk Profili")
+                text: i18nc("@label:listbox", "Color profile:")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -584,7 +586,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Yüksek Dinamik Aralık (HDR)")
+                text: i18n("High Dynamic Range (HDR)")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -615,6 +617,60 @@ ColumnLayout {
         opacity: 0.06
     }
 
+    // 10b. HDR kalibrasyonu (Plasma 6.8, kscreen b258fa64)
+    Item {
+        visible: root.hdrActive && element.hdrColorProfileSource != KScreen.Output.ColorProfileSource.ICC
+        Layout.fillWidth: true
+        implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowHdrCalibration.implicitHeight + 12)
+
+        RowLayout {
+            id: rowHdrCalibration
+            anchors {
+                fill: parent
+                leftMargin: Kirigami.Units.smallSpacing
+                rightMargin: Kirigami.Units.smallSpacing
+            }
+            spacing: Kirigami.Units.largeSpacing
+
+            QQC2.Label {
+                text: i18n("HDR Brightness Calibration")
+                font.weight: Font.DemiBold
+                Layout.preferredWidth: 200
+                color: Kirigami.Theme.textColor
+            }
+
+            Item { Layout.fillWidth: true }
+
+            RowLayout {
+                spacing: 6
+
+                QQC2.Button {
+                    id: hdrCalibrationButton
+                    text: i18nc("@action:button", "Calibrate HDR Brightness…")
+                    enabled: !kcm.needsSave
+                    onClicked: kcm.startHdrCalibrator(element.name)
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: text
+                    Accessible.description: i18n("Opens a window to calibrate HDR brightness")
+                    Accessible.onPressAction: onClicked()
+                }
+
+                Kirigami.ContextualHelpButton {
+                    visible: !hdrCalibrationButton.enabled
+                    toolTipText: xi18nc("@info:tooltip", "HDR calibration can only be started if all settings are applied.")
+                }
+            }
+        }
+    }
+    Rectangle {
+        visible: root.hdrActive && element.hdrColorProfileSource != KScreen.Output.ColorProfileSource.ICC
+        Layout.fillWidth: true
+        height: 1
+        color: Kirigami.Theme.textColor
+        opacity: 0.06
+    }
+
     // 11. Ekran Parlaklığı
     Item {
         visible: root.hdrActive || (element.capabilities & KScreen.Output.Capability.BrightnessControl)
@@ -631,7 +687,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekran Parlaklığı")
+                text: i18nc("Note this is a KRunner keyword, it should end with a space", "screen brightness ")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -660,15 +716,15 @@ ColumnLayout {
                         width: brightnessSlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, brightnessSlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: brightnessSlider.enabled ? "#007aff" : "#94a3b8"
+                            color: brightnessSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -678,8 +734,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: brightnessSlider.pressed ? "#007aff" : (brightnessSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: brightnessSlider.pressed ? Kirigami.Theme.highlightColor : (brightnessSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: brightnessSlider.pressed || brightnessSlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -687,15 +743,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: brightnessSlider.pressed ? 0.25 : (brightnessSlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: brightnessSlider.pressed ? 1.08 : (brightnessSlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
                 }
 
@@ -733,7 +789,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Genişletilmiş Dinamik Aralık (EDR)")
+                text: i18n("Extended Dynamic Range (EDR)")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -766,7 +822,7 @@ ColumnLayout {
 
     // 13. Ekran Yansıtma Kaynağı
     Item {
-        visible: kcm.outputReplicationSupported && element.replicationSourceModel && element.replicationSourceModel.count > 0
+        visible: element.replicationSourceModelWithNumbers && element.replicationSourceModelWithNumbers.length > 0
         Layout.fillWidth: true
         implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, rowReplica.implicitHeight + 12)
 
@@ -780,7 +836,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekranı Yansıt")
+                text: i18n("Mirror Display")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -790,9 +846,32 @@ ColumnLayout {
 
             QQC2.ComboBox {
                 implicitWidth: root.comboboxWidth
-                model: element.replicationSourceModel
+                // kscreen 1993fe12: display number badges next to names
+                model: element.replicationSourceModelWithNumbers
+                textRole: "display"
+
+                onModelChanged: enabled = (count > 1)
+                onCountChanged: enabled = (count > 1)
+
                 Component.onCompleted: currentIndex = element.replicationSourceIndex;
                 onActivated: element.replicationSourceIndex = currentIndex;
+
+                delegate: QQC2.ItemDelegate {
+                    width: ListView.view ? ListView.view.width : implicitWidth
+                    contentItem: RowLayout {
+                        spacing: Kirigami.Units.largeSpacing
+                        OutputNumberBadge {
+                            number: modelData.number
+                        }
+
+                        QQC2.Label {
+                            text: modelData.display
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                        }
+                    }
+                    highlighted: index === ListView.view?.currentIndex
+                }
             }
         }
     }

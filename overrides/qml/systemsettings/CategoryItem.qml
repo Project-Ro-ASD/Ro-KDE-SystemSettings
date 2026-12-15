@@ -11,6 +11,8 @@ import org.kde.systemsettings
 ItemDelegate {
     id: delegate
 
+    required property color foregroundColor
+    required property color selectionForegroundColor
     property bool showArrow: false
     property bool selected: delegate.highlighted || delegate.pressed
     property bool isSearching: false
@@ -33,6 +35,7 @@ ItemDelegate {
             icon: icon.fromControlsIcon(delegate.icon)
             title: delegate.text
             selected: delegate.selected
+            color: delegate.selected ? delegate.selectionForegroundColor : delegate.foregroundColor
         }
 
         Kirigami.Badge {
@@ -109,7 +112,7 @@ ItemDelegate {
             text: ">"
             font.pixelSize: 13
             font.bold: true
-            color: delegate.selected ? palette.highlightedText : palette.text
+            color: delegate.selected ? delegate.selectionForegroundColor : delegate.foregroundColor
             opacity: delegate.selected ? 0.85 : 0.4
         }
     }

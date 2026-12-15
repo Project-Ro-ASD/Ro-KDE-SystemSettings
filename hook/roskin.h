@@ -1,0 +1,52 @@
+/*
+    SPDX-FileCopyrightText: 2026 Project Ro-ASD
+    SPDX-License-Identifier: GPL-2.0-or-later
+
+    Ro skin hook for KDE System Settings.
+
+    Compiled into Ro-ASD's rebuild of plasma-systemsettings (see
+    patches/systemsettings/). It is inert unless the ro-kde-systemsettings
+    package installs a skin manifest. Only public Qt/KDE API is used: a
+    QQmlAbstractUrlInterceptor on System Settings' own QML engine, KI18n domain
+    locale directories, an application style sheet and an extra category
+    search directory. Every override group carries the upstream versions it was
+    validated against; a group whose versions do not match the running system
+    stays inactive and the stock KDE screen is shown instead.
+*/
+
+#pragma once
+
+#include <KPluginMetaData>
+#include <QList>
+#include <QString>
+#include <QStringList>
+
+class QQmlEngine;
+
+namespace RoSkin
+{
+// Bumped when the manifest contract changes; the RPM provides
+// ro-systemsettings-skin-hook(N) so the skin package can require it.
+inline constexpr int HookVersion = 1;
+
+// Default manifest location; RO_SYSTEMSETTINGS_SKIN_MANIFEST overrides it
+// (used by tests). RO_SYSTEMSETTINGS_SKIN=0 disables the skin entirely.
+inline constexpr const char *DefaultManifest = "/usr/share/ro-kde-systemsettings/skin/manifest.json";
+
+// Call once in main(), before any i18n() call, with the version System
+// Settings was built from (PROJECT_VERSION). Reads the manifest, decides which
+// groups match the running versions and binds the Ro translation catalogs.
+void init(const QString &plasmaVersion);
+
+// Call right after System Settings creates its QML engine: installs the URL
+// interceptor for active groups and the Ro style sheet.
+void install(QQmlEngine *engine);
+
+// Extra category directories, searched before the stock ones.
+QStringList categoryDirs();
+
+// Ro placement of modules: returns the list with the parent category (and
+// weight) of the modules named in the manifest's "placement" part replaced.
+// Unchanged when the skin or that part is inactive.
+QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules);
+}

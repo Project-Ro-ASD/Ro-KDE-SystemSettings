@@ -1,0 +1,65 @@
+# Ro-ASD additions to the upstream "kcm_fonts" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "The recommended way to scale the user interface is using the global screen scaling feature."
+msgstr "Kullanıcı arayüzünü ölçeklemenin önerilen yolu genel ekran ölçekleme özelliğidir."
+
+msgctxt "Sub-string in a font name; 'Display' as in display font"
+msgid "Display"
+msgstr "Göster"
+
+msgctxt "%1 is the name of a font type, %2 is the size in points"
+msgid "%1 %2 pt"
+msgstr "%1 %2 pnt"
+
+msgctxt "Category"
+msgid "Fonts"
+msgstr "Yazı Tipleri"
+
+msgid "Adjust All…"
+msgstr "Tümünü Ayarla…"
+
+msgid "System Fonts"
+msgstr "Sistem yazı tipleri"
+
+msgid "General font"
+msgstr "Genel yazı tipi"
+
+msgid "Fixed width font"
+msgstr "Sabit genişlikli yazı tipi"
+
+msgid "Small font"
+msgstr "Küçük yazı tipi"
+
+msgid "Toolbar font"
+msgstr "Araç çubuğu yazı tipi"
+
+msgid "Menu font"
+msgstr "Menü yazı tipi"
+
+msgid "Window title font"
+msgstr "Pencere başlığı yazı tipi"
+
+msgid "Rendering and Anti-Aliasing"
+msgstr "İşleme ve kenar yumuşatma"
+
+msgid "Anti-Aliasing"
+msgstr "Kenar Yumuşatma (Anti-Aliasing)"
+
+msgid "Anti-Aliasing:"
+msgstr "Kenar yumuşatma"
+
+msgid "Sub-pixel Rendering"
+msgstr "Alt Piksel Oluşturma"
+
+msgid "Hinting"
+msgstr "Yazı tipi ipuçları (Hinting)"
+
+msgctxt "TransactioName - TransactionStatus: speed"
+msgid "%1: %2"
+msgstr "%1: %2"

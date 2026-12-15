@@ -11,6 +11,7 @@ import org.kde.systemsettings
 
 QQC2.ToolButton {
     icon.name: "application-menu"
+    icon.color: palette.buttonText
 
     checkable: true
     checked: systemsettings.actionMenuVisible

@@ -51,33 +51,35 @@ ColumnLayout {
                 implicitWidth: 20
                 implicitHeight: 20
                 radius: 10
-                color: defaultButton.checked ? "#007aff" : "#ffffff"
-                border.color: defaultButton.checked ? "#007aff" : (defaultButton.hovered ? "#007aff" : "#cbd5e1")
+                color: defaultButton.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                border.color: defaultButton.checked ? Kirigami.Theme.highlightColor : (defaultButton.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                 border.width: defaultButton.checked ? 0 : 1.5
 
-                Behavior on color { ColorAnimation { duration: 150 } }
-                Behavior on border.color { ColorAnimation { duration: 150 } }
+                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                 Rectangle {
                     anchors.centerIn: parent
                     width: 8
                     height: 8
                     radius: 4
-                    color: "#ffffff"
+                    color: Kirigami.Theme.highlightedTextColor
                     opacity: defaultButton.checked ? 1.0 : 0.0
                     scale: defaultButton.checked ? 1.0 : 0.3
 
-                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                 }
             }
             text: {
                 if (pulseObject.description) {
-                    return pulseObject.description
+                    //TODO(Qt6.12): Use Qt.escapeHtml()
+                    return xi18nc("@label/rich", "%1", pulseObject.description)
                 }
 
                 if (pulseObject.name) {
-                    return pulseObject.name
+                    //TODO(Qt6.12): Use Qt.escapeHtml()
+                    return xi18nc("@label/rich", "%1", pulseObject.name)
                 }
 
                 return i18n("Device name not found")
@@ -85,7 +87,7 @@ ColumnLayout {
 
             ToolTip {
                 text: parent.text
-                visible: parent.visible && parent.contentItem.truncated && labelMouseArea.containsMouse
+                visible: parent.visible && (parent.contentItem?.truncated ?? false) && labelMouseArea.containsMouse
             }
             MouseArea {
                 id: labelMouseArea

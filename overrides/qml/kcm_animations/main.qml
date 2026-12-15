@@ -36,7 +36,7 @@ KCM.SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Genel Canlandırma Hızı")
+                    text: i18n("Global Animation Speed")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -44,7 +44,9 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
                     implicitHeight: cardCol1.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -72,7 +74,7 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QQC2.Label {
-                                    text: i18n("Canlandırma Hızı")
+                                    text: i18nc("@title:slider", "Animation speed:")
                                     font.weight: Font.DemiBold
                                     color: Kirigami.Theme.textColor
                                     Layout.preferredWidth: 200
@@ -84,7 +86,7 @@ KCM.SimpleKCM {
                                     spacing: 8
 
                                     QQC2.Label {
-                                        text: i18nc("Animation speed", "Yavaş")
+                                        text: i18nc("Animation speed", "Slow")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                     }
@@ -116,15 +118,15 @@ KCM.SimpleKCM {
                                             width: animationSpeedSlider.availableWidth
                                             height: 6
                                             radius: 3
-                                            color: "#e2e8f0"
+                                            color: Kirigami.Theme.alternateBackgroundColor
 
                                             Rectangle {
                                                 width: Math.max(0, Math.min(parent.width, animationSpeedSlider.visualPosition * parent.width))
                                                 height: parent.height
                                                 radius: 3
-                                                color: animationSpeedSlider.enabled ? "#007aff" : "#94a3b8"
+                                                color: animationSpeedSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                                                Behavior on color { ColorAnimation { duration: 150 } }
+                                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                                             }
                                         }
 
@@ -134,8 +136,8 @@ KCM.SimpleKCM {
                                             implicitWidth: 18
                                             implicitHeight: 18
                                             radius: 9
-                                            color: "#ffffff"
-                                            border.color: animationSpeedSlider.pressed ? "#007aff" : (animationSpeedSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                                            color: Kirigami.Theme.backgroundColor
+                                            border.color: animationSpeedSlider.pressed ? Kirigami.Theme.highlightColor : (animationSpeedSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                                             border.width: animationSpeedSlider.pressed || animationSpeedSlider.hovered ? 2 : 1
 
                                             Rectangle {
@@ -143,15 +145,15 @@ KCM.SimpleKCM {
                                                 width: parent.width + 6
                                                 height: parent.height + 6
                                                 radius: width / 2
-                                                color: "#007aff"
+                                                color: Kirigami.Theme.highlightColor
                                                 opacity: animationSpeedSlider.pressed ? 0.25 : (animationSpeedSlider.hovered ? 0.12 : 0)
                                                 z: -1
-                                                Behavior on opacity { NumberAnimation { duration: 150 } }
+                                                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                                             }
 
                                             scale: animationSpeedSlider.pressed ? 1.08 : (animationSpeedSlider.hovered ? 1.04 : 1.0)
-                                            Behavior on scale { NumberAnimation { duration: 150 } }
-                                            Behavior on border.color { ColorAnimation { duration: 150 } }
+                                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                                         }
 
                                         onMoved: kcm.globalsSettings.animationDurationFactor = valueMapping[value]
@@ -168,7 +170,7 @@ KCM.SimpleKCM {
                                     }
 
                                     QQC2.Label {
-                                        text: i18nc("Animation speed", "Anında")
+                                        text: i18nc("Animation speed", "Instant")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                     }
@@ -188,7 +190,7 @@ KCM.SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Masaüstü ve Pencere Canlandırmaları")
+                    text: i18n("Desktop and Window Animations")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -196,7 +198,9 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
                     implicitHeight: cardCol2.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -213,12 +217,12 @@ KCM.SimpleKCM {
 
                         Repeater {
                             model: [
-                                {"animationsModel": kcm.windowOpenCloseAnimations,  "label": i18n("Pencere Açma/Kapatma")        },
-                                {"animationsModel": kcm.windowMaximizeAnimations,   "label": i18n("Pencere Ekranı Kaplama")     },
+                                {"animationsModel": kcm.windowOpenCloseAnimations,  "label": i18n("Window Open/Close")        },
+                                {"animationsModel": kcm.windowMaximizeAnimations,   "label": i18n("Window Maximize")     },
                                 {"animationsModel": kcm.windowMinimizeAnimations,   "label": i18n("Pencere Simge Durumuna")     },
-                                {"animationsModel": kcm.windowFullscreenAnimations, "label": i18n("Tam Ekran Geçişi")           },
-                                {"animationsModel": kcm.peekDesktopAnimations,      "label": i18n("Masaüstüne Göz Atma")         },
-                                {"animationsModel": kcm.virtualDesktopAnimations,   "label": i18n("Sanal Masaüstü Değiştirme")   }
+                                {"animationsModel": kcm.windowFullscreenAnimations, "label": i18n("Full Screen Transition")           },
+                                {"animationsModel": kcm.peekDesktopAnimations,      "label": i18n("Peek at Desktop")         },
+                                {"animationsModel": kcm.virtualDesktopAnimations,   "label": i18n("Virtual Desktop Switch")   }
                             ]
                             delegate: ColumnLayout {
                                 Layout.fillWidth: true
@@ -338,6 +342,48 @@ KCM.SimpleKCM {
                                 }
                             }
                         }
+                    }
+                }
+            }
+
+            // ==========================================
+            // KART 3: Diğer Efekt Ayarları
+            // ==========================================
+            Rectangle {
+                id: effectsKCMCard
+                readonly property var kcmData: kcm.effectsKCMData()
+
+                Layout.fillWidth: true
+                visible: "icon" in kcmData && "name" in kcmData
+                radius: 12
+                Kirigami.Theme.inherit: false
+                Kirigami.Theme.colorSet: Kirigami.Theme.View
+                color: Kirigami.Theme.backgroundColor
+                border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
+                border.width: 1
+                implicitHeight: effectsKCMRow.implicitHeight + Kirigami.Units.largeSpacing * 2
+
+                RowLayout {
+                    id: effectsKCMRow
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        top: parent.top
+                        margins: Kirigami.Units.largeSpacing
+                    }
+                    spacing: Kirigami.Units.largeSpacing
+
+                    QQC2.Label {
+                        text: i18nc("@title:group translate as short as possible", "More effects settings:")
+                        font.weight: Font.DemiBold
+                        Layout.fillWidth: true
+                        elide: Text.ElideRight
+                    }
+
+                    QQC2.Button {
+                        icon.name: effectsKCMCard.kcmData.icon ?? ""
+                        text: effectsKCMCard.kcmData.name ?? ""
+                        onClicked: kcm.launchEffectsKCM()
                     }
                 }
             }

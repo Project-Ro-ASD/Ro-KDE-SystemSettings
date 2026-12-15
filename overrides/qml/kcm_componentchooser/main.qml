@@ -61,8 +61,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: internetCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -96,7 +98,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.browsers }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 2: Email
                 RowLayout {
@@ -118,7 +120,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.emailClients }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 3: Calendar
                 RowLayout {
@@ -140,7 +142,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.calendar }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 4: Phone Numbers
                 RowLayout {
@@ -178,8 +180,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: multiCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -213,7 +217,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.imageViewers }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 2: Music player
                 RowLayout {
@@ -235,7 +239,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.musicPlayers }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 3: Video player
                 RowLayout {
@@ -273,8 +277,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: docCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -308,7 +314,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.textEditors }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 2: PDF viewer
                 RowLayout {
@@ -346,8 +352,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: utilCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -381,7 +389,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.fileManagers }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 2: Terminal emulator
                 RowLayout {
@@ -403,7 +411,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.terminalEmulators }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 3: Archive manager
                 RowLayout {
@@ -425,7 +433,7 @@ KCM.SimpleKCM {
                 }
                 MimeMessage { componentChooser: kcm.archiveManagers }
 
-                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(0, 0, 0, 0.06) }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06) }
 
                 // Row 4: Map
                 RowLayout {

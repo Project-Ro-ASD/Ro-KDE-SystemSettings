@@ -30,24 +30,24 @@ KCM.SimpleKCM {
             implicitWidth: 20
             implicitHeight: 20
             radius: 10
-            color: radioCtrl.checked ? "#007aff" : "#ffffff"
-            border.color: radioCtrl.checked ? "#007aff" : (radioCtrl.hovered ? "#007aff" : "#cbd5e1")
+            color: radioCtrl.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+            border.color: radioCtrl.checked ? Kirigami.Theme.highlightColor : (radioCtrl.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
             border.width: radioCtrl.checked ? 0 : 1.5
 
-            Behavior on color { ColorAnimation { duration: 150 } }
-            Behavior on border.color { ColorAnimation { duration: 150 } }
+            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
             Rectangle {
                 anchors.centerIn: parent
                 width: 8
                 height: 8
                 radius: 4
-                color: "#ffffff"
+                color: Kirigami.Theme.highlightedTextColor
                 opacity: radioCtrl.checked ? 1.0 : 0.0
                 scale: radioCtrl.checked ? 1.0 : 0.3
 
-                Behavior on opacity { NumberAnimation { duration: 150 } }
-                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
             }
         }
     }
@@ -126,8 +126,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: autoCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -169,7 +171,8 @@ KCM.SimpleKCM {
                         }
                         onToggled: {
                             if (checked) {
-                                kcm.settings.user = autologinUser.currentText
+                                // Plasma 6.8 (plasma-login-manager 5cbc989): store the user name, prefer the current user
+                                kcm.settings.user = autologinUser.indexOfValue(kcm.currentUser) !== -1 ? kcm.currentUser : autologinUser.valueAt(0)
                                 kcm.settings.session = autologinSession.valueAt(0)
                             } else {
                                 kcm.settings.user = ""
@@ -186,7 +189,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                     visible: autologinBox.checked
                 }
 
@@ -218,9 +221,6 @@ KCM.SimpleKCM {
                             extraEnabledConditions: autologinBox.checked
                         }
                         Component.onCompleted: updateSelectedUser()
-                        function setUserFromEditText() {
-                            kcm.settings.user = editText;
-                        }
                         function updateSelectedUser() {
                             currentIndex = indexOfValue(kcm.settings.user);
                         }
@@ -235,7 +235,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                     visible: autologinBox.checked
                 }
 
@@ -281,7 +281,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                     visible: autologinBox.checked
                 }
 
@@ -338,8 +338,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: defCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -400,7 +402,9 @@ KCM.SimpleKCM {
                                 checked: kcm.settings.preselectedUser != ""
                                 onToggled: {
                                     if (checked) {
-                                        kcm.settings.preselectedUser = customPreselectedUserComboBox.currentText
+                                        kcm.settings.preselectedUser = customPreselectedUserComboBox.indexOfValue(kcm.currentUser) !== -1
+                                            ? kcm.currentUser
+                                            : customPreselectedUserComboBox.valueAt(0)
                                     }
                                 }
                                 KCM.SettingHighlighter {
@@ -414,9 +418,7 @@ KCM.SimpleKCM {
                                 model: kcm.userModel
                                 textRole: "display"
                                 valueRole: "name"
-                                editable: true
-                                onActivated: kcm.settings.preselectedUser = currentText
-                                onEditTextChanged: kcm.settings.preselectedUser = editText;
+                                onActivated: kcm.settings.preselectedUser = currentValue
 
                                 Component.onCompleted: updateSelectedUser()
                                 Connections {
@@ -425,11 +427,7 @@ KCM.SimpleKCM {
                                 }
 
                                 function updateSelectedUser() {
-                                    const index = find(kcm.settings.preselectedUser);
-                                    if (index != -1) {
-                                        currentIndex = index;
-                                    }
-                                    editText = kcm.settings.preselectedUser;
+                                    currentIndex = indexOfValue(kcm.settings.preselectedUser);
                                 }
 
                                 KCM.SettingStateBinding {
@@ -446,7 +444,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Group 2: Default Session

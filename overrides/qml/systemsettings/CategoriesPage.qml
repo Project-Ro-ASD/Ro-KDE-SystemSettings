@@ -11,16 +11,38 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.systemsettings
 import org.kde.systemsettings.nav 1.0
+import "." as RoSidebar
 
 Kirigami.ScrollablePage {
     id: mainColumn
     readonly property bool searchMode: searchField.text.length > 0
+    property int categoryActivationSerial: 0
+
+    Connections {
+        target: systemsettings
+        function onActiveCategoryRowChanged() {
+            mainColumn.categoryActivationSerial += 1;
+        }
+    }
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
 
+    SystemPalette {
+        id: sidebarPalette
+        colorGroup: SystemPalette.Active
+    }
+
+    background: Rectangle {
+        color: sidebarPalette.window
+    }
+
     header: Kirigami.AbstractApplicationHeader {
         id: pageHeader
+
+        background: Rectangle {
+            color: sidebarPalette.window
+        }
 
         height: Math.round((sizeHelper.implicitHeight + Kirigami.Units.smallSpacing * 2) * systemsettings.devicePixelRatio) / systemsettings.devicePixelRatio
 
@@ -44,13 +66,13 @@ Kirigami.ScrollablePage {
             NavButton {
                 symbol: "<"
                 enabled: false
-                tooltip: i18n("Geri")
+                tooltip: i18nc("@action:button go back", "Back")
             }
 
             NavButton {
                 symbol: ">"
                 enabled: SettingsNav.maxReachedLevel > 0
-                tooltip: i18n("İleri")
+                tooltip: i18nc("keyboard label", "Forward")
                 onClicked: {
                     SettingsNav.goForward();
                 }
@@ -78,8 +100,9 @@ Kirigami.ScrollablePage {
                 }
             }
 
-            HamburgerMenuButton {
+            RoSidebar.HamburgerMenuButton {
                 id: hamburgerMenuButton
+                palette.buttonText: sidebarPalette.buttonText
 
                 KeyNavigation.left: searchField
                 KeyNavigation.down: categoryView
@@ -150,7 +173,9 @@ Kirigami.ScrollablePage {
             }
         }
 
-        delegate: CategoryItem {
+        delegate: RoSidebar.CategoryItem {
+            foregroundColor: sidebarPalette.text
+            selectionForegroundColor: sidebarPalette.highlightedText
             id: delegate
 
             required property int index
@@ -180,10 +205,14 @@ Kirigami.ScrollablePage {
 
             onClicked: {
                 if (!enabled) { return; }
-                if (isKCM || mainColumn.searchMode || systemsettings.activeCategoryRow !== index) {
-                    systemsettings.loadModule(categoryView.model.index(index, 0));
-                }
-                if (!mainColumn.searchMode && (showArrow || isCategory)) {
+                const activationBefore = mainColumn.categoryActivationSerial;
+                systemsettings.loadModule(categoryView.model.index(index, 0));
+                // loadModule() may return after native unsaved-changes Cancel.
+                // A startup subcategory row can equal another top-level row;
+                // only a new native activation confirms this selection.
+                if (!mainColumn.searchMode && (showArrow || isCategory)
+                    && mainColumn.categoryActivationSerial !== activationBefore
+                    && systemsettings.activeCategoryRow === index) {
                     SettingsNav.level1Title = model.display;
                     SettingsNav.activeCategoryIndex = index;
                     SettingsNav.maxReachedLevel = 1;

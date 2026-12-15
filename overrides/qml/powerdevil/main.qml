@@ -63,9 +63,9 @@ KCM.AbstractKCM {
             property bool allowAutoSwitchProfile: true
 
             readonly property var profileInfo: ({
-                "AC": { label: i18n("Fişe Takılıyken"), icon: "battery-full-charging"},
-                "Battery": {label: i18n("Pille Çalışırken"), icon: "battery-good"},
-                "LowBattery": {label: i18n("Düşük Pille Çalışırken"), icon: "battery-low"},
+                "AC": { label: i18n("On AC Power"), icon: "battery-full-charging"},
+                "Battery": {label: i18n("On Battery"), icon: "battery-good"},
+                "LowBattery": {label: i18n("On Low Battery"), icon: "battery-low"},
             })
 
             function setProfileAndStopAutoSwitch(profile) {
@@ -85,9 +85,9 @@ KCM.AbstractKCM {
 
             Repeater {
                 model: [
-                    { id: "AC", label: i18n("Fişe Takılıyken"), icon: "battery-full-charging" },
-                    { id: "Battery", label: i18n("Pille Çalışırken"), icon: "battery-good" },
-                    { id: "LowBattery", label: i18n("Düşük Pille Çalışırken"), icon: "battery-low" }
+                    { id: "AC", label: i18n("On AC Power"), icon: "battery-full-charging" },
+                    { id: "Battery", label: i18n("On Battery"), icon: "battery-good" },
+                    { id: "LowBattery", label: i18n("On Low Battery"), icon: "battery-low" }
                 ]
                 QQC2.Button {
                     id: tabBtn

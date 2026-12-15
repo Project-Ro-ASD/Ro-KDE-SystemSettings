@@ -2,46 +2,69 @@
 
 ## Purpose
 
-Ro-KDE-SystemSettings is the Ro-ASD downstream customization layer for KDE Plasma System Settings.
-It is not a replacement settings application and it does not own general desktop theming.
+Ro-KDE-SystemSettings delivers the Ro look of KDE Plasma System Settings —
+the Ro shell (sidebar, category cards, navigation) and the redesigned KCM
+pages written by the Ro team — plus the Ro settings page. It does this
+without forking System Settings and without interposing on it.
 
-## Ownership boundaries
+## Components
 
-This repository may own:
+| Part | Where | What |
+| --- | --- | --- |
+| Ro skin hook | `hook/roskin.{h,cpp}`, `patches/systemsettings/0001-ro-skin-hook.patch` | Compiled into Ro-ASD's rebuild of Fedora's `plasma-systemsettings`. The upstream patch only calls the hook (≈13 lines in `main.cpp`, `SidebarMode.cpp`, `SettingsBase.cpp`, `app/CMakeLists.txt`). Provides `ro-systemsettings-skin-hook = N`. |
+| Ro screens | `overrides/` | The Ro team's QML for the shell, 15 KCMs, Kirigami forms and controls, plus categories, Turkish catalogs and a Qt Widgets style sheet. `overrides/qml/overrides.qrc` maps every Ro file to the upstream resource path it replaces. |
+| Skin manifest | `scripts/generate-skin.py`, `overrides/skin-groups.json` | Built into `/usr/share/ro-kde-systemsettings/skin/manifest.json`: groups of overrides with the upstream versions they were validated against. |
+| Ro page | `kcm/` | `kcm_ro_settings` and the Ro category: an ordinary KCM. |
+| Packaging | `packaging/fedora/` | `plasma-systemsettings` (Fedora name, `.roasdN` release) and `ro-kde-systemsettings`. |
 
-- System Settings specific patches
-- System Settings category, page, label and description changes
-- System Settings specific icons or illustrations when they are not general theme assets
-- QML/UI adaptations that belong specifically to System Settings
-- Fedora packaging required to ship those downstream changes
+## How the screens are loaded
 
-This repository must not become the source of truth for:
+System Settings creates one `QQmlEngine` (`SidebarMode.cpp`) for its shell and
+passes it to every KCM it loads (`ModuleView` → `KCModuleLoader`). KCM pages
+come from `qrc:/kcm/<plugin>/main.qml`, the shell from
+`qrc:/qt/qml/org/kde/systemsettings/`.
 
-- global Plasma themes, icon themes, wallpapers or cursors: Ro-Theme
-- distribution identity and generic branding contracts: ro-asd-branding
-- generic desktop/system defaults: ro-asd-defaults
-- unrelated KDE application patches
+The hook installs a `QQmlAbstractUrlInterceptor` (public Qt API) on that
+engine. When a qrc URL in an overridden directory is requested, the directory
+is mirrored once per process into a private temporary directory: the stock
+files are copied from the running KDE build, the Ro files are placed on top,
+and the engine loads from the mirror. Unchanged sibling files therefore always
+match the installed upstream version. `qmldir` files are never redirected, so
+module and plugin registration stay stock. Ro-only QML modules
+(`org.kde.systemsettings.nav`) are added with `QQmlEngine::addImportPath`.
+Ro catalogs are bound with `KLocalizedString::addDomainLocaleDir`, Ro category
+files are searched before the stock ones.
 
-## Downstream model
+## Safety rules
 
-Prefer the smallest possible downstream delta.
+- **Version guard.** Each group records the Plasma / KF / Qt `major.minor` it
+  was validated against. At start the hook compares them with the running
+  versions; a mismatching group stays inactive and the stock KDE screen is
+  shown. A group whose dependency (`needs`) is inactive is inactive too. A
+  half-broken Ro screen must never appear.
+- **Fallback.** No manifest, an invalid manifest, a missing file or a module
+  that cannot be mirrored → stock System Settings. `RO_SYSTEMSETTINGS_SKIN=0`
+  disables the skin for support and comparison.
+- **Scope.** Only System Settings' own engine is affected. `kcmshell6` and
+  other applications keep stock KDE screens.
+- **Forbidden.** `LD_PRELOAD`, symbol interposition, library constructors,
+  `QResource` shadowing, launcher wrappers and files owned by other Fedora
+  packages. `tests/test-contract.py` enforces this and caps the upstream patch
+  size.
 
-1. Use configuration or metadata overrides when possible.
-2. Use asset overrides when the upstream contract allows them.
-3. Use patches only when an override cannot express the required change.
-4. Keep each patch scoped to one upstream project and one reason.
-5. Never vendor a complete KDE source tree into this repository.
+## Why not the earlier approaches
 
-## Repository layers
+- *0.1.x preload library*: shadowed resources by loading before the
+  executable (only possible with `LD_PRELOAD`) and hooked mangled Qt symbols;
+  fragile on every Qt/KDE update and never shipped in an active form.
+- *Fork of systemsettings*: every Plasma release would need a full rebase.
+- *KCM-only (0.2.0 draft)*: dropped the Ro team's screens.
 
-- `patches/`: source patches grouped by upstream KDE project
-- `overrides/`: metadata, translations and QML/runtime overrides
-- `assets/`: System Settings specific visual assets
-- `packaging/`: Fedora/RPM integration
-- `scripts/`: validation and maintenance helpers
-- `tests/`: smoke and contract tests
-- `docs/`: architecture and upstream mapping
+## Updates
 
-## Compatibility
-
-Every downstream change should record the upstream project and compatible version or commit range before it is considered release-ready.
+Ro-ASD repositories have priority over Fedora, so Fedora's
+`plasma-systemsettings` updates reach users only through our rebuild. A new
+Plasma, KF or Qt version is never picked up silently: the Fedora watch opens an
+issue, a maintainer rebases the patch, checks every Ro screen against the new
+upstream and only then raises the `validated` versions. Until then the version
+guard shows stock screens. See `docs/SKIN-MAINTENANCE.md`.

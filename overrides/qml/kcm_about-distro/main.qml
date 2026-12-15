@@ -29,6 +29,26 @@ KCMUtils.SimpleKCM {
         desktopFileName: "org.kde.kinfocenter"
     }
 
+    Component {
+        id: unhideDialog
+        Kirigami.PromptDialog {
+            // NB: should we ever have other entries that need this dialog then this needs refactoring on the Entry side.
+            //  Do NOT simply add if else logic here!
+            title: i18nc("@title", "Serial Number")
+            flatFooterButtons: true
+            standardButtons: Kirigami.Dialog.NoButton
+            customFooterActions: [
+                Kirigami.Action {
+                    text: i18nc("@action:button", "Copy")
+                    icon.name: "edit-copy-symbolic"
+                    onTriggered: source => kcm.storeInClipboard(subtitle)
+                    shortcut: StandardKey.Copy
+                }
+            ]
+            onClosed: destroy();
+        }
+    }
+
     QQC2.ScrollView {
         id: scrollView
         anchors.fill: parent
@@ -86,7 +106,7 @@ KCMUtils.SimpleKCM {
                             implicitHeight: 16
                         }
                         QQC2.Label {
-                            text: i18nc("@title:tab", "Donanım Raporu")
+                            text: i18nc("@title:tab", "Hardware Report")
                             font.weight: Font.Normal
                         }
                     }
@@ -186,6 +206,16 @@ KCMUtils.SimpleKCM {
                     color: Kirigami.Theme.disabledTextColor
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.95
                 }
+
+                QQC2.Label {
+                    Layout.alignment: Qt.AlignHCenter
+                    visible: kcm.distroUrl.length > 0
+                    text: "<a href='%1'>%1</a>".arg(kcm.distroUrl)
+                    textFormat: Text.RichText
+                    onLinkActivated: link => Qt.openUrlExternally(link)
+
+                    HoverHandler { cursorShape: Qt.PointingHandCursor }
+                }
             }
 
             // ==========================================
@@ -198,7 +228,7 @@ KCMUtils.SimpleKCM {
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18nc("@title:group", "Yazılım Bilgileri")
+                    text: i18nc("@title:group", "Software Information")
                     leftPadding: 4
                 }
 
@@ -206,7 +236,9 @@ KCMUtils.SimpleKCM {
                     Layout.fillWidth: true
                     implicitHeight: softwareCol.implicitHeight + Kirigami.Units.largeSpacing
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
 
@@ -249,10 +281,39 @@ KCMUtils.SimpleKCM {
                                         }
 
                                         Kirigami.SelectableLabel {
+                                            id: valueLabel
+                                            visible: !entry || !entry.isHidden()
                                             text: entry ? entry.localizedValue() : ""
                                             Layout.fillWidth: true
                                             horizontalAlignment: Text.AlignRight
                                             color: Kirigami.Theme.disabledTextColor
+                                            Keys.onShortcutOverride: event => {
+                                                event.accepted = (valueLabel.contentItem.activeFocus && valueLabel.selectedText && event.matches(StandardKey.Copy));
+                                            }
+                                            Keys.onPressed: event => {
+                                                if (event.matches(StandardKey.Copy)) {
+                                                    valueLabel.copy();
+                                                    event.accepted = true;
+                                                }
+                                            }
+                                        }
+
+                                        Item {
+                                            visible: !!entry && entry.isHidden()
+                                            Layout.fillWidth: true
+                                        }
+
+                                        QQC2.Button {
+                                            visible: !!entry && entry.isHidden()
+                                            property var dialog: null
+                                            icon.name: "view-visible-symbolic"
+                                            text: i18nc("@action:button show a hidden entry in an overlay", "Show")
+                                            onClicked: {
+                                                if (!dialog) {
+                                                    dialog = unhideDialog.createObject(root, { subtitle: entry.localizedValue() });
+                                                }
+                                                dialog.open();
+                                            }
                                         }
 
                                         Kirigami.Badge {
@@ -294,7 +355,7 @@ KCMUtils.SimpleKCM {
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18nc("@title:group", "Donanım Özellikleri")
+                    text: i18nc("@title:group", "Hardware Information")
                     leftPadding: 4
                 }
 
@@ -302,7 +363,9 @@ KCMUtils.SimpleKCM {
                     Layout.fillWidth: true
                     implicitHeight: hardwareCol.implicitHeight + Kirigami.Units.largeSpacing
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
 
@@ -345,10 +408,39 @@ KCMUtils.SimpleKCM {
                                         }
 
                                         Kirigami.SelectableLabel {
+                                            id: hValueLabel
+                                            visible: !entry || !entry.isHidden()
                                             text: entry ? entry.localizedValue() : ""
                                             Layout.fillWidth: true
                                             horizontalAlignment: Text.AlignRight
                                             color: Kirigami.Theme.disabledTextColor
+                                            Keys.onShortcutOverride: event => {
+                                                event.accepted = (hValueLabel.contentItem.activeFocus && hValueLabel.selectedText && event.matches(StandardKey.Copy));
+                                            }
+                                            Keys.onPressed: event => {
+                                                if (event.matches(StandardKey.Copy)) {
+                                                    hValueLabel.copy();
+                                                    event.accepted = true;
+                                                }
+                                            }
+                                        }
+
+                                        Item {
+                                            visible: !!entry && entry.isHidden()
+                                            Layout.fillWidth: true
+                                        }
+
+                                        QQC2.Button {
+                                            visible: !!entry && entry.isHidden()
+                                            property var dialog: null
+                                            icon.name: "view-visible-symbolic"
+                                            text: i18nc("@action:button show a hidden entry in an overlay", "Show")
+                                            onClicked: {
+                                                if (!dialog) {
+                                                    dialog = unhideDialog.createObject(root, { subtitle: entry.localizedValue() });
+                                                }
+                                                dialog.open();
+                                            }
                                         }
 
                                         Kirigami.Badge {

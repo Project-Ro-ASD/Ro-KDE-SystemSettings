@@ -132,8 +132,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: dndCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -176,7 +178,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                     visible: Qt.platform.pluginName.includes("wayland")
                 }
 
@@ -210,7 +212,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 3: When fullscreen app focused
@@ -242,7 +244,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 4: Shortcut toggle
@@ -282,8 +284,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: visCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -331,7 +335,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Low priority notifications popup
@@ -363,7 +367,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 3: Low priority notifications in history
@@ -408,8 +412,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: popCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -455,24 +461,24 @@ KCM.SimpleKCM {
                                 implicitWidth: 20
                                 implicitHeight: 20
                                 radius: 10
-                                color: positionCloseToWidget.checked ? "#007aff" : "#ffffff"
-                                border.color: positionCloseToWidget.checked ? "#007aff" : (positionCloseToWidget.hovered ? "#007aff" : "#cbd5e1")
+                                color: positionCloseToWidget.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                                border.color: positionCloseToWidget.checked ? Kirigami.Theme.highlightColor : (positionCloseToWidget.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                                 border.width: positionCloseToWidget.checked ? 0 : 1.5
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
-                                Behavior on border.color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                                 Rectangle {
                                     anchors.centerIn: parent
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: "#ffffff"
+                                    color: Kirigami.Theme.highlightedTextColor
                                     opacity: positionCloseToWidget.checked ? 1.0 : 0.0
                                     scale: positionCloseToWidget.checked ? 1.0 : 0.3
 
-                                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                                 }
                             }
 
@@ -493,24 +499,24 @@ KCM.SimpleKCM {
                                 implicitWidth: 20
                                 implicitHeight: 20
                                 radius: 10
-                                color: positionCustomPosition.checked ? "#007aff" : "#ffffff"
-                                border.color: positionCustomPosition.checked ? "#007aff" : (positionCustomPosition.hovered ? "#007aff" : "#cbd5e1")
+                                color: positionCustomPosition.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                                border.color: positionCustomPosition.checked ? Kirigami.Theme.highlightColor : (positionCustomPosition.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                                 border.width: positionCustomPosition.checked ? 0 : 1.5
 
-                                Behavior on color { ColorAnimation { duration: 150 } }
-                                Behavior on border.color { ColorAnimation { duration: 150 } }
+                                Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                                Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                                 Rectangle {
                                     anchors.centerIn: parent
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: "#ffffff"
+                                    color: Kirigami.Theme.highlightedTextColor
                                     opacity: positionCustomPosition.checked ? 1.0 : 0.0
                                     scale: positionCustomPosition.checked ? 1.0 : 0.3
 
-                                    Behavior on opacity { NumberAnimation { duration: 150 } }
-                                    Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                                    Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                                    Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                                 }
                             }
 
@@ -526,7 +532,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Hide after timeout
@@ -569,7 +575,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 3: Timeout indicator
@@ -614,8 +620,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: feedCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -658,7 +666,39 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+                }
+
+                // Row 1b: Keep job popup open during progress
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.mediumSpacing
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 2
+                        QtControls.Label {
+                            text: i18nc("Keep application job popup open for entire duration of job", "Keep popup open during progress")
+                            font.weight: Font.DemiBold
+                        }
+                    }
+
+                    QtControls.Switch {
+                        checked: kcm.jobSettings.permanentPopups
+                        onClicked: kcm.jobSettings.permanentPopups = checked
+
+                        KCM.SettingStateBinding {
+                            configObject: kcm.jobSettings
+                            settingName: "PermanentPopups"
+                            extraEnabledConditions: applicationJobsEnabledCheck.checked
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Notification badges in task manager

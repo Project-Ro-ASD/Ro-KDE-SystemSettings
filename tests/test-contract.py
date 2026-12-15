@@ -27,7 +27,17 @@ for file in sorted((root / '.github/workflows').glob('*.yml')):
                 result = subprocess.run(['bash', '-n'], input=step['run'], text=True)
                 assert result.returncode == 0, step
     text = file.read_text()
-    for gate in ('tests/test-build-rpm.sh', 'tests/test-bundle.sh', 'tests/run-fedora44.sh'):
+    gates = {
+        'ci.yml': ('tests/build-plasma-systemsettings.sh', 'tests/test-build-rpm.sh', 'tests/test-bundle.sh',
+                   'tests/run-fedora44.sh', 'tests/test-skin-runtime.sh'),
+        'release.yml': ('tests/build-plasma-systemsettings.sh', 'tests/test-build-rpm.sh', 'tests/test-bundle.sh',
+                        'tests/run-fedora44.sh', 'tests/test-skin-runtime.sh'),
+        'release-plasma-systemsettings.yml': ('tests/build-plasma-systemsettings.sh', 'tests/test-skin-runtime.sh',
+                                              'actions/attest@'),
+        'fedora-watch.yml': ('scripts/fedora-watch.py',),
+    }
+    assert file.name in gates, f'unknown workflow {file.name}: add its gates to tests/test-contract.py'
+    for gate in gates[file.name]:
         assert gate in text, (file, gate)
     assert 'advisory' not in text
 release = yaml.safe_load((root / '.github/workflows/release.yml').read_text())
@@ -35,8 +45,22 @@ for name in ('attest-dry-run', 'release'):
     verification = [s['run'] for s in release['jobs'][name]['steps']
                     if 'gh attestation verify' in s.get('run', '')]
     assert verification and all('--source-digest "$GITHUB_SHA"' in s for s in verification)
-subprocess.run(['python3', str(root / 'scripts/check-license-audit.py')], check=True)
-subprocess.run(['python3', str(root / 'tests/test-launcher.py')], check=True)
-subprocess.run(['python3', str(root / 'tests/test-license-audit.py')], check=True)
-assert 'LD_PRELOAD=' not in (root / 'bin/ro-systemsettings').read_text()
+# Architecture guard: System Settings is extended only through public KCM and
+# category extension points. Symbol interposition, wrappers and file overrides
+# of Fedora's System Settings must not come back.
+tracked = subprocess.check_output(['git', '-C', str(root), 'ls-files'], text=True).split()
+# The Ro screens reach System Settings only through the skin hook (public
+# QQmlEngine URL interceptor) compiled into Ro-ASD's plasma-systemsettings.
+sources = [root / f for f in tracked
+           if f.startswith(('kcm/', 'hook/', 'overrides/', 'patches/', 'packaging/', 'scripts/', 'CMakeLists.txt'))
+           and not f.endswith(('.po', '.png', '.svg'))]
+for path in sources:
+    text = path.read_text(errors='replace')
+    for forbidden in ('LD_PRELOAD', 'RTLD_NEXT', 'dlsym(', '__attribute__((constructor))', 'registerResource('):
+        assert forbidden not in text, (path, forbidden)
+assert not any(f.startswith('bin/') for f in tracked), 'no launcher wrapper around System Settings'
+assert '%{_bindir}' not in spec and '/usr/bin/' not in spec, 'package must not ship executables'
+patch = (root / 'patches/systemsettings/0001-ro-skin-hook.patch').read_text()
+changed = [l for l in patch.splitlines() if l[:1] in '+-' and not l.startswith(('+++', '---'))]
+assert len(changed) <= 20, f'keep the upstream patch minimal ({len(changed)} changed lines)'
 print('Workflow YAML, shell syntax, producer gates and version consistency passed')

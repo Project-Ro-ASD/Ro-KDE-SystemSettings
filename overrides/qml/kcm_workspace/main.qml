@@ -26,24 +26,24 @@ KCM.SimpleKCM {
             implicitWidth: 20
             implicitHeight: 20
             radius: 10
-            color: radioCtrl.checked ? "#007aff" : "#ffffff"
-            border.color: radioCtrl.checked ? "#007aff" : (radioCtrl.hovered ? "#007aff" : "#cbd5e1")
+            color: radioCtrl.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+            border.color: radioCtrl.checked ? Kirigami.Theme.highlightColor : (radioCtrl.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
             border.width: radioCtrl.checked ? 0 : 1.5
 
-            Behavior on color { ColorAnimation { duration: 150 } }
-            Behavior on border.color { ColorAnimation { duration: 150 } }
+            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
             Rectangle {
                 anchors.centerIn: parent
                 width: 8
                 height: 8
                 radius: 4
-                color: "#ffffff"
+                color: Kirigami.Theme.highlightedTextColor
                 opacity: radioCtrl.checked ? 1.0 : 0.0
                 scale: radioCtrl.checked ? 1.0 : 0.3
 
-                Behavior on opacity { NumberAnimation { duration: 150 } }
-                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
             }
         }
     }
@@ -93,8 +93,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: plasmaCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -144,7 +146,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: OSD popups
@@ -196,8 +198,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: scrollCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -246,7 +250,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Click track by page
@@ -284,7 +288,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 3: Smooth scrolling
@@ -334,8 +338,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: clickCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -385,7 +391,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Click opens
@@ -423,7 +429,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                     visible: KWindowSystem.isPlatformWayland
                 }
 
@@ -462,7 +468,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 4: Double click interval
@@ -560,8 +566,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: dndCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -602,13 +610,18 @@ KCM.SimpleKCM {
                         checked: kcm.globalsSettings.dndBehavior === WorkspaceOptionsGlobalsSettings.AlwaysAsk
                         onToggled: kcm.globalsSettings.dndBehavior = WorkspaceOptionsGlobalsSettings.AlwaysAsk
                         QQC2.ButtonGroup.group: dndBehaviorGroup
+
+                        KCM.SettingStateBinding {
+                            configObject: kcm.globalsSettings
+                            settingName: "dndBehavior"
+                        }
                     }
                 }
 
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Move if same device
@@ -636,6 +649,11 @@ KCM.SimpleKCM {
                         checked: kcm.globalsSettings.dndBehavior === WorkspaceOptionsGlobalsSettings.MoveIfSameDevice
                         onToggled: kcm.globalsSettings.dndBehavior = WorkspaceOptionsGlobalsSettings.MoveIfSameDevice
                         QQC2.ButtonGroup.group: dndBehaviorGroup
+
+                        KCM.SettingStateBinding {
+                            configObject: kcm.globalsSettings
+                            settingName: "dndBehavior"
+                        }
                     }
                 }
             }
@@ -655,8 +673,10 @@ KCM.SimpleKCM {
         Rectangle {
             Layout.fillWidth: true
             radius: 12
-            color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.08)
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
             border.width: 1
             implicitHeight: touchCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -705,7 +725,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 }
 
                 // Row 2: Always enabled
@@ -737,7 +757,7 @@ KCM.SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Qt.rgba(0, 0, 0, 0.06)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                     visible: KWindowSystem.isPlatformWayland
                 }
 

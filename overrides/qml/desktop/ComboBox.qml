@@ -3,6 +3,7 @@
 */
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Templates as T
 import QtQuick.Controls.impl as QQC2Impl
 import org.kde.kirigami as Kirigami
@@ -35,6 +36,8 @@ T.ComboBox {
     delegate: Desktop.MenuItem {
         required property var model
         required property int index
+        // KF 6.33: the popup is a ListView; KCM delegates rely on ListView.view.
+        width: ListView.view ? ListView.view.width : implicitWidth
         text: model[controlRoot.textRole]
         highlighted: controlRoot.highlightedIndex === index
     }
@@ -58,7 +61,6 @@ T.ComboBox {
         font: controlRoot.font
         color: controlRoot.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
         verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
 
         enabled: controlRoot.editable
         autoScroll: controlRoot.editable
@@ -76,34 +78,60 @@ T.ComboBox {
         radius: height / 2
 
         color: {
-            if (!controlRoot.enabled) return Qt.rgba(0, 0, 0, 0.04);
-            if (controlRoot.down || controlRoot.popup.visible) return "#f1f5f9";
-            if (controlRoot.hovered) return "#f8fafc";
-            return "#ffffff";
+            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04);
+            if (controlRoot.down || controlRoot.popup.visible) return Kirigami.Theme.alternateBackgroundColor;
+            if (controlRoot.hovered) return Kirigami.Theme.alternateBackgroundColor;
+            return Kirigami.Theme.backgroundColor;
         }
 
         border.color: {
-            if (!controlRoot.enabled) return Qt.rgba(0, 0, 0, 0.08);
+            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08);
             if (controlRoot.visualFocus || controlRoot.activeFocus || controlRoot.popup.visible) {
                 return Kirigami.Theme.highlightColor;
             }
             if (controlRoot.hovered) {
-                return Qt.rgba(0, 0, 0, 0.28);
+                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.28);
             }
-            return Qt.rgba(0, 0, 0, 0.16);
+            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16);
         }
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus || controlRoot.popup.visible) ? 2 : 1
 
-        Behavior on color { ColorAnimation { duration: 120 } }
-        Behavior on border.color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 
     popup: Desktop.Menu {
+        id: popupMenu
+
+        // Ported to the KF 6.33 popup (ListView content, qqc2-desktop-style 146051a,
+        // db47c03); Ro geometry kept.
+        focus: false // ComboBox handles keyboard navigation itself
         y: controlRoot.height + 4
-        implicitWidth: Math.max(controlRoot.width, 160)
-        Repeater {
-            id: repeater
-            model: controlRoot.delegateModel
+        // Never narrower than the combo box, but wide enough for the widest entry
+        // (qqc2-desktop-style b01e832/d43f5b5 intent, using the KF 6.33 Menu content width).
+        implicitWidth: Math.max(controlRoot.width, 160,
+                                popupMenu.contentItem.implicitWidth + popupMenu.leftPadding + popupMenu.rightPadding)
+        height: Math.min(implicitHeight, controlRoot.Window.height - topMargin - bottomMargin)
+
+        Binding {
+            target: popupMenu.contentItem
+            property: "model"
+            value: popupMenu.visible ? controlRoot.delegateModel : null
+        }
+
+        Binding {
+            target: popupMenu.contentItem
+            property: "currentIndex"
+            value: controlRoot.highlightedIndex
+        }
+
+        Connections {
+            target: controlRoot
+            function onHighlightedIndexChanged(): void {
+                if (popupMenu.visible) {
+                    popupMenu.contentItem.positionViewAtIndex(controlRoot.highlightedIndex, ListView.Contain);
+                }
+            }
         }
     }
 }

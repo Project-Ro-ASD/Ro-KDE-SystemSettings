@@ -46,6 +46,7 @@ FT.FormEntry {
         onClicked: {
             if (!root.clickEnabled) return;
             const buddy = root.contentItem?.KirigamiLayouts.FormData.buddyFor;
+            buddy?.forceActiveFocus(Qt.ShortcutFocusReason);
             if (buddy instanceof T.AbstractButton) {
                 buddy.animateClick();
             } else if (buddy instanceof T.ComboBox) {
@@ -62,23 +63,28 @@ FT.FormEntry {
         opacity: root.clickEnabled && mouseArea.containsMouse ? (mouseArea.pressed ? 0.08 : 0.04) : 0
         radius: 8
         Behavior on opacity {
-            NumberAnimation { duration: 150 }
+            NumberAnimation { duration: Platform.Units.shortDuration }
         }
     }
 
     // Ana İçerik Satırı (Deepin 23 Satır Düzeni)
-    RowLayout {
+    // fullWidth (KF 6.33, c56114ea): başlık üstte, kontrol altta tam genişlikte.
+    GridLayout {
         id: mainRow
         anchors {
             fill: parent
             leftMargin: Platform.Units.largeSpacing
             rightMargin: Platform.Units.largeSpacing
         }
-        spacing: Platform.Units.largeSpacing
+        columnSpacing: Platform.Units.largeSpacing
+        rowSpacing: Platform.Units.smallSpacing
+        columns: root.fullWidth ? 3 : 4
 
         // Öncü Öğeler (Simge vb.)
         RowLayout {
             id: leadingItemsRow
+            Layout.row: 0
+            Layout.column: 0
             visible: children.length > 0
             spacing: Platform.Units.smallSpacing
             children: root.leadingItems
@@ -86,6 +92,8 @@ FT.FormEntry {
 
         // Sol Kolon: Başlık ve Açıklama Metni
         ColumnLayout {
+            Layout.row: 0
+            Layout.column: 1
             Layout.fillWidth: true
             spacing: 2
 
@@ -105,6 +113,8 @@ FT.FormEntry {
                 }
                 visible: text.length > 0
                 wrapMode: Text.WordWrap
+                Accessible.name: text
+                Accessible.labelFor: root.contentItem
             }
 
             QQC.Label {
@@ -121,8 +131,12 @@ FT.FormEntry {
         // Sağ Kolon: Kontrol Bileşeni (Açılır kutu, kaydırıcı, anahtar/switch)
         QQC.Control {
             id: contentItemWrapper
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-            Layout.preferredWidth: contentItem ? Math.min(contentItem.implicitWidth, root.width * 0.5) : 0
+            Layout.row: root.fullWidth ? 1 : 0
+            Layout.column: root.fullWidth ? 0 : 2
+            Layout.columnSpan: root.fullWidth ? 3 : 1
+            Layout.fillWidth: root.fullWidth
+            Layout.alignment: root.fullWidth ? Qt.AlignVCenter : (Qt.AlignRight | Qt.AlignVCenter)
+            Layout.preferredWidth: root.fullWidth ? -1 : (contentItem ? Math.min(contentItem.implicitWidth, root.width * 0.5) : 0)
             contentItem: root.contentItem
             visible: contentItem !== null
         }
@@ -130,6 +144,8 @@ FT.FormEntry {
         // Ardıl Öğeler (Bilgi butonu, yardım oku vb.)
         RowLayout {
             id: trailingItemsRow
+            Layout.row: 0
+            Layout.column: root.fullWidth ? 2 : 3
             visible: children.length > 0
             spacing: Platform.Units.smallSpacing
             children: root.trailingItems
@@ -148,6 +164,7 @@ FT.FormEntry {
         height: 1
         color: Platform.Theme.textColor
         opacity: 0.06
-        visible: !root.isLastItem
+        // GridFormGroup (KF 6.33, 2b5d1f52) with several columns shows each entry as its own card
+        visible: !root.isLastItem && !((root.parent?.maximumColumns ?? 0) > 0 && root.parent.columns > 1)
     }
 }

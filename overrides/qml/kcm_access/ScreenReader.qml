@@ -23,8 +23,8 @@ ColumnLayout {
     Kirigami.PlaceholderMessage {
         Layout.fillWidth: true
         icon.name: "preferences-desktop-text-to-speech"
-        text: i18nc("@info Placeholder message title", "Orca Ekran Okuyucusu Kurulu Değil")
-        explanation: i18nc("@info Placeholder message explanation", "Lütfen paket yöneticinizden 'orca' paketini kurun ve bu pencereyi yeniden açın.")
+        text: i18nc("@info Placeholder message title", "The Orca Screen Reader is not installed")
+        explanation: i18nc("@info Placeholder message explanation", "Please install the 'orca' package with your package manager and reopen this window.")
         visible: !screenReaderInstalled
     }
 
@@ -39,8 +39,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: readerCol.implicitHeight + Kirigami.Units.largeSpacing * 2
         visible: screenReaderInstalled
@@ -64,23 +66,23 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Ekran Okuyucusunu Etkinleştir")
+                        text: i18nc("@option:check", "Enable Screen Reader")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ekranda odaklanan metinleri ve öğeleri sesli olarak okur")
+                        text: i18n("Reads focused text and items on the screen aloud")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
                 }
 
                 QQC2.Switch {
-                    checked: kcm.screenReaderSettings.enabled
-                    onToggled: kcm.screenReaderSettings.enabled = checked
+                    // Plasma 6.8: kcm.screenReaderEnabled replaces kcm.screenReaderSettings
+                    checked: kcm.screenReaderEnabled
+                    onToggled: kcm.screenReaderEnabled = checked
 
-                    KCMUtils.SettingStateBinding {
-                        configObject: kcm.screenReaderSettings
-                        settingName: "Enabled"
+                    KCMUtils.SettingHighlighter {
+                        highlight: !kcm.screenReaderIsDefaults
                     }
                 }
             }
@@ -88,34 +90,41 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
-                visible: kcm.screenReaderSettings.enabled
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+                visible: kcm.screenReaderEnabled
             }
 
             // Row 2: Orca Yapılandırmasını Başlat
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.mediumSpacing
-                visible: kcm.screenReaderSettings.enabled
+                visible: kcm.screenReaderEnabled
 
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@action:button", "Orca Ekran Okuyucu Ayarları")
+                        text: i18nc("@action:button", "Orca Screen Reader Settings")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ses sentezleyici, hız, perde ve tuş atamalarını yapılandırın")
+                        text: i18n("Configure the speech synthesizer, rate, pitch and key bindings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
+                    }
+                    QQC2.Label {
+                        // Plasma 6.8: launch feedback from the KCM
+                        Layout.fillWidth: true
+                        visible: text.length > 0
+                        text: kcm.orcaLaunchFeedback
+                        wrapMode: Text.Wrap
+                        font: Kirigami.Theme.smallFont
                     }
                 }
 
                 QQC2.Button {
-                    text: i18nc("@action:button", "Ayarları Başlat…")
+                    text: i18nc("@action:button", "Open Settings…")
                     icon.name: "preferences-desktop-text-to-speech"
-                    enabled: !kcm.screenReaderSettings.isImmutable("Enabled")
                     onClicked: kcm.launchOrcaConfiguration()
                 }
             }

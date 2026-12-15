@@ -36,7 +36,7 @@ SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Yazılım Güncelleme Tercihleri")
+                    text: i18n("Software Update Preferences")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -44,7 +44,9 @@ SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
                     implicitHeight: cardCol1.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -78,12 +80,12 @@ SimpleKCM {
                                     spacing: 2
 
                                     QQC2.Label {
-                                        text: i18n("Güncellemeleri Otomatik Olarak İndir")
+                                        text: i18n("Download Updates Automatically")
                                         font.weight: Font.DemiBold
                                         color: Kirigami.Theme.textColor
                                     }
                                     QQC2.Label {
-                                        text: i18n("Güncellemeler çıktığında arka planda otomatik hazırlanır")
+                                        text: i18n("Updates are prepared in the background as soon as they are available")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                         wrapMode: Text.Wrap
@@ -133,12 +135,12 @@ SimpleKCM {
                                     spacing: 2
 
                                     QQC2.Label {
-                                        text: autoSwitch.checked ? i18n("Güncelleme Denetleme Sıklığı") : i18n("Bildirim Gönderme Sıklığı")
+                                        text: autoSwitch.checked ? i18n("Update Check Frequency") : i18n("Notification Frequency")
                                         font.weight: Font.DemiBold
                                         color: Kirigami.Theme.textColor
                                     }
                                     QQC2.Label {
-                                        text: i18n("Sistemin yeni yazılım sürümlerini kontrol etme aralığı")
+                                        text: i18n("How often the system checks for new software versions")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                         wrapMode: Text.Wrap
@@ -152,13 +154,17 @@ SimpleKCM {
                                     id: freqCombo
                                     implicitWidth: 220
 
+                                    textRole: "text"
+                                    valueRole: "value"
+
                                     readonly property var updatesFrequencyModel: [
-                                        i18nc("@item:inlistbox", "Daily"),
-                                        i18nc("@item:inlistbox", "Weekly"),
-                                        i18nc("@item:inlistbox", "Monthly"),
-                                        i18nc("@item:inlistbox", "Never")
+                                        { text: i18nc("@item:inlistbox", "Daily"),   value: 60 * 60 * 24 },
+                                        { text: i18nc("@item:inlistbox", "Weekly"),  value: 60 * 60 * 24 * 7 },
+                                        { text: i18nc("@item:inlistbox", "Monthly"), value: 60 * 60 * 24 * 30 },
+                                        { text: i18nc("@item:inlistbox", "Never"),   value: -1 },
                                     ]
 
+                                    // Same as updatesFrequencyModel but without "Never"
                                     readonly property var unattendedUpdatesFrequencyModel: [
                                         updatesFrequencyModel[0],
                                         updatesFrequencyModel[1],
@@ -167,28 +173,21 @@ SimpleKCM {
 
                                     model: autoSwitch.checked ? unattendedUpdatesFrequencyModel : updatesFrequencyModel
 
-                                    readonly property var options: [
-                                        60 * 60 * 24,
-                                        60 * 60 * 24 * 7,
-                                        60 * 60 * 24 * 30,
-                                        -1
-                                    ]
+                                    currentValue: kcm.updatesSettings.requiredNotificationInterval
+                                    onActivated: kcm.updatesSettings.requiredNotificationInterval = currentValue
 
-                                    currentIndex: {
-                                        let index = -1
-                                        for (const i in options) {
-                                            if (options[i] === kcm.updatesSettings.requiredNotificationInterval) {
-                                                index = i
+                                    Connections {
+                                        target: kcm.updatesSettings
+
+                                        function onUseUnattendedUpdatesChanged() {
+                                            if (kcm.updatesSettings.useUnattendedUpdates &&
+                                                kcm.updatesSettings.requiredNotificationInterval === freqCombo.updatesFrequencyModel[3].value) {
+                                                kcm.updatesSettings.requiredNotificationInterval = freqCombo.updatesFrequencyModel[0].value
                                             }
                                         }
-                                        return index
-                                    }
-                                    onActivated: index => {
-                                        kcm.updatesSettings.requiredNotificationInterval = options[index]
                                     }
 
-                                    SettingStateProxy {
-                                        id: settingState
+                                    SettingStateBinding {
                                         configObject: kcm.updatesSettings
                                         settingName: "requiredNotificationInterval"
                                     }
@@ -209,7 +208,7 @@ SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Sistem Güncellemelerini Uygula")
+                    text: i18n("Apply system updates:")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -217,7 +216,9 @@ SimpleKCM {
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
+                    Kirigami.Theme.inherit: false
+                    Kirigami.Theme.colorSet: Kirigami.Theme.View
+                    color: Kirigami.Theme.backgroundColor
                     border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                     border.width: 1
                     implicitHeight: cardCol2.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -250,12 +251,12 @@ SimpleKCM {
                                     spacing: 2
 
                                     QQC2.Label {
-                                        text: i18n("Yeniden Başlatırken Uygula (Çevrimdışı)")
+                                        text: i18n("Apply on Restart (Offline)")
                                         font.weight: Font.DemiBold
                                         color: Kirigami.Theme.textColor
                                     }
                                     QQC2.Label {
-                                        text: i18n("Sistem kararlılığını en üst düzeye çıkarmak için önerilir")
+                                        text: i18n("Recommended for the most stable system")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                         wrapMode: Text.Wrap

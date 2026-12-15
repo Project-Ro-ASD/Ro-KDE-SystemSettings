@@ -16,7 +16,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Renk Körlüğü Düzeltmesi")
+        text: i18nc("@title Category name in sidebar", "Color Blindness Correction")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -24,8 +24,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: colorCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -48,11 +50,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Renk Körlüğü Filtresini Etkinleştir")
+                        text: i18nc("@option:check", "Enable Color Blindness Filter")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ekranda ayırt etmekte zorlandığınız renk tonlarını uyarlar")
+                        text: i18n("Adjusts color tones that are hard for you to tell apart")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -72,7 +74,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
             }
 
@@ -86,11 +88,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:listbox", "Sorun Yaşanan Renkler")
+                        text: i18nc("@label:listbox", "Affected Colors")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Renk algısı bozukluğu türüne uygun filtreyi seçin")
+                        text: i18n("Choose the filter that matches your type of color vision deficiency")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -101,10 +103,10 @@ ColumnLayout {
                     textRole: "text"
                     valueRole: "value"
                     model: [
-                        { value: 0, text: i18nc("@option", "Kırmızı ve mor (Protanopi)") },
-                        { value: 1, text: i18nc("@option", "Yeşil ve mor (Döteranopi)") },
-                        { value: 2, text: i18nc("@option", "Sarı, yeşil ve mor (Tritanopi)") },
-                        { value: 3, text: i18nc("@option", "Tümü (Gri tonlama modu)") },
+                        { value: 0, text: i18nc("@option", "Red & purple (Protanopia)") },
+                        { value: 1, text: i18nc("@option", "Green & purple (Deuteranopia)") },
+                        { value: 2, text: i18nc("@option", "Yellow, green & purple (Tritanopia)") },
+                        { value: 3, text: i18nc("@option", "All (Grayscale)") },
                     ]
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 13
 
@@ -120,7 +122,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
             }
 
@@ -134,11 +136,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label", "Düzeltme Yoğunluğu")
+                        text: i18nc("@label", "Correction Intensity")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Renk dönüşümünün belirginlik seviyesi")
+                        text: i18n("How strongly colors are transformed")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -160,15 +162,15 @@ ColumnLayout {
                         width: intensitySlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, intensitySlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: intensitySlider.enabled ? "#007aff" : "#94a3b8"
+                            color: intensitySlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -178,8 +180,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: intensitySlider.pressed ? "#007aff" : (intensitySlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: intensitySlider.pressed ? Kirigami.Theme.highlightColor : (intensitySlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: intensitySlider.pressed || intensitySlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -187,15 +189,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: intensitySlider.pressed ? 0.25 : (intensitySlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: intensitySlider.pressed ? 1.08 : (intensitySlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
 
                     KCM.SettingStateBinding {
@@ -213,7 +215,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Renk Önizlemesi")
+        text: i18nc("@title:group", "Color Preview")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
@@ -222,8 +224,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: previewCol.implicitHeight + Kirigami.Units.largeSpacing * 2
         visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
@@ -246,10 +250,10 @@ ColumnLayout {
 
                 Repeater {
                     model: [
-                        { name: i18n("Kırmızılar"), colors: ["#ef4444", "#f97316", "#eab308"] },
-                        { name: i18n("Yeşiller"), colors: ["#22c55e", "#10b981", "#14b8a6"] },
-                        { name: i18n("Maviler"), colors: ["#3b82f6", "#06b6d4", "#6366f1"] },
-                        { name: i18n("Morlar"), colors: ["#8b5cf6", "#a855f7", "#ec4899"] },
+                        { name: i18nc("@title:group for color rectangles", "Reds:"), colors: ["#ef4444", "#f97316", "#eab308"] },
+                        { name: i18nc("@title:group for color rectangles", "Greens:"), colors: ["#22c55e", "#10b981", "#14b8a6"] },
+                        { name: i18nc("@title:group for color rectangles", "Blues:"), colors: ["#3b82f6", "#06b6d4", "#6366f1"] },
+                        { name: i18nc("@title:group for color rectangles", "Purples:"), colors: ["#8b5cf6", "#a855f7", "#ec4899"] },
                     ]
 
                     delegate: ColumnLayout {

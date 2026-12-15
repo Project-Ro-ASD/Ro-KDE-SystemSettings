@@ -11,16 +11,30 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.systemsettings
 import org.kde.systemsettings.nav 1.0
+import "." as RoSidebar
 
 Kirigami.ScrollablePage {
     id: subCategoryColumn
-    title: SettingsNav.level1Title !== "" ? SettingsNav.level1Title : (systemsettings.subCategoryModel.title !== "" ? systemsettings.subCategoryModel.title : i18n("Ayarlar"))
+    title: SettingsNav.level1Title !== "" ? SettingsNav.level1Title : (systemsettings.subCategoryModel.title !== "" ? systemsettings.subCategoryModel.title : i18n("Settings"))
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
 
+    SystemPalette {
+        id: sidebarPalette
+        colorGroup: SystemPalette.Active
+    }
+
+    background: Rectangle {
+        color: sidebarPalette.window
+    }
+
     header: Kirigami.AbstractApplicationHeader {
         id: pageHeader
+
+        background: Rectangle {
+            color: sidebarPalette.window
+        }
 
         contentItem: RowLayout {
             id: rowLayout
@@ -37,7 +51,7 @@ Kirigami.ScrollablePage {
                 id: backNavBtn
                 symbol: "<"
                 enabled: true
-                tooltip: i18n("Geri")
+                tooltip: i18nc("@action:button go back", "Back")
                 onClicked: {
                     SettingsNav.goBack();
                 }
@@ -47,7 +61,7 @@ Kirigami.ScrollablePage {
                 id: forwardNavBtn
                 symbol: ">"
                 enabled: SettingsNav.maxReachedLevel > 1
-                tooltip: i18n("İleri")
+                tooltip: i18nc("keyboard label", "Forward")
                 onClicked: {
                     SettingsNav.goForward();
                 }
@@ -55,6 +69,7 @@ Kirigami.ScrollablePage {
 
             QQC2.Label {
                 id: headerTitle
+                color: sidebarPalette.windowText
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: subCategoryColumn.title
@@ -65,8 +80,9 @@ Kirigami.ScrollablePage {
                 textFormat: Text.PlainText
             }
 
-            HamburgerMenuButton {
+            RoSidebar.HamburgerMenuButton {
                 id: hamburgerMenuButton
+                palette.buttonText: sidebarPalette.buttonText
 
                 KeyNavigation.left: forwardNavBtn
                 KeyNavigation.down: subCategoryView
@@ -126,7 +142,9 @@ Kirigami.ScrollablePage {
             }
         }
 
-        delegate: CategoryItem {
+        delegate: RoSidebar.CategoryItem {
+            foregroundColor: sidebarPalette.text
+            selectionForegroundColor: sidebarPalette.highlightedText
             id: delegate
 
             required property int index
@@ -139,12 +157,10 @@ Kirigami.ScrollablePage {
 
             leadingPadding: depth > 2 ? (( depth - 2 ) * Kirigami.Units.iconSizes.smallMedium) + Kirigami.Units.largeSpacing : 0
 
-            // Check if this item has deep sub-pages (like Erişilebilirlik)
-            showArrow: {
-                const name = (model.display || "").toLowerCase();
-                const ic = (model.iconName || "").toLowerCase();
-                return name.indexOf("erişilebilirlik") !== -1 || name.indexOf("accessibility") !== -1 || ic.indexOf("accessibility") !== -1;
-            }
+            // The Accessibility KCM has its own drill-down page. Match it by its
+            // (untranslated) module icon from kcm_access.json instead of the
+            // localized display name; the model exposes no module id role.
+            showArrow: model.isKCM === true && model.iconName === "preferences-desktop-accessibility"
 
             highlighted: ListView.isCurrentItem
 

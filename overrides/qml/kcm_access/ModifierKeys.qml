@@ -19,7 +19,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yapışkan Tuşlar")
+        text: i18nc("@title:group", "Sticky Keys")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -27,8 +27,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: stickyCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -51,11 +53,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Yapışkan Tuşlar")
+                        text: i18nc("@option:check", "Sticky Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ctrl, Alt, Shift tuşlarını basılı tutmak yerine sırayla basarak kullanın")
+                        text: i18n("Use Ctrl, Alt and Shift by pressing them in sequence instead of holding them")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -75,7 +77,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.keyboardSettings.stickyKeys
             }
 
@@ -89,11 +91,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Yapışkan Tuşları Kilitle")
+                        text: i18nc("@option:check", "Lock Sticky Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Bir niteleyici tuşa iki kez art arda basıldığında kilitli kalır")
+                        text: i18n("A modifier key stays locked after it is pressed twice in a row")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -114,7 +116,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.keyboardSettings.stickyKeys
             }
 
@@ -128,11 +130,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "İki Tuşa Aynı Anda Basıldığında Kapat")
+                        text: i18nc("@option:check", "Turn Off When Two Keys Are Pressed Together")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Aynı anda iki tuşa basıldığında yapışkan tuş modunu otomatik sonlandır")
+                        text: i18n("Turn sticky keys off when two keys are pressed at the same time")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -153,7 +155,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.keyboardSettings.stickyKeys
             }
 
@@ -167,11 +169,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Niteleyici Tuşlarda Ses Çal")
+                        text: i18nc("@option:check", "Play Sound for Modifier Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Niteleyici bir tuşa basıldığında, kilitlendiğinde veya bırakıldığında ses çal")
+                        text: i18n("Play a sound when a modifier key is pressed, locked or released")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -196,7 +198,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Kilitleme Tuşları ve Geri Bildirim")
+        text: i18nc("@title:group", "Lock Keys and Feedback")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -204,8 +206,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: lockCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -228,11 +232,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Kilitleme Tuşlarında Ses Çal")
+                        text: i18nc("@option:check", "Play Sound for Lock Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Caps Lock, Num Lock veya Scroll Lock tuşlarına basıldığında sesle uyar")
+                        text: i18n("Play a sound when Caps Lock, Num Lock or Scroll Lock is pressed")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -246,6 +250,59 @@ ColumnLayout {
                         configObject: kcm.keyboardSettings
                         settingName: "ToggleKeysBeep"
                     }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+            }
+
+            // Row 2: Niteleyici veya kilitleme tuşlarında bildirim göster
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.mediumSpacing
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    QQC2.Label {
+                        text: i18nc("@option:check", "Show notification when modifier or locking keys are used")
+                        font.weight: Font.DemiBold
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                }
+
+                QQC2.Switch {
+                    checked: kcm.keyboardSettings.keyboardNotifyModifiers
+                    onToggled: kcm.keyboardSettings.keyboardNotifyModifiers = checked
+
+                    KCMUtils.SettingStateBinding {
+                        configObject: kcm.keyboardSettings
+                        settingName: "KeyboardNotifyModifiers"
+                    }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
+            }
+
+            // Row 3: Bildirimleri yapılandır
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.mediumSpacing
+
+                Item { Layout.fillWidth: true }
+
+                QQC2.Button {
+                    text: i18nc("@action:button", "Configure Notifications…")
+                    icon.name: "preferences-desktop-notification"
+                    onClicked: kcm.configureKNotify()
                 }
             }
         }

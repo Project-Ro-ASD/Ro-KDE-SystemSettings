@@ -18,7 +18,7 @@ ColumnLayout {
 
     Dialogs.FileDialog {
         id: fileDialog
-        title: i18nc("@title:window dialog", "Lütfen bir ses dosyası seçin")
+        title: i18nc("@title:window dialog", "Please choose a sound file")
         nameFilters: ["Ses dosyaları (*.ogg *.oga *.wav)"]
         onAccepted: {
             kcm.bellSettings.customBellFile = fileDialog.selectedFile
@@ -42,8 +42,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: audibleCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -66,11 +68,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Sesli Zil")
+                        text: i18nc("@label prefix for checkbox", "Audible bell:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Uyarı ve bildirimlerde sistem sesini çal")
+                        text: i18n("Play the system sound for alerts and notifications")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -90,7 +92,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.systemBell
             }
 
@@ -104,11 +106,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Özel Zil Sesi")
+                        text: i18nc("@option:check", "Custom Bell Sound")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Varsayılan bip yerine özel bir ses dosyası kullan")
+                        text: i18n("Use a custom sound file instead of the default beep")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -154,7 +156,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Görsel Sistem Zili")
+        text: i18nc("@title:group", "Visual System Bell")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -162,8 +164,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: visualCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -186,11 +190,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Görsel Zil")
+                        text: i18nc("@label prefix for checkbox", "Visual bell:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Sistem sesi çaldığında ekranı görsel efektle uyar")
+                        text: i18n("Flash the screen when the system bell rings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -210,7 +214,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.visibleBell
             }
 
@@ -224,11 +228,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:radio", "Ekran Renklerini Tersine Çevir")
+                        text: i18nc("@option:radio Invert screen colors when a system bell is rung", "Invert screen colors")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Zil çaldığında tüm ekranın renklerini anlık olarak tersine çevirir")
+                        text: i18n("Briefly inverts the colors of the whole screen when the bell rings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -250,24 +254,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: invertRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: invertRadio.checked ? "#007aff" : (invertRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: invertRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: invertRadio.checked ? Kirigami.Theme.highlightColor : (invertRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: invertRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: invertRadio.checked ? 1.0 : 0.0
                             scale: invertRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -276,7 +280,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.visibleBell
             }
 
@@ -290,11 +294,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:radio", "Ekranı Yanıp Söndür")
+                        text: i18nc("@option:radio Flash screen when a system bell is rung", "Flash screen")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Zil çaldığında ekranı seçilen renkle parlatır")
+                        text: i18n("Flashes the screen with the chosen color when the bell rings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -325,24 +329,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: flashRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: flashRadio.checked ? "#007aff" : (flashRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: flashRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: flashRadio.checked ? Kirigami.Theme.highlightColor : (flashRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: flashRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: flashRadio.checked ? 1.0 : 0.0
                             scale: flashRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -351,7 +355,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.bellSettings.visibleBell
             }
 
@@ -365,11 +369,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Görsel Uyarı Süresi")
+                        text: i18nc("@label:spinbox", "Visual Bell Duration")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Efektin ekranda kalma süresini belirler (ms)")
+                        text: i18n("How long the effect stays on screen (ms)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }

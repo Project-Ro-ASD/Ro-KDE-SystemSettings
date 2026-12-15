@@ -16,7 +16,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "İşaretçiyi Salla Efekti")
+        text: i18nc("@title:group", "Shake Pointer Effect")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -24,8 +24,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: shakeCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -48,11 +50,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Bulmak İçin İşaretçiyi Salla")
+                        text: i18nc("@option:check", "Shake Pointer to Find It")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Fareyi hızlıca salladığınızda işaretçiyi anlık olarak büyüterek bulmanızı kolaylaştırır")
+                        text: i18n("Briefly enlarges the pointer when you shake the mouse, so it is easy to find")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -72,7 +74,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.shakeCursorSettings.shakeCursor
             }
 
@@ -86,11 +88,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label", "Büyütme Düzeyi")
+                        text: i18nc("@label", "Magnification")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Sallama anında imlecin ulaşacağı maksimum büyüklük")
+                        text: i18n("Largest size the pointer reaches while shaking")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -114,15 +116,15 @@ ColumnLayout {
                         width: magnificationSlider.availableWidth
                         height: 6
                         radius: 3
-                        color: "#e2e8f0"
+                        color: Kirigami.Theme.alternateBackgroundColor
 
                         Rectangle {
                             width: Math.max(0, Math.min(parent.width, magnificationSlider.visualPosition * parent.width))
                             height: parent.height
                             radius: 3
-                            color: magnificationSlider.enabled ? "#007aff" : "#94a3b8"
+                            color: magnificationSlider.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-                            Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                         }
                     }
 
@@ -132,8 +134,8 @@ ColumnLayout {
                         implicitWidth: 18
                         implicitHeight: 18
                         radius: 9
-                        color: "#ffffff"
-                        border.color: magnificationSlider.pressed ? "#007aff" : (magnificationSlider.hovered ? "#007aff" : Qt.rgba(0, 0, 0, 0.2))
+                        color: Kirigami.Theme.backgroundColor
+                        border.color: magnificationSlider.pressed ? Kirigami.Theme.highlightColor : (magnificationSlider.hovered ? Kirigami.Theme.highlightColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.2))
                         border.width: magnificationSlider.pressed || magnificationSlider.hovered ? 2 : 1
 
                         Rectangle {
@@ -141,15 +143,15 @@ ColumnLayout {
                             width: parent.width + 6
                             height: parent.height + 6
                             radius: width / 2
-                            color: "#007aff"
+                            color: Kirigami.Theme.highlightColor
                             opacity: magnificationSlider.pressed ? 0.25 : (magnificationSlider.hovered ? 0.12 : 0)
                             z: -1
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                         }
 
                         scale: magnificationSlider.pressed ? 1.08 : (magnificationSlider.hovered ? 1.04 : 1.0)
-                        Behavior on scale { NumberAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
                     }
 
                     KCMUtils.SettingStateBinding {

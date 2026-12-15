@@ -17,6 +17,12 @@ import org.kde.plasma.kcm.fonts as FontsKCM
 
 KCM.SimpleKCM {
     id: root
+    title: i18nc("Category", "Fonts")
+    globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
+
+    background: Rectangle {
+        color: pagePalette.window
+    }
 
     readonly property bool usingHugeFont: generalFontWidget.font.pointSize > 14
         || fixedWidthFontWidget.font.pointSize > 14
@@ -48,21 +54,6 @@ KCM.SimpleKCM {
     headerPaddingEnabled: false
     header: ColumnLayout {
         spacing: 0
-
-        Kirigami.InlineMessage {
-            id: antiAliasingMessage
-            Layout.fillWidth: true
-            position: Kirigami.InlineMessage.Position.Header
-            showCloseButton: true
-            text: i18n("Some changes such as anti-aliasing or DPI will only affect newly started applications.")
-
-            Connections {
-                target: kcm
-                function onAliasingChangeApplied() {
-                    antiAliasingMessage.visible = true
-                }
-            }
-        }
 
         Kirigami.InlineMessage {
             id: hugeFontsMessage
@@ -144,6 +135,44 @@ KCM.SimpleKCM {
         }
     }
 
+    SystemPalette {
+        id: pagePalette
+        colorGroup: SystemPalette.Active
+    }
+
+    component FontChoice: QtControls.ComboBox {
+        id: choice
+
+        Layout.preferredWidth: 220
+        implicitHeight: Math.max(implicitContentHeight + 2 * Kirigami.Units.smallSpacing,
+                                 Kirigami.Units.gridUnit * 2)
+        leftPadding: Kirigami.Units.largeSpacing
+        rightPadding: leftPadding + indicator.width + spacing
+
+        contentItem: QtControls.Label {
+            text: choice.displayText
+            color: choice.enabled ? choice.palette.buttonText : choice.palette.mid
+            elide: Text.ElideRight
+            verticalAlignment: Text.AlignVCenter
+        }
+
+        indicator: Kirigami.Icon {
+            x: choice.mirrored ? choice.leftPadding : choice.width - width - choice.leftPadding
+            y: (choice.height - height) / 2
+            width: Kirigami.Units.iconSizes.small
+            height: width
+            source: "go-down-symbolic"
+            color: choice.palette.buttonText
+        }
+
+        background: Rectangle {
+            radius: Kirigami.Units.smallSpacing * 2
+            color: choice.down || choice.hovered ? choice.palette.base : choice.palette.button
+            border.width: choice.visualFocus ? 2 : 1
+            border.color: choice.visualFocus ? choice.palette.highlight : choice.palette.mid
+        }
+    }
+
     FontsKCM.DevicePixelRatioHelper {
         id: dprHelper
         window: root.Window.window
@@ -153,65 +182,70 @@ KCM.SimpleKCM {
         anchors.fill: parent
         contentWidth: availableWidth
 
+        background: Rectangle {
+            color: pagePalette.window
+        }
+
         ColumnLayout {
             id: mainCardsLayout
-            width: Math.min(Math.max(parent ? parent.width - Kirigami.Units.gridUnit * 2 : 720, 300), 720)
+            width: Math.min(Math.max(0, parent ? parent.width - Kirigami.Units.gridUnit * 2 : 0), 720)
             anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
             spacing: Kirigami.Units.largeSpacing * 1.5
 
-            // ==========================================
-            // KART 1: Sistem Yazıtipleri
-            // ==========================================
+            GridLayout {
+                Layout.fillWidth: true
+                columns: heading.implicitWidth + adjustAllButton.implicitWidth + columnSpacing <= width ? 2 : 1
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.smallSpacing
+
+                Kirigami.Heading {
+                    id: heading
+                    Layout.fillWidth: true
+                    level: 2
+                    text: root.title
+                    wrapMode: Text.WordWrap
+                    color: pagePalette.windowText
+                    font.weight: Font.DemiBold
+                }
+
+                QtControls.Button {
+                    id: adjustAllButton
+                    objectName: "roAdjustAllFonts"
+                    Layout.alignment: Qt.AlignRight
+                    text: i18n("Adjust All…")
+                    icon.name: "font-select-symbolic"
+                    highlighted: true
+                    padding: Kirigami.Units.smallSpacing * 2
+                    leftPadding: Kirigami.Units.largeSpacing
+                    rightPadding: leftPadding
+                    palette.buttonText: pagePalette.highlightedText
+
+                    background: Rectangle {
+                        radius: Kirigami.Units.smallSpacing * 2
+                        color: adjustAllButton.down ? pagePalette.mid
+                             : adjustAllButton.hovered
+                               ? Qt.tint(pagePalette.highlight, Qt.rgba(pagePalette.highlightedText.r,
+                                                                        pagePalette.highlightedText.g,
+                                                                        pagePalette.highlightedText.b, 0.08))
+                               : pagePalette.highlight
+                        border.width: adjustAllButton.visualFocus ? 2 : 0
+                        border.color: pagePalette.highlightedText
+                    }
+
+                    Keys.onReturnPressed: clicked()
+                    Keys.onEnterPressed: clicked()
+                    onClicked: kcm.adjustAllFonts()
+                }
+            }
+
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
 
-                RowLayout {
-                    Layout.fillWidth: true
-                    Kirigami.Heading {
-                        level: 4
-                        text: i18n("Sistem Yazıtipleri")
-                        font.weight: Font.DemiBold
-                        leftPadding: 4
-                    }
-                    Item { Layout.fillWidth: true }
-                    // Pill button
-                    Rectangle {
-                        implicitWidth: 180
-                        implicitHeight: 32
-                        radius: 16
-                        color: Kirigami.Theme.highlightColor
-
-                        RowLayout {
-                            anchors.centerIn: parent
-                            spacing: 6
-                            Kirigami.Icon {
-                                source: "font-select-symbolic"
-                                implicitWidth: 14
-                                implicitHeight: 14
-                                color: Kirigami.Theme.highlightedTextColor
-                            }
-                            QtControls.Label {
-                                text: i18n("Tümünü Ayarla…")
-                                color: Kirigami.Theme.highlightedTextColor
-                                font.weight: Font.DemiBold
-                            }
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: kcm.adjustAllFonts()
-                        }
-                    }
-                }
-
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
-                    border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
-                    border.width: 1
+                    color: pagePalette.base
                     implicitHeight: cardCol1.implicitHeight + Kirigami.Units.largeSpacing * 2
 
                     ColumnLayout {
@@ -224,9 +258,20 @@ KCM.SimpleKCM {
                         }
                         spacing: 0
 
+                        Kirigami.Heading {
+                            Layout.fillWidth: true
+                            Layout.bottomMargin: Kirigami.Units.smallSpacing
+                            level: 4
+                            text: i18n("System Fonts")
+                            wrapMode: Text.WordWrap
+                            color: pagePalette.text
+                            font.weight: Font.DemiBold
+                        }
+
                         FontWidget {
+                            foregroundColor: pagePalette.text
                             id: generalFontWidget
-                            label: i18n("Genel Yazıtipi")
+                            label: i18n("General font")
                             tooltipText: i18n("Select general font")
                             category: "font"
                             font: kcm.fontsSettings.font
@@ -240,13 +285,14 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
                         FontWidget {
+                            foregroundColor: pagePalette.text
                             id: fixedWidthFontWidget
-                            label: i18n("Sabit Genişlikli Yazıtipi")
+                            label: i18n("Fixed width font")
                             tooltipText: i18n("Select fixed width font")
                             category: "fixed"
                             font: kcm.fontsSettings.fixed
@@ -260,13 +306,14 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
                         FontWidget {
+                            foregroundColor: pagePalette.text
                             id: smallFontWidget
-                            label: i18n("Küçük Yazıtipi")
+                            label: i18n("Small font")
                             tooltipText: i18n("Select small font")
                             category: "smallestReadableFont"
                             font: kcm.fontsSettings.smallestReadableFont
@@ -280,13 +327,14 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
                         FontWidget {
+                            foregroundColor: pagePalette.text
                             id: toolbarFontWidget
-                            label: i18n("Araç Çubuğu Yazıtipi")
+                            label: i18n("Toolbar font")
                             tooltipText: i18n("Select toolbar font")
                             category: "toolBarFont"
                             font: kcm.fontsSettings.toolBarFont
@@ -300,13 +348,14 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
                         FontWidget {
+                            foregroundColor: pagePalette.text
                             id: menuFontWidget
-                            label: i18n("Menü Yazıtipi")
+                            label: i18n("Menu font")
                             tooltipText: i18n("Select menu font")
                             category: "menuFont"
                             font: kcm.fontsSettings.menuFont
@@ -320,12 +369,13 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
                         FontWidget {
-                            label: i18n("Pencere Başlığı Yazıtipi")
+                            foregroundColor: pagePalette.text
+                            label: i18n("Window title font")
                             tooltipText: i18n("Select window title font")
                             category: "activeFont"
                             font: kcm.fontsSettings.activeFont
@@ -346,19 +396,10 @@ KCM.SimpleKCM {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
 
-                Kirigami.Heading {
-                    level: 4
-                    text: i18n("İşleme ve Kenar Yumuşatma")
-                    font.weight: Font.DemiBold
-                    leftPadding: 4
-                }
-
                 Rectangle {
                     Layout.fillWidth: true
                     radius: 12
-                    color: "#ffffff"
-                    border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
-                    border.width: 1
+                    color: pagePalette.base
                     implicitHeight: cardCol2.implicitHeight + Kirigami.Units.largeSpacing * 2
 
                     ColumnLayout {
@@ -371,12 +412,24 @@ KCM.SimpleKCM {
                         }
                         spacing: 0
 
+                        Kirigami.Heading {
+                            Layout.fillWidth: true
+                            Layout.bottomMargin: Kirigami.Units.smallSpacing
+                            level: 4
+                            text: i18n("Rendering and Anti-Aliasing")
+                            wrapMode: Text.WordWrap
+                            color: pagePalette.text
+                            font.weight: Font.DemiBold
+                        }
+
                         // Anti-Aliasing
                         Item {
                             Layout.fillWidth: true
-                            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, 48)
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: smoothingRow.implicitHeight + Kirigami.Units.smallSpacing * 2
 
                             RowLayout {
+                                id: smoothingRow
                                 anchors {
                                     fill: parent
                                     leftMargin: Kirigami.Units.smallSpacing
@@ -385,16 +438,36 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QtControls.Label {
-                                    text: i18n("Kenar Yumuşatma (Anti-Aliasing)")
+                                    text: i18n("Anti-Aliasing")
                                     font.weight: Font.DemiBold
-                                    color: Kirigami.Theme.textColor
-                                    Layout.preferredWidth: 200
+                                    color: pagePalette.text
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                 }
-
-                                Item { Layout.fillWidth: true }
 
                                 QtControls.Switch {
                                     id: antiAliasingCheckBox
+                                    Accessible.name: i18n("Anti-Aliasing:")
+                                    indicator: Rectangle {
+                                        implicitWidth: Kirigami.Units.gridUnit * 2
+                                        implicitHeight: Kirigami.Units.gridUnit
+                                        x: antiAliasingCheckBox.leftPadding
+                                        y: (antiAliasingCheckBox.height - height) / 2
+                                        radius: height / 2
+                                        color: antiAliasingCheckBox.checked ? pagePalette.highlight : pagePalette.button
+                                        border.width: antiAliasingCheckBox.visualFocus ? 2 : 1
+                                        border.color: antiAliasingCheckBox.visualFocus ? pagePalette.highlightedText : pagePalette.mid
+                                        opacity: antiAliasingCheckBox.enabled ? 1 : 0.5
+
+                                        Rectangle {
+                                            width: parent.height - Kirigami.Units.smallSpacing
+                                            height: width
+                                            y: (parent.height - height) / 2
+                                            x: y + (parent.width - width - 2 * y) * antiAliasingCheckBox.visualPosition
+                                            radius: width / 2
+                                            color: antiAliasingCheckBox.checked ? pagePalette.highlightedText : pagePalette.buttonText
+                                        }
+                                    }
                                     checked: kcm.fontsAASettings.antiAliasing
                                     onToggled: kcm.fontsAASettings.antiAliasing = checked
 
@@ -410,16 +483,18 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
-                        // Sub-pixel rendering
+                        // Exclude range from anti-aliasing
                         Item {
                             Layout.fillWidth: true
-                            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, 48)
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: excludeRow.implicitHeight + Kirigami.Units.smallSpacing * 2
 
                             RowLayout {
+                                id: excludeRow
                                 anchors {
                                     fill: parent
                                     leftMargin: Kirigami.Units.smallSpacing
@@ -428,23 +503,114 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QtControls.Label {
-                                    text: i18n("Alt Piksel Oluşturma")
+                                    text: i18n("Exclude range from anti-aliasing")
                                     font.weight: Font.DemiBold
-                                    color: Kirigami.Theme.textColor
-                                    Layout.preferredWidth: 200
+                                    color: pagePalette.text
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                 }
+
+                                QtControls.Switch {
+                                    id: excludeCheckBox
+                                    Accessible.name: i18n("Exclude range from anti-aliasing")
+                                    indicator: Rectangle {
+                                        implicitWidth: Kirigami.Units.gridUnit * 2
+                                        implicitHeight: Kirigami.Units.gridUnit
+                                        x: excludeCheckBox.leftPadding
+                                        y: (excludeCheckBox.height - height) / 2
+                                        radius: height / 2
+                                        color: excludeCheckBox.checked ? pagePalette.highlight : pagePalette.button
+                                        border.width: excludeCheckBox.visualFocus ? 2 : 1
+                                        border.color: excludeCheckBox.visualFocus ? pagePalette.highlightedText : pagePalette.mid
+                                        opacity: excludeCheckBox.enabled ? 1 : 0.5
+
+                                        Rectangle {
+                                            width: parent.height - Kirigami.Units.smallSpacing
+                                            height: width
+                                            y: (parent.height - height) / 2
+                                            x: y + (parent.width - width - 2 * y) * excludeCheckBox.visualPosition
+                                            radius: width / 2
+                                            color: excludeCheckBox.checked ? pagePalette.highlightedText : pagePalette.buttonText
+                                        }
+                                    }
+                                    checked: kcm.fontsAASettings.exclude
+                                    onToggled: kcm.fontsAASettings.exclude = checked
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "exclude"
+                                        extraEnabledConditions: !kcm.fontsAASettings.isAaImmutable && antiAliasingCheckBox.checked
+                                    }
+                                }
+                            }
+                        }
+
+                        // Excluded range (from - to)
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: excludeRangeRow.implicitHeight + Kirigami.Units.smallSpacing * 2
+                            enabled: antiAliasingCheckBox.enabled && antiAliasingCheckBox.checked
+
+                            RowLayout {
+                                id: excludeRangeRow
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
 
                                 Item { Layout.fillWidth: true }
 
-                                QtControls.ComboBox {
-                                    id: subPixelCombo
-                                    implicitWidth: 220
-                                    currentIndex: kcm.subPixelCurrentIndex
-                                    onActivated: (index) => {
-                                        kcm.subPixelCurrentIndex = index
+                                QtControls.SpinBox {
+                                    id: excludeFromSpinBox
+                                    stepSize: 1
+                                    onValueModified: kcm.fontsAASettings.excludeFrom = value
+                                    textFromValue: function(value, locale) { return i18n("%1 pt", value)}
+                                    valueFromText: function(text, locale) { return parseInt(text) }
+                                    editable: true
+                                    value: kcm.fontsAASettings.excludeFrom
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "excludeFrom"
+                                        extraEnabledConditions: excludeCheckBox.checked
                                     }
-                                    model: kcm.subPixelOptionsModel
-                                    textRole: "display"
+                                }
+
+                                QtControls.Label {
+                                    horizontalAlignment: Text.AlignHCenter
+                                    text: i18n("to")
+                                    textFormat: Text.PlainText
+                                    color: pagePalette.text
+                                    enabled: excludeCheckBox.checked
+                                }
+
+                                QtControls.SpinBox {
+                                    id: excludeToSpinBox
+                                    stepSize: 1
+                                    onValueModified: kcm.fontsAASettings.excludeTo = value
+                                    textFromValue: function(value, locale) { return i18n("%1 pt", value)}
+                                    valueFromText: function(text, locale) { return parseInt(text) }
+                                    editable: true
+                                    value: kcm.fontsAASettings.excludeTo
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "excludeTo"
+                                        extraEnabledConditions: excludeCheckBox.checked
+                                    }
+                                }
+
+                                Connections {
+                                    target: kcm.fontsAASettings
+                                    function onExcludeFromChanged() {
+                                        excludeFromSpinBox.value = kcm.fontsAASettings.excludeFrom;
+                                    }
+                                    function onExcludeToChanged() {
+                                        excludeToSpinBox.value = kcm.fontsAASettings.excludeTo;
+                                    }
                                 }
                             }
                         }
@@ -452,16 +618,18 @@ KCM.SimpleKCM {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 1
-                            color: Kirigami.Theme.textColor
+                            color: pagePalette.text
                             opacity: 0.06
                         }
 
-                        // Hinting
+                        // Sub-pixel rendering
                         Item {
                             Layout.fillWidth: true
-                            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.5, 48)
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: subPixelRow.implicitHeight + Kirigami.Units.smallSpacing * 2
 
                             RowLayout {
+                                id: subPixelRow
                                 anchors {
                                     fill: parent
                                     leftMargin: Kirigami.Units.smallSpacing
@@ -470,23 +638,75 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QtControls.Label {
-                                    text: i18n("Yazıtipi İpuçları (Hinting)")
+                                    text: i18n("Sub-pixel Rendering")
                                     font.weight: Font.DemiBold
-                                    color: Kirigami.Theme.textColor
-                                    Layout.preferredWidth: 200
+                                    color: pagePalette.text
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                 }
 
-                                Item { Layout.fillWidth: true }
+                                FontChoice {
+                                    id: subPixelCombo
+                                    currentIndex: kcm.subPixelCurrentIndex
+                                    onActivated: (index) => {
+                                        kcm.subPixelCurrentIndex = index
+                                    }
+                                    model: kcm.subPixelOptionsModel
+                                    textRole: "display"
 
-                                QtControls.ComboBox {
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "subPixel"
+                                        extraEnabledConditions: antiAliasingCheckBox.checked && !kcm.fontsAASettings.isAaImmutable
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            height: 1
+                            color: pagePalette.text
+                            opacity: 0.06
+                        }
+
+                        // Hinting
+                        Item {
+                            Layout.fillWidth: true
+                            implicitHeight: Math.max(rowImplicitHeight, Kirigami.Units.gridUnit * 2.5)
+                            readonly property real rowImplicitHeight: hintingRow.implicitHeight + Kirigami.Units.smallSpacing * 2
+
+                            RowLayout {
+                                id: hintingRow
+                                anchors {
+                                    fill: parent
+                                    leftMargin: Kirigami.Units.smallSpacing
+                                    rightMargin: Kirigami.Units.smallSpacing
+                                }
+                                spacing: Kirigami.Units.largeSpacing
+
+                                QtControls.Label {
+                                    text: i18n("Hinting")
+                                    font.weight: Font.DemiBold
+                                    color: pagePalette.text
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                }
+
+                                FontChoice {
                                     id: hintingCombo
-                                    implicitWidth: 220
                                     currentIndex: kcm.hintingCurrentIndex
                                     onActivated: (index) => {
                                         kcm.hintingCurrentIndex = index
                                     }
                                     model: kcm.hintingOptionsModel
                                     textRole: "display"
+
+                                    KCM.SettingStateBinding {
+                                        configObject: kcm.fontsAASettings
+                                        settingName: "hinting"
+                                        extraEnabledConditions: antiAliasingCheckBox.checked && !kcm.fontsAASettings.isAaImmutable
+                                    }
                                 }
                             }
                         }

@@ -1,0 +1,49 @@
+# Ro-ASD additions to the upstream "kcm_componentchooser" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Web browser"
+msgstr "Web tarayıcısı"
+
+msgid "Email client"
+msgstr "E-posta istemcisi"
+
+msgid "Image viewer"
+msgstr "Görsel görüntüleyicisi"
+
+msgid "Music player"
+msgstr "Müzikçalar"
+
+msgid "Video player"
+msgstr "Video oynatıcısı"
+
+msgid "Text editor"
+msgstr "Metin düzenleyicisi"
+
+msgid "PDF viewer"
+msgstr "PDF görüntüleyicisi"
+
+msgid "File manager"
+msgstr "Dosya yöneticisi"
+
+msgid "Terminal emulator"
+msgstr "Uçbirim öykünücüsü"
+
+msgid "Archive manager"
+msgstr "Arşiv yöneticisi"
+
+msgctxt "Default calendar application"
+msgid "Calendar"
+msgstr "Takvim"
+
+msgctxt "Default phone app"
+msgid "Phone Numbers"
+msgstr "Telefon Numaraları"
+
+msgctxt "Map related application’s category’s name"
+msgid "Map"
+msgstr "Harita"

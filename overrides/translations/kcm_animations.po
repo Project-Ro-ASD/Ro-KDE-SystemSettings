@@ -1,0 +1,35 @@
+# Ro-ASD additions to the upstream "kcm_animations" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Pencere Simge Durumuna"
+msgstr "Pencere Simge Durumuna"
+
+msgid "Global Animation Speed"
+msgstr "Genel Canlandırma Hızı"
+
+msgctxt "@title:slider"
+msgid "Animation speed:"
+msgstr "Canlandırma Hızı"
+
+msgid "Desktop and Window Animations"
+msgstr "Masaüstü ve Pencere Canlandırmaları"
+
+msgid "Window Open/Close"
+msgstr "Pencere Açma/Kapatma"
+
+msgid "Window Maximize"
+msgstr "Pencere Ekranı Kaplama"
+
+msgid "Full Screen Transition"
+msgstr "Tam Ekran Geçişi"
+
+msgid "Peek at Desktop"
+msgstr "Masaüstüne Göz Atma"
+
+msgid "Virtual Desktop Switch"
+msgstr "Sanal Masaüstü Değiştirme"

@@ -1,0 +1,47 @@
+# Ro-ASD additions to the upstream "kcm_plasmalogin" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Please note that theme files must be installed globally to be reflected on the Plasma login screen."
+msgstr "Plasma giriş ekranına yansıması için tema dosyalarının sistem geneline kurulu olması gerektiğini unutmayın."
+
+msgid "Log in to session automatically without prompting for password"
+msgstr "Parola sormadan oturuma kendiliğinden giriş yap"
+
+msgid "User selected by default on login screen"
+msgstr "Giriş ekranında öntanımlı olarak seçili kullanıcı"
+
+msgid "Desktop environment session selected by default"
+msgstr "Öntanımlı olarak seçili masaüstü ortamı oturumu"
+
+msgctxt "@info"
+msgid "<para><list><item>Color scheme</item><item>Cursor theme and size</item><item>Font and font rendering</item><item>NumLock preference</item><item>Plasma theme</item><item>Scaling DPI</item><item>Screen configuration</item><item>Keyboard layouts</item></list></para>"
+msgstr "<para><list><item>Renk şeması</item><item>İmleç teması ve boyutu</item><item>Yazı tipi ve yazı tipi işleme</item><item>NumLock tercihi</item><item>Plasma teması</item><item>Ölçekleme DPI değeri</item><item>Ekran yapılandırması</item><item>Klavye düzenleri</item></list></para>"
+
+msgctxt "@option:check"
+msgid "Automatically log in"
+msgstr "Kendiliğinden oturum aç"
+
+msgctxt "@label:listbox, the following combobox selects the user to log in automatically"
+msgid "User"
+msgstr "Kullanıcı"
+
+msgctxt "@label:listbox, the following combobox selects the session that is started automatically"
+msgid "Session"
+msgstr "Oturum"
+
+msgctxt "@info"
+msgid "Auto-login does not support unlocking your KDE Wallet automatically, so it will ask you to unlock it every time you log in.\n\nTo avoid this, you can change the wallet to have a blank password."
+msgstr "Kendiliğinden giriş, KDE Cüzdanı'nın kilidini kendiliğinden açmayı desteklemez; bu nedenle her girişte kilidi açmanız istenir.\n\nBundan kaçınmak için cüzdanın parolasını boş bırakabilirsiniz."
+
+msgctxt "@label"
+msgid "Default user"
+msgstr "Öntanımlı kullanıcı"
+
+msgctxt "@label"
+msgid "Default session"
+msgstr "Öntanımlı oturum"

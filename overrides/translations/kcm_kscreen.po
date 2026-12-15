@@ -1,0 +1,84 @@
+# Ro-ASD additions to the upstream "kcm_kscreen" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Birincil Ekran"
+msgstr "Birincil Ekran"
+
+msgid "Birincil Olarak Kullan"
+msgstr "Birincil Olarak Kullan"
+
+msgid "Display Settings"
+msgstr "Ekran Ayarları"
+
+msgid "Advanced and Compatibility Settings"
+msgstr "Gelişmiş ve Uyumluluk Ayarları"
+
+msgid "Legacy Applications (X11) Scaling"
+msgstr "Eski Uygulamalar (X11) Ölçekleme"
+
+msgid "Sets how legacy X11 applications are scaled on high-resolution displays."
+msgstr "Eski X11 uygulamalarının yüksek çözünürlüklü ekranlarda nasıl ölçekleneceğini belirler."
+
+msgid "Allow Tearing in Full Screen"
+msgstr "Tam Ekran Yırtılmasına İzin Ver"
+
+msgctxt "The apps themselves should scale"
+msgid "Applications Scale Themselves"
+msgstr "Uygulama Kendisi Ölçeklesin"
+
+msgctxt "The system will perform scaling"
+msgid "Scaled by the System"
+msgstr "Sistem Tarafından Ölçeklensin"
+
+msgctxt "@info:tooltip"
+msgid "Allows screen tearing to reduce latency in full-screen games and applications."
+msgstr "Tam ekran oyunlarda ve uygulamalarda gecikmeyi azaltmak için ekran yırtılmasına izin verir."
+
+msgid "Enable Display"
+msgstr "Ekranı Etkinleştir"
+
+msgid "Change Priorities…"
+msgstr "Öncelikleri Değiştir…"
+
+msgid "Display Resolution"
+msgstr "Ekran Çözünürlüğü"
+
+msgid "Interface Scale"
+msgstr "Arayüz Ölçeği"
+
+msgid "Display Orientation"
+msgstr "Ekran Yönelimi"
+
+msgid "Refresh rate:"
+msgstr "Yenileme Hızı"
+
+msgid "Adaptive Sync (VRR)"
+msgstr "Uyarlanabilir Eşitleme (VRR)"
+
+msgid "RGB Color Range"
+msgstr "RGB Renk Aralığı"
+
+msgctxt "@label:listbox"
+msgid "Color profile:"
+msgstr "Renk Profili"
+
+msgid "High Dynamic Range (HDR)"
+msgstr "Yüksek Dinamik Aralık (HDR)"
+
+msgid "HDR Brightness Calibration"
+msgstr "HDR Parlaklık Kalibrasyonu"
+
+msgctxt "Note this is a KRunner keyword, it should end with a space"
+msgid "screen brightness "
+msgstr "Ekran Parlaklığı"
+
+msgid "Extended Dynamic Range (EDR)"
+msgstr "Genişletilmiş Dinamik Aralık (EDR)"
+
+msgid "Mirror Display"
+msgstr "Ekranı Yansıt"

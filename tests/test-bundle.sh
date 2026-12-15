@@ -7,6 +7,8 @@ mkdir release-rpms
 shopt -s nullglob
 sources=("$TOPDIR"/SRPMS/*.src.rpm)
 [[ ${#sources[@]} == 1 ]]
+binaries=("$TOPDIR"/RPMS/x86_64/*.rpm)
+[[ ${#binaries[@]} == 1 ]]
 cp "$RPM_FILE" "${sources[0]}" release-rpms/
 rpmlint release-rpms/*.rpm | tee /tmp/ro-systemsettings-rpmlint.log
 # Fedora scoring can return success despite low-scoring E diagnostics.

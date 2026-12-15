@@ -1,13 +1,18 @@
-# Fedora 44 packaging and V2 producer
+# Fedora 44 packaging
 
-The concrete CMake payload builds `ro-kde-systemsettings-0.1.1-1.roasd1.fc44.x86_64.rpm` and its matching `.src.rpm`. `ExclusiveArch: x86_64` matches `.roasd/component.json`; no replacement, Obsoletes, Conflicts or Provides for Fedora System Settings is intended. Runtime requires `plasma-systemsettings >= 6.0`, Qt Quick Controls and Kirigami.
+Two Ro-Repo V2 components come from this repository:
 
-Owned paths are `/usr/bin/ro-systemsettings`, `/usr/lib64/ro-kde-systemsettings/`, `/usr/share/ro-kde-systemsettings/`, `/usr/share/applications/ro-systemsettings.desktop` and RPM's package-specific license/doc directories. Private categories, translations and desktop metadata use process-local XDG lookup. The package no longer installs global `/usr/lib/environment.d/50-ro-kde-systemsettings.conf` or `/etc/profile.d/ro-kde-systemsettings.sh`. RPM removes these old owned paths during upgrade; existing sessions must restart to discard inherited old XDG settings.
+| Component (Ro-Infrastructure) | Spec | Tag | Workflow |
+| --- | --- | --- | --- |
+| `ro-kde-systemsettings` | `ro-kde-systemsettings.spec` | `vVERSION` | `release.yml` |
+| `ro-plasma-systemsettings` | `plasma-systemsettings/` (Fedora spec + Ro hook) | `plasma-systemsettings-v<Version>-<Release>` | `release-plasma-systemsettings.yml` |
 
-`tests/test-build-rpm.sh` archives tracked files only, rejects stale output directories and produces RPM plus SRPM. Add new source files to Git before local builds. Output defaults to `.work/rpmbuild/`; override with `RPMBUILD_TOPDIR`. CI copies exactly one binary and SRPM into `release-rpms/` and runs blocking rpmlint. See `tests/README.md` for container validation. No host DNF transactions.
+`ro-kde-systemsettings` requires `ro-systemsettings-skin-hook >= 1`, which only
+the rebuild provides; release the rebuild first. Its payload: the Ro page KCM
+and category, `/usr/share/ro-kde-systemsettings/skin/` (Ro screens, manifest,
+merged Turkish catalogs, categories, style sheet) and licenses. It replaces no
+Fedora file; upgrading from 0.1.0 removes the old launcher and overrides.
 
-`release.yml` builds/tests on `workflow_dispatch` without creating a release. A separate dispatch-only job generates and verifies real GitHub attestations for the dry-run bundle. Its local manifest uses `dry-run` and release ID 0; it is not a published producer identity. A future exact `vVERSION` tag triggers the publishing job. That job refuses every existing release, creates a new draft, queries headers into `component-artifact-manifest-v1.json`, hashes exactly the two RPMs in `SHA256SUMS`, attests both RPMs and both metadata files, verifies attestations against this repository/workflow, uploads exactly four assets and publishes. The final API assertion requires `immutable: true`. Attestation records are GitHub records, not a fifth uploaded asset.
-
-The previously published `v0.1.0` is mutable and must not be rewritten. The upgrade fixture pins its binary SHA256 from the GitHub release asset digest, rather than trusting a mutable tag. Existing drafts are deliberately not deleted or reused; failed future publication requires maintainer investigation.
-
-Before authorizing a new release: resolve `docs/PRODUCER-READINESS.md` blockers, merge the reviewed PR, run the release workflow manually on the merged commit, inspect tests/artifacts, confirm repository immutable releases remains enabled, and separately authorize creation of `v0.1.1` at that commit. After publication verify immutable status, asset digests and `gh attestation verify` for all four assets. This preparation creates no tag or release.
+Both workflows build and test in a fedora:44 container, refuse to reuse an
+existing release, attest every asset, verify the attestations and publish.
+See `plasma-systemsettings/README.md` and `tests/README.md`.

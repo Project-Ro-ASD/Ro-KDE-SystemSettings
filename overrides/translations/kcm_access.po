@@ -1,0 +1,394 @@
+# Ro-ASD additions to the upstream "kcm_access" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgctxt "@title:group"
+msgid "Sesli Sistem Zili"
+msgstr "Sesli Sistem Zili"
+
+msgctxt "@label:spinbox"
+msgid "Kabul Gecikmesi"
+msgstr "Kabul Gecikmesi"
+
+msgctxt "@title:group"
+msgid "Ekran Okuyucusu (Orca)"
+msgstr "Ekran Okuyucusu (Orca)"
+
+msgctxt "@label:spinbox"
+msgid "Acceleration time"
+msgstr "İvmelenme Süresi"
+
+msgctxt "@label:spinbox"
+msgid "Pointer acceleration"
+msgstr "İşaretçi İvmelenmesi"
+
+msgid "Magnifies the whole screen around the mouse pointer"
+msgstr "Tüm ekran içeriğini fare işaretçisi odaklı olarak büyütür"
+
+msgid "Magnifies the area around the pointer like a magnifying glass"
+msgstr "İmlecin etrafındaki pencere alanını büyüteç gibi büyütür"
+
+msgid "Turns the zoom and magnifier effects off"
+msgstr "Yakınlaştırma ve büyüteç efektlerini kapatır"
+
+msgid "Sets the base magnification factor (1.05x - 4.00x)"
+msgstr "Temel büyütme oranını ayarlar (1.05x - 4.00x)"
+
+msgid "How the zoomed area follows the mouse pointer"
+msgstr "Fare imlecinin yakınlaştırılmış alan içerisindeki hareketi"
+
+msgid "Show pixel grid lines from this zoom level on"
+msgstr "Bu yakınlaştırma düzeyinden itibaren piksel çizgilerini göster"
+
+msgid "Apply a filter that keeps pixels sharp when zoomed in"
+msgstr "Yakınlaştırıldığında piksel netliğini artıran özel filtre uygula"
+
+msgid "Move the zoomed area to the text cursor while typing"
+msgstr "Yazı yazarken odağı metin imlecine göre otomatik kaydır"
+
+msgid "Zoom by scrolling the mouse wheel while holding a modifier key"
+msgstr "Niteleyici tuşa basılı tutarken fare tekerleğini kaydırarak yakınlaştırın"
+
+msgid "Assign keys to control zoom and magnification from the keyboard"
+msgstr "Yakınlaştırma ve büyütmeyi klavyeden denetlemek için tuş atayın"
+
+msgctxt "@title:group"
+msgid "Zoom Mode"
+msgstr "Yakınlaştırma Modu"
+
+msgctxt "@option:check, enable zoom effect"
+msgid "Full Screen Zoom"
+msgstr "Tam Ekran Yakınlaştırma"
+
+msgctxt "@option:check"
+msgid "Magnify Area (Magnifier)"
+msgstr "Bölgeyi Büyüt (Büyüteç)"
+
+msgctxt "@item:inlistbox"
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+msgctxt "@title:group"
+msgid "Zoom Options"
+msgstr "Yakınlaştırma Seçenekleri"
+
+msgctxt "@label:spinbox"
+msgid "Zoom factor:"
+msgstr "Yakınlaştırma Çarpanı"
+
+msgctxt "@label:listbox"
+msgid "Pointer Tracking"
+msgstr "İşaretçi İzlemesi"
+
+msgctxt "@item:inlistbox"
+msgid "Push"
+msgstr "İtme"
+
+msgctxt "@label:spinbox"
+msgid "Pixel Grid Zoom Level"
+msgstr "Piksel Izgarası Gösterme Düzeyi"
+
+msgctxt "@option:check"
+msgid "Sharpen Screen Content"
+msgstr "Ekran İçeriğini Keskinleştir"
+
+msgctxt "@option:check"
+msgid "Follow Text Cursor"
+msgstr "Metin İmlecini İzle"
+
+msgctxt "@label:spinbox"
+msgid "Magnifier Width"
+msgstr "Büyüteç Genişliği"
+
+msgctxt "@label:spinbox"
+msgid "Magnifier Height"
+msgstr "Büyüteç Yüksekliği"
+
+msgctxt "@title:group"
+msgid "Shortcuts and Scroll Actions"
+msgstr "Kısayollar ve Sarma Eylemleri"
+
+msgctxt "@label"
+msgid "Scroll gesture modifier keys:"
+msgstr "Sarma Hareketini Niteleyici Düğmeler"
+
+msgctxt "@action:button"
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+msgid "Play the system sound for alerts and notifications"
+msgstr "Uyarı ve bildirimlerde sistem sesini çal"
+
+msgid "Use a custom sound file instead of the default beep"
+msgstr "Varsayılan bip yerine özel bir ses dosyası kullan"
+
+msgid "Flash the screen when the system bell rings"
+msgstr "Sistem sesi çaldığında ekranı görsel efektle uyar"
+
+msgid "Briefly inverts the colors of the whole screen when the bell rings"
+msgstr "Zil çaldığında tüm ekranın renklerini anlık olarak tersine çevirir"
+
+msgid "Flashes the screen with the chosen color when the bell rings"
+msgstr "Zil çaldığında ekranı seçilen renkle parlatır"
+
+msgid "How long the effect stays on screen (ms)"
+msgstr "Efektin ekranda kalma süresini belirler (ms)"
+
+msgctxt "@title:window dialog"
+msgid "Please choose a sound file"
+msgstr "Lütfen bir ses dosyası seçin"
+
+msgctxt "@label prefix for checkbox"
+msgid "Audible bell:"
+msgstr "Sesli Zil"
+
+msgctxt "@option:check"
+msgid "Custom Bell Sound"
+msgstr "Özel Zil Sesi"
+
+msgctxt "@title:group"
+msgid "Visual System Bell"
+msgstr "Görsel Sistem Zili"
+
+msgctxt "@label prefix for checkbox"
+msgid "Visual bell:"
+msgstr "Görsel Zil"
+
+msgctxt "@option:radio Invert screen colors when a system bell is rung"
+msgid "Invert screen colors"
+msgstr "Ekran Renklerini Tersine Çevir"
+
+msgctxt "@option:radio Flash screen when a system bell is rung"
+msgid "Flash screen"
+msgstr "Ekranı Yanıp Söndür"
+
+msgctxt "@label:spinbox"
+msgid "Visual Bell Duration"
+msgstr "Görsel Uyarı Süresi"
+
+msgid "Use Ctrl, Alt and Shift by pressing them in sequence instead of holding them"
+msgstr "Ctrl, Alt, Shift tuşlarını basılı tutmak yerine sırayla basarak kullanın"
+
+msgid "A modifier key stays locked after it is pressed twice in a row"
+msgstr "Bir niteleyici tuşa iki kez art arda basıldığında kilitli kalır"
+
+msgid "Turn sticky keys off when two keys are pressed at the same time"
+msgstr "Aynı anda iki tuşa basıldığında yapışkan tuş modunu otomatik sonlandır"
+
+msgid "Play a sound when a modifier key is pressed, locked or released"
+msgstr "Niteleyici bir tuşa basıldığında, kilitlendiğinde veya bırakıldığında ses çal"
+
+msgid "Play a sound when Caps Lock, Num Lock or Scroll Lock is pressed"
+msgstr "Caps Lock, Num Lock veya Scroll Lock tuşlarına basıldığında sesle uyar"
+
+msgctxt "@title:group"
+msgid "Sticky Keys"
+msgstr "Yapışkan Tuşlar"
+
+msgctxt "@option:check"
+msgid "Sticky Keys"
+msgstr "Yapışkan Tuşlar"
+
+msgctxt "@option:check"
+msgid "Lock Sticky Keys"
+msgstr "Yapışkan Tuşları Kilitle"
+
+msgctxt "@option:check"
+msgid "Turn Off When Two Keys Are Pressed Together"
+msgstr "İki Tuşa Aynı Anda Basıldığında Kapat"
+
+msgctxt "@option:check"
+msgid "Play Sound for Modifier Keys"
+msgstr "Niteleyici Tuşlarda Ses Çal"
+
+msgctxt "@title:group"
+msgid "Lock Keys and Feedback"
+msgstr "Kilitleme Tuşları ve Geri Bildirim"
+
+msgctxt "@option:check"
+msgid "Play Sound for Lock Keys"
+msgstr "Kilitleme Tuşlarında Ses Çal"
+
+msgid "Keys must be held for a while before they are accepted"
+msgstr "Tuşların algılanması için belirli bir süre basılı tutulması gerekir"
+
+msgid "How long a key must be held to count as pressed (ms)"
+msgstr "Tuşun basılmış sayılması için gereken süre (ms)"
+
+msgid "Ignores quick, accidental repeated presses of the same key"
+msgstr "Hızlı ve istemsiz peş peşe aynı tuşa basılmaları engeller"
+
+msgid "How long to wait before the same key is accepted again (ms)"
+msgstr "Aynı tuşa tekrar basılabilmesi için beklenmesi gereken süre (ms)"
+
+msgctxt "@title:group"
+msgid "Slow Keys"
+msgstr "Yavaş Tuşlar"
+
+msgctxt "@option:check"
+msgid "Enable Slow Keys"
+msgstr "Yavaş Tuşları Etkinleştir"
+
+msgctxt "@option:check"
+msgid "Play Sound When a Key Is Pressed"
+msgstr "Tuşa Basıldığında Ses Çal"
+
+msgctxt "@option:check"
+msgid "Play Sound When a Key Is Accepted"
+msgstr "Tuş Kabul Edildiğinde Ses Çal"
+
+msgctxt "@option:check"
+msgid "Play Sound When a Key Is Rejected"
+msgstr "Tuş Reddedildiğinde Ses Çal"
+
+msgctxt "@title:group"
+msgid "Bounce Keys"
+msgstr "Sıçrama Tuşları"
+
+msgctxt "@option:check"
+msgid "Enable Bounce Keys"
+msgstr "Sıçrama Tuşlarını Etkinleştir"
+
+msgctxt "@label:spinbox"
+msgid "Ignore Duration"
+msgstr "Yoksayma Süresi"
+
+msgctxt "@option:check"
+msgid "Play Sound When Rejected"
+msgstr "Reddedildiğinde Ses Çal"
+
+msgid "Numpad 5 clicks; the other numpad keys move the pointer"
+msgstr "Numpad 5 tuşu tıklama, diğer yön tuşları fare hareketini sağlar"
+
+msgid "Time after a key press before acceleration starts (ms)"
+msgstr "Tuşa basıldıktan sonra hızlanmanın başlaması için geçen süre (ms)"
+
+msgid "Interval between pointer steps (ms)"
+msgstr "İmleç adımları arasındaki süre aralığı (ms)"
+
+msgctxt "@title:group"
+msgid "Mouse Navigation (Numpad Keys)"
+msgstr "Fare Dolaşımı (Numpad Tuşları)"
+
+msgctxt "@option:check"
+msgid "Move Pointer with the Numeric Keypad"
+msgstr "Sayısal Tuş Takımı ile Fareyi Taşı"
+
+msgctxt "@label:spinbox"
+msgid "Acceleration Delay"
+msgstr "İvmelenme Gecikmesi"
+
+msgctxt "@label:spinbox"
+msgid "Repeat interval:"
+msgstr "Yineleme Aralığı"
+
+msgctxt "@label:spinbox"
+msgid "Maximum Speed"
+msgstr "Maksimum Hız"
+
+msgid "Reads focused text and items on the screen aloud"
+msgstr "Ekranda odaklanan metinleri ve öğeleri sesli olarak okur"
+
+msgid "Configure the speech synthesizer, rate, pitch and key bindings"
+msgstr "Ses sentezleyici, hız, perde ve tuş atamalarını yapılandırın"
+
+msgctxt "@info Placeholder message title"
+msgid "The Orca Screen Reader is not installed"
+msgstr "Orca Ekran Okuyucusu Kurulu Değil"
+
+msgctxt "@info Placeholder message explanation"
+msgid "Please install the 'orca' package with your package manager and reopen this window."
+msgstr "Lütfen paket yöneticinizden 'orca' paketini kurun ve bu pencereyi yeniden açın."
+
+msgctxt "@option:check"
+msgid "Enable Screen Reader"
+msgstr "Ekran Okuyucusunu Etkinleştir"
+
+msgctxt "@action:button"
+msgid "Orca Screen Reader Settings"
+msgstr "Orca Ekran Okuyucu Ayarları"
+
+msgctxt "@action:button"
+msgid "Open Settings…"
+msgstr "Ayarları Başlat…"
+
+msgid "Adjusts color tones that are hard for you to tell apart"
+msgstr "Ekranda ayırt etmekte zorlandığınız renk tonlarını uyarlar"
+
+msgid "Choose the filter that matches your type of color vision deficiency"
+msgstr "Renk algısı bozukluğu türüne uygun filtreyi seçin"
+
+msgid "How strongly colors are transformed"
+msgstr "Renk dönüşümünün belirginlik seviyesi"
+
+msgctxt "@title:group for color rectangles"
+msgid "Reds:"
+msgstr "Kırmızılar"
+
+msgctxt "@title:group for color rectangles"
+msgid "Greens:"
+msgstr "Yeşiller"
+
+msgctxt "@title:group for color rectangles"
+msgid "Blues:"
+msgstr "Maviler"
+
+msgctxt "@title:group for color rectangles"
+msgid "Purples:"
+msgstr "Morlar"
+
+msgctxt "@option:check"
+msgid "Enable Color Blindness Filter"
+msgstr "Renk Körlüğü Filtresini Etkinleştir"
+
+msgctxt "@label:listbox"
+msgid "Affected Colors"
+msgstr "Sorun Yaşanan Renkler"
+
+msgctxt "@option"
+msgid "All (Grayscale)"
+msgstr "Tümü (Gri tonlama modu)"
+
+msgctxt "@label"
+msgid "Correction Intensity"
+msgstr "Düzeltme Yoğunluğu"
+
+msgctxt "@title:group"
+msgid "Color Preview"
+msgstr "Renk Önizlemesi"
+
+msgid "Inverts screen colors to reduce eye strain or improve readability"
+msgstr "Göz yorgunluğunu azaltmak veya okunabilirliği artırmak için ekran renklerini tersine çevirir"
+
+msgid "Configure a shortcut to invert colors instantly"
+msgstr "Renkleri anında tersine çevirmek için özel bir kısayol tuşu yapılandırın"
+
+msgctxt "@title:group"
+msgid "Invert Colors"
+msgstr "Renkleri Tersine Çevir"
+
+msgctxt "@action:button"
+msgid "Invert Shortcut"
+msgstr "Tersine Çevirme Kısayolu"
+
+msgid "Briefly enlarges the pointer when you shake the mouse, so it is easy to find"
+msgstr "Fareyi hızlıca salladığınızda işaretçiyi anlık olarak büyüterek bulmanızı kolaylaştırır"
+
+msgid "Largest size the pointer reaches while shaking"
+msgstr "Sallama anında imlecin ulaşacağı maksimum büyüklük"
+
+msgctxt "@title:group"
+msgid "Shake Pointer Effect"
+msgstr "İşaretçiyi Salla Efekti"
+
+msgctxt "@option:check"
+msgid "Shake Pointer to Find It"
+msgstr "Bulmak İçin İşaretçiyi Salla"
+
+msgctxt "@label"
+msgid "Magnification"
+msgstr "Büyütme Düzeyi"

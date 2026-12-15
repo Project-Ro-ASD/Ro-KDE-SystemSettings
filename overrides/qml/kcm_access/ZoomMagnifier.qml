@@ -25,7 +25,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yakınlaştırma Modu")
+        text: i18nc("@title:group", "Zoom Mode")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -33,8 +33,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: modeCol.implicitHeight + Kirigami.Units.largeSpacing * 2
 
@@ -57,11 +59,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check, enable zoom effect", "Tam Ekran Yakınlaştırma")
+                        text: i18nc("@option:check, enable zoom effect", "Full Screen Zoom")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Tüm ekran içeriğini fare işaretçisi odaklı olarak büyütür")
+                        text: i18n("Magnifies the whole screen around the mouse pointer")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -79,24 +81,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: zoomRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: zoomRadio.checked ? "#007aff" : (zoomRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: zoomRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: zoomRadio.checked ? Kirigami.Theme.highlightColor : (zoomRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: zoomRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: zoomRadio.checked ? 1.0 : 0.0
                             scale: zoomRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -105,7 +107,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             // Option 2: Bölgeyi büyüt
@@ -117,11 +119,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Bölgeyi Büyüt (Büyüteç)")
+                        text: i18nc("@option:check", "Magnify Area (Magnifier)")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("İmlecin etrafındaki pencere alanını büyüteç gibi büyütür")
+                        text: i18n("Magnifies the area around the pointer like a magnifying glass")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -139,24 +141,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: magnifierRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: magnifierRadio.checked ? "#007aff" : (magnifierRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: magnifierRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: magnifierRadio.checked ? Kirigami.Theme.highlightColor : (magnifierRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: magnifierRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: magnifierRadio.checked ? 1.0 : 0.0
                             scale: magnifierRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -165,7 +167,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             // Option 3: Devre dışı
@@ -177,11 +179,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Devre Dışı")
+                        text: i18nc("@item:inlistbox", "Disabled")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yakınlaştırma ve büyüteç efektlerini kapatır")
+                        text: i18n("Turns the zoom and magnifier effects off")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -199,24 +201,24 @@ ColumnLayout {
                         implicitWidth: 20
                         implicitHeight: 20
                         radius: 10
-                        color: disabledRadio.checked ? "#007aff" : "#ffffff"
-                        border.color: disabledRadio.checked ? "#007aff" : (disabledRadio.hovered ? "#007aff" : "#cbd5e1")
+                        color: disabledRadio.checked ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+                        border.color: disabledRadio.checked ? Kirigami.Theme.highlightColor : (disabledRadio.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
                         border.width: disabledRadio.checked ? 0 : 1.5
 
-                        Behavior on color { ColorAnimation { duration: 150 } }
-                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+                        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
                         Rectangle {
                             anchors.centerIn: parent
                             width: 8
                             height: 8
                             radius: 4
-                            color: "#ffffff"
+                            color: Kirigami.Theme.highlightedTextColor
                             opacity: disabledRadio.checked ? 1.0 : 0.0
                             scale: disabledRadio.checked ? 1.0 : 0.3
 
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
-                            Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
+                            Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+                            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutBack } }
                         }
                     }
                 }
@@ -229,7 +231,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yakınlaştırma Seçenekleri")
+        text: i18nc("@title:group", "Zoom Options")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: kcm.zoomMagnifierSettings.zoom || kcm.zoomMagnifierSettings.magnifier
@@ -238,8 +240,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: optionsCol.implicitHeight + Kirigami.Units.largeSpacing * 2
         visible: kcm.zoomMagnifierSettings.zoom || kcm.zoomMagnifierSettings.magnifier
@@ -263,11 +267,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Yakınlaştırma Çarpanı")
+                        text: i18nc("@label:spinbox", "Zoom factor:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Temel büyütme oranını ayarlar (1.05x - 4.00x)")
+                        text: i18n("Sets the base magnification factor (1.05x - 4.00x)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -293,7 +297,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             // Row 2: İşaretçi izlemesi
@@ -305,11 +309,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:listbox", "İşaretçi İzlemesi")
+                        text: i18nc("@label:listbox", "Pointer Tracking")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Fare imlecinin yakınlaştırılmış alan içerisindeki hareketi")
+                        text: i18n("How the zoomed area follows the mouse pointer")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -318,11 +322,11 @@ ColumnLayout {
                 QQC2.ComboBox {
                     id: mouseTrackingCombo
                     model: [
-                        { title: i18nc("@item:inlistbox", "Oransal"), settingIndex: 0 },
-                        { title: i18nc("@item:inlistbox", "Ortalanmış"), settingIndex: 1 },
-                        { title: i18nc("@item:inlistbox", "Ortalanmış (Katı)"), settingIndex: 4 },
-                        { title: i18nc("@item:inlistbox", "İtme"), settingIndex: 2 },
-                        { title: i18nc("@item:inlistbox", "Devre Dışı"), settingIndex: 3 }
+                        { title: i18nc("@item:inlistbox", "Proportional"), settingIndex: 0 },
+                        { title: i18nc("@item:inlistbox", "Centered"), settingIndex: 1 },
+                        { title: i18nc("@item:inlistbox", "Centered (Strict)"), settingIndex: 4 },
+                        { title: i18nc("@item:inlistbox", "Push"), settingIndex: 2 },
+                        { title: i18nc("@item:inlistbox", "Disabled"), settingIndex: 3 }
                     ]
                     textRole: "title"
                     currentIndex: model.findIndex(m => m.settingIndex === kcm.zoomMagnifierSettings.zoomMouseTracking)
@@ -338,7 +342,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             // Row 3: Piksel ızgarası düzeyi
@@ -350,11 +354,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Piksel Izgarası Gösterme Düzeyi")
+                        text: i18nc("@label:spinbox", "Pixel Grid Zoom Level")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Bu yakınlaştırma düzeyinden itibaren piksel çizgilerini göster")
+                        text: i18n("Show pixel grid lines from this zoom level on")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -380,7 +384,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             // Row 4: Ekran içeriğini keskinleştir
@@ -392,11 +396,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Ekran İçeriğini Keskinleştir")
+                        text: i18nc("@option:check", "Sharpen Screen Content")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yakınlaştırıldığında piksel netliğini artıran özel filtre uygula")
+                        text: i18n("Apply a filter that keeps pixels sharp when zoomed in")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -416,7 +420,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             // Row 5: Metin imlecini izle
@@ -428,11 +432,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Metin İmlecini İzle")
+                        text: i18nc("@option:check", "Follow Text Cursor")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yazı yazarken odağı metin imlecine göre otomatik kaydır")
+                        text: i18n("Move the zoomed area to the text cursor while typing")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -453,7 +457,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.zoomMagnifierSettings.magnifier
             }
 
@@ -466,7 +470,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Büyüteç Genişliği")
+                        text: i18nc("@label:spinbox", "Magnifier Width")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -489,7 +493,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
                 visible: kcm.zoomMagnifierSettings.magnifier
             }
 
@@ -502,7 +506,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Büyüteç Yüksekliği")
+                        text: i18nc("@label:spinbox", "Magnifier Height")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -529,7 +533,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Kısayollar ve Sarma Eylemleri")
+        text: i18nc("@title:group", "Shortcuts and Scroll Actions")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: kcm.zoomMagnifierSettings.zoom || kcm.zoomMagnifierSettings.magnifier
@@ -538,8 +542,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         radius: 12
-        color: "#ffffff"
-        border.color: Qt.rgba(0, 0, 0, 0.08)
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.colorSet: Kirigami.Theme.View
+        color: Kirigami.Theme.backgroundColor
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
         border.width: 1
         implicitHeight: shortcutCol.implicitHeight + Kirigami.Units.largeSpacing * 2
         visible: kcm.zoomMagnifierSettings.zoom || kcm.zoomMagnifierSettings.magnifier
@@ -562,11 +568,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label", "Sarma Hareketini Niteleyici Düğmeler")
+                        text: i18nc("@label", "Scroll gesture modifier keys:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Niteleyici tuşa basılı tutarken fare tekerleğini kaydırarak yakınlaştırın")
+                        text: i18n("Zoom by scrolling the mouse wheel while holding a modifier key")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -596,7 +602,7 @@ ColumnLayout {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(0, 0, 0, 0.06)
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
             }
 
             RowLayout {
@@ -607,18 +613,18 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@action:button", "Klavye Kısayolları")
+                        text: i18nc("@action:button", "Keyboard Shortcuts")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yakınlaştırma ve büyütmeyi klavyeden denetlemek için tuş atayın")
+                        text: i18n("Assign keys to control zoom and magnification from the keyboard")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
                 }
 
                 QQC2.Button {
-                    text: i18nc("@action:button", "Kısayolları Yapılandır…")
+                    text: i18nc("@action:button", "Configure Shortcuts…")
                     icon.name: "preferences-desktop-keyboard-shortcut"
                     onClicked: kcm.configureZoomMagnifyShortcuts()
                 }
