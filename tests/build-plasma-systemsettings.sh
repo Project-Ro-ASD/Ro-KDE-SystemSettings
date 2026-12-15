@@ -8,6 +8,8 @@ source "$(dirname "$0")/lib.sh"
 out="${1:?output directory}"
 [[ -f /run/.containerenv || -f /.dockerenv ]] || { echo 'Run in a disposable container.' >&2; exit 1; }
 [[ "$(rpm -E '%{fedora}')" == 44 ]]
+# Fedora's spec downloads from %{stable_kf6}; without kf6-rpm-macros the URL stays literal.
+[[ "$(rpm -E '%{stable_kf6}')" != '%{stable_kf6}' ]] || { echo 'Install kf6-rpm-macros (tests/prepare-fedora44.sh).' >&2; exit 1; }
 
 pkg="$REPO_DIR/packaging/fedora/plasma-systemsettings"
 top="${RPMBUILD_TOPDIR:-$REPO_DIR/.work/plasma-systemsettings}"
