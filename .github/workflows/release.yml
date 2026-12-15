@@ -209,8 +209,8 @@ jobs:
         run: |
           set -euo pipefail
           # Never delete/reuse an existing draft or published release.
-          EXISTING_COUNT="$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate --slurp \
-            --jq '[.[][] | select(.tag_name == env.TAG)] | length')"
+          EXISTING_COUNT="$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate \
+            | jq -s --arg tag "${TAG}" '[.[][] | select(.tag_name == $tag)] | length')"
           [[ "$EXISTING_COUNT" == 0 ]] || { echo 'Release already exists; refusing reuse.' >&2; exit 1; }
 
           RELEASE_JSON="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
