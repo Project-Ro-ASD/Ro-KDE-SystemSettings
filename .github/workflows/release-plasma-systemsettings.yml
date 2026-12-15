@@ -165,8 +165,8 @@ jobs:
           [[ "${#RPMS[@]}" -eq 2 ]]
           [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.x86_64\.rpm$')" -eq 1 ]]
           [[ "$(printf '%s\n' "${RPMS[@]}" | grep -c '\.src\.rpm$')" -eq 1 ]]
-          ! printf '%s\n' "${RPMS[@]}" | grep -qE 'debuginfo|debugsource'
-          ! find bundle -maxdepth 1 -type f -name '*.rpm' | grep -qE '/.*(fc4[0-3]|fc45).*\.rpm$'
+          if printf '%s\n' "${RPMS[@]}" | grep -qE 'debuginfo|debugsource'; then exit 1; fi
+          if find bundle -maxdepth 1 -type f -name '*.rpm' | grep -qE '/.*(fc4[0-3]|fc45).*\.rpm$'; then exit 1; fi
 
       - name: Create or recover draft release
         id: draft
@@ -175,7 +175,7 @@ jobs:
           set -euo pipefail
           EXISTING="$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate --jq ".[] | select(.tag_name == \"${TAG}\") | [.id,.draft,.target_commitish] | @tsv" | head -n1 || true)"
           if [[ -n "$EXISTING" ]]; then
-            IFS=$'\t' read -r EXISTING_ID IS_DRAFT TARGET <<< "$EXISTING"
+            IFS=$'\t' read -r EXISTING_ID IS_DRAFT _ <<< "$EXISTING"
             if [[ "$IS_DRAFT" != "true" ]]; then
               echo "A published release already exists for ${TAG}; refusing reuse." >&2
               exit 1
