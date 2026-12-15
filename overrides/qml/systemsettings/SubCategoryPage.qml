@@ -15,7 +15,7 @@ import "." as RoSidebar
 
 Kirigami.ScrollablePage {
     id: subCategoryColumn
-    title: SettingsNav.level1Title !== "" ? SettingsNav.level1Title : (systemsettings.subCategoryModel.title !== "" ? systemsettings.subCategoryModel.title : i18n("Ayarlar"))
+    title: SettingsNav.level1Title !== "" ? SettingsNav.level1Title : (systemsettings.subCategoryModel.title !== "" ? systemsettings.subCategoryModel.title : i18n("Settings"))
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
@@ -51,7 +51,7 @@ Kirigami.ScrollablePage {
                 id: backNavBtn
                 symbol: "<"
                 enabled: true
-                tooltip: i18n("Geri")
+                tooltip: i18nc("@action:button go back", "Back")
                 onClicked: {
                     SettingsNav.goBack();
                 }
@@ -61,7 +61,7 @@ Kirigami.ScrollablePage {
                 id: forwardNavBtn
                 symbol: ">"
                 enabled: SettingsNav.maxReachedLevel > 1
-                tooltip: i18n("İleri")
+                tooltip: i18nc("keyboard label", "Forward")
                 onClicked: {
                     SettingsNav.goForward();
                 }

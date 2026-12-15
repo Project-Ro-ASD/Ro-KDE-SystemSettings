@@ -9,3 +9,27 @@ msgstr ""
 msgid "Pencere Simge Durumuna"
 msgstr "Pencere Simge Durumuna"
 
+msgid "Global Animation Speed"
+msgstr "Genel Canlandırma Hızı"
+
+msgctxt "@title:slider"
+msgid "Animation speed:"
+msgstr "Canlandırma Hızı"
+
+msgid "Desktop and Window Animations"
+msgstr "Masaüstü ve Pencere Canlandırmaları"
+
+msgid "Window Open/Close"
+msgstr "Pencere Açma/Kapatma"
+
+msgid "Window Maximize"
+msgstr "Pencere Ekranı Kaplama"
+
+msgid "Full Screen Transition"
+msgstr "Tam Ekran Geçişi"
+
+msgid "Peek at Desktop"
+msgstr "Masaüstüne Göz Atma"
+
+msgid "Virtual Desktop Switch"
+msgstr "Sanal Masaüstü Değiştirme"

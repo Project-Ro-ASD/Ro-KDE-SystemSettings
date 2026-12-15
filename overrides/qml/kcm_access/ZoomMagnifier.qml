@@ -25,7 +25,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yakınlaştırma Modu")
+        text: i18nc("@title:group", "Zoom Mode")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -59,11 +59,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check, enable zoom effect", "Tam Ekran Yakınlaştırma")
+                        text: i18nc("@option:check, enable zoom effect", "Full Screen Zoom")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Tüm ekran içeriğini fare işaretçisi odaklı olarak büyütür")
+                        text: i18n("Magnifies the whole screen around the mouse pointer")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -119,11 +119,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Bölgeyi Büyüt (Büyüteç)")
+                        text: i18nc("@option:check", "Magnify Area (Magnifier)")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("İmlecin etrafındaki pencere alanını büyüteç gibi büyütür")
+                        text: i18n("Magnifies the area around the pointer like a magnifying glass")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -179,11 +179,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Devre Dışı")
+                        text: i18nc("@item:inlistbox", "Disabled")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yakınlaştırma ve büyüteç efektlerini kapatır")
+                        text: i18n("Turns the zoom and magnifier effects off")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -231,7 +231,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yakınlaştırma Seçenekleri")
+        text: i18nc("@title:group", "Zoom Options")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: kcm.zoomMagnifierSettings.zoom || kcm.zoomMagnifierSettings.magnifier
@@ -267,11 +267,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Yakınlaştırma Çarpanı")
+                        text: i18nc("@label:spinbox", "Zoom factor:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Temel büyütme oranını ayarlar (1.05x - 4.00x)")
+                        text: i18n("Sets the base magnification factor (1.05x - 4.00x)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -309,11 +309,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:listbox", "İşaretçi İzlemesi")
+                        text: i18nc("@label:listbox", "Pointer Tracking")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Fare imlecinin yakınlaştırılmış alan içerisindeki hareketi")
+                        text: i18n("How the zoomed area follows the mouse pointer")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -322,11 +322,11 @@ ColumnLayout {
                 QQC2.ComboBox {
                     id: mouseTrackingCombo
                     model: [
-                        { title: i18nc("@item:inlistbox", "Oransal"), settingIndex: 0 },
-                        { title: i18nc("@item:inlistbox", "Ortalanmış"), settingIndex: 1 },
-                        { title: i18nc("@item:inlistbox", "Ortalanmış (Katı)"), settingIndex: 4 },
-                        { title: i18nc("@item:inlistbox", "İtme"), settingIndex: 2 },
-                        { title: i18nc("@item:inlistbox", "Devre Dışı"), settingIndex: 3 }
+                        { title: i18nc("@item:inlistbox", "Proportional"), settingIndex: 0 },
+                        { title: i18nc("@item:inlistbox", "Centered"), settingIndex: 1 },
+                        { title: i18nc("@item:inlistbox", "Centered (Strict)"), settingIndex: 4 },
+                        { title: i18nc("@item:inlistbox", "Push"), settingIndex: 2 },
+                        { title: i18nc("@item:inlistbox", "Disabled"), settingIndex: 3 }
                     ]
                     textRole: "title"
                     currentIndex: model.findIndex(m => m.settingIndex === kcm.zoomMagnifierSettings.zoomMouseTracking)
@@ -354,11 +354,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Piksel Izgarası Gösterme Düzeyi")
+                        text: i18nc("@label:spinbox", "Pixel Grid Zoom Level")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Bu yakınlaştırma düzeyinden itibaren piksel çizgilerini göster")
+                        text: i18n("Show pixel grid lines from this zoom level on")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -396,11 +396,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Ekran İçeriğini Keskinleştir")
+                        text: i18nc("@option:check", "Sharpen Screen Content")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yakınlaştırıldığında piksel netliğini artıran özel filtre uygula")
+                        text: i18n("Apply a filter that keeps pixels sharp when zoomed in")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -432,11 +432,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Metin İmlecini İzle")
+                        text: i18nc("@option:check", "Follow Text Cursor")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yazı yazarken odağı metin imlecine göre otomatik kaydır")
+                        text: i18n("Move the zoomed area to the text cursor while typing")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -470,7 +470,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Büyüteç Genişliği")
+                        text: i18nc("@label:spinbox", "Magnifier Width")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -506,7 +506,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Büyüteç Yüksekliği")
+                        text: i18nc("@label:spinbox", "Magnifier Height")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -533,7 +533,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Kısayollar ve Sarma Eylemleri")
+        text: i18nc("@title:group", "Shortcuts and Scroll Actions")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: kcm.zoomMagnifierSettings.zoom || kcm.zoomMagnifierSettings.magnifier
@@ -568,11 +568,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label", "Sarma Hareketini Niteleyici Düğmeler")
+                        text: i18nc("@label", "Scroll gesture modifier keys:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Niteleyici tuşa basılı tutarken fare tekerleğini kaydırarak yakınlaştırın")
+                        text: i18n("Zoom by scrolling the mouse wheel while holding a modifier key")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -613,18 +613,18 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@action:button", "Klavye Kısayolları")
+                        text: i18nc("@action:button", "Keyboard Shortcuts")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Yakınlaştırma ve büyütmeyi klavyeden denetlemek için tuş atayın")
+                        text: i18n("Assign keys to control zoom and magnification from the keyboard")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
                 }
 
                 QQC2.Button {
-                    text: i18nc("@action:button", "Kısayolları Yapılandır…")
+                    text: i18nc("@action:button", "Configure Shortcuts…")
                     icon.name: "preferences-desktop-keyboard-shortcut"
                     onClicked: kcm.configureZoomMagnifyShortcuts()
                 }

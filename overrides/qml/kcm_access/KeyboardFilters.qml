@@ -19,7 +19,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yavaş Tuşlar")
+        text: i18nc("@title:group", "Slow Keys")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -53,11 +53,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Yavaş Tuşları Etkinleştir")
+                        text: i18nc("@option:check", "Enable Slow Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Tuşların algılanması için belirli bir süre basılı tutulması gerekir")
+                        text: i18n("Keys must be held for a while before they are accepted")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -95,7 +95,7 @@ ColumnLayout {
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Tuşun basılmış sayılması için gereken süre (ms)")
+                        text: i18n("How long a key must be held to count as pressed (ms)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -134,7 +134,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Tuşa Basıldığında Ses Çal")
+                        text: i18nc("@option:check", "Play Sound When a Key Is Pressed")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -168,7 +168,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Tuş Kabul Edildiğinde Ses Çal")
+                        text: i18nc("@option:check", "Play Sound When a Key Is Accepted")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -202,7 +202,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Tuş Reddedildiğinde Ses Çal")
+                        text: i18nc("@option:check", "Play Sound When a Key Is Rejected")
                         font.weight: Font.DemiBold
                     }
                 }
@@ -226,7 +226,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Sıçrama Tuşları")
+        text: i18nc("@title:group", "Bounce Keys")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -260,11 +260,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Sıçrama Tuşlarını Etkinleştir")
+                        text: i18nc("@option:check", "Enable Bounce Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Hızlı ve istemsiz peş peşe aynı tuşa basılmaları engeller")
+                        text: i18n("Ignores quick, accidental repeated presses of the same key")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -298,11 +298,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Yoksayma Süresi")
+                        text: i18nc("@label:spinbox", "Ignore Duration")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Aynı tuşa tekrar basılabilmesi için beklenmesi gereken süre (ms)")
+                        text: i18n("How long to wait before the same key is accepted again (ms)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -341,7 +341,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Reddedildiğinde Ses Çal")
+                        text: i18nc("@option:check", "Play Sound When Rejected")
                         font.weight: Font.DemiBold
                     }
                 }

@@ -32,7 +32,7 @@ ColumnLayout {
         Kirigami.Heading {
             level: 4
             font.weight: Font.DemiBold
-            text: i18n("Ekran Ayarları")
+            text: i18n("Display Settings")
             leftPadding: 4
         }
 
@@ -82,7 +82,7 @@ ColumnLayout {
         Kirigami.Heading {
             level: 4
             font.weight: Font.DemiBold
-            text: i18n("Gelişmiş ve Uyumluluk Ayarları")
+            text: i18n("Advanced and Compatibility Settings")
             leftPadding: 4
         }
 
@@ -121,7 +121,7 @@ ColumnLayout {
                         spacing: Kirigami.Units.largeSpacing
 
                         QQC2.Label {
-                            text: i18n("Eski Uygulamalar (X11) Ölçekleme")
+                            text: i18n("Legacy Applications (X11) Scaling")
                             font.weight: Font.DemiBold
                             Layout.preferredWidth: 200
                             color: Kirigami.Theme.textColor
@@ -135,8 +135,8 @@ ColumnLayout {
                             QQC2.ComboBox {
                                 implicitWidth: 220
                                 model: [
-                                    { text: i18nc("The apps themselves should scale", "Uygulama Kendisi Ölçeklesin"), val: true },
-                                    { text: i18nc("The system will perform scaling", "Sistem Tarafından Ölçeklensin"), val: false }
+                                    { text: i18nc("The apps themselves should scale", "Applications Scale Themselves"), val: true },
+                                    { text: i18nc("The system will perform scaling", "Scaled by the System"), val: false }
                                 ]
                                 textRole: "text"
                                 currentIndex: kcm.xwaylandClientsScale ? 0 : 1
@@ -144,7 +144,7 @@ ColumnLayout {
                             }
 
                             Kirigami.ContextualHelpButton {
-                                toolTipText: i18n("Eski X11 uygulamalarının yüksek çözünürlüklü ekranlarda nasıl ölçekleneceğini belirler.")
+                                toolTipText: i18n("Sets how legacy X11 applications are scaled on high-resolution displays.")
                             }
                         }
                     }
@@ -171,7 +171,7 @@ ColumnLayout {
                         spacing: Kirigami.Units.largeSpacing
 
                         QQC2.Label {
-                            text: i18n("Tam Ekran Yırtılmasına İzin Ver")
+                            text: i18n("Allow Tearing in Full Screen")
                             font.weight: Font.DemiBold
                             Layout.preferredWidth: 200
                             color: Kirigami.Theme.textColor
@@ -188,7 +188,7 @@ ColumnLayout {
                             }
 
                             Kirigami.ContextualHelpButton {
-                                toolTipText: i18nc("@info:tooltip", "Tam ekran oyunlarda ve uygulamalarda gecikmeyi azaltmak için ekran yırtılmasına izin verir.")
+                                toolTipText: i18nc("@info:tooltip", "Allows screen tearing to reduce latency in full-screen games and applications.")
                             }
                         }
                     }

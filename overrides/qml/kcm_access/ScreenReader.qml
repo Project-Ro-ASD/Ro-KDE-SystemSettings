@@ -23,8 +23,8 @@ ColumnLayout {
     Kirigami.PlaceholderMessage {
         Layout.fillWidth: true
         icon.name: "preferences-desktop-text-to-speech"
-        text: i18nc("@info Placeholder message title", "Orca Ekran Okuyucusu Kurulu Değil")
-        explanation: i18nc("@info Placeholder message explanation", "Lütfen paket yöneticinizden 'orca' paketini kurun ve bu pencereyi yeniden açın.")
+        text: i18nc("@info Placeholder message title", "The Orca Screen Reader is not installed")
+        explanation: i18nc("@info Placeholder message explanation", "Please install the 'orca' package with your package manager and reopen this window.")
         visible: !screenReaderInstalled
     }
 
@@ -66,11 +66,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Ekran Okuyucusunu Etkinleştir")
+                        text: i18nc("@option:check", "Enable Screen Reader")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ekranda odaklanan metinleri ve öğeleri sesli olarak okur")
+                        text: i18n("Reads focused text and items on the screen aloud")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -104,11 +104,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@action:button", "Orca Ekran Okuyucu Ayarları")
+                        text: i18nc("@action:button", "Orca Screen Reader Settings")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ses sentezleyici, hız, perde ve tuş atamalarını yapılandırın")
+                        text: i18n("Configure the speech synthesizer, rate, pitch and key bindings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -123,7 +123,7 @@ ColumnLayout {
                 }
 
                 QQC2.Button {
-                    text: i18nc("@action:button", "Ayarları Başlat…")
+                    text: i18nc("@action:button", "Open Settings…")
                     icon.name: "preferences-desktop-text-to-speech"
                     onClicked: kcm.launchOrcaConfiguration()
                 }

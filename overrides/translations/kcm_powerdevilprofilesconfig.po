@@ -13,4 +13,3 @@ msgstr "Ekran parlaklığını değiştir"
 msgctxt "@option:check"
 msgid "Change keyboard brightness"
 msgstr "Klavye parlaklığını değiştir"
-

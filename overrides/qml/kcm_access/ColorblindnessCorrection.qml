@@ -16,7 +16,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Renk Körlüğü Düzeltmesi")
+        text: i18nc("@title Category name in sidebar", "Color Blindness Correction")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -50,11 +50,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Renk Körlüğü Filtresini Etkinleştir")
+                        text: i18nc("@option:check", "Enable Color Blindness Filter")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ekranda ayırt etmekte zorlandığınız renk tonlarını uyarlar")
+                        text: i18n("Adjusts color tones that are hard for you to tell apart")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -88,11 +88,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:listbox", "Sorun Yaşanan Renkler")
+                        text: i18nc("@label:listbox", "Affected Colors")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Renk algısı bozukluğu türüne uygun filtreyi seçin")
+                        text: i18n("Choose the filter that matches your type of color vision deficiency")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -103,10 +103,10 @@ ColumnLayout {
                     textRole: "text"
                     valueRole: "value"
                     model: [
-                        { value: 0, text: i18nc("@option", "Kırmızı ve mor (Protanopi)") },
-                        { value: 1, text: i18nc("@option", "Yeşil ve mor (Döteranopi)") },
-                        { value: 2, text: i18nc("@option", "Sarı, yeşil ve mor (Tritanopi)") },
-                        { value: 3, text: i18nc("@option", "Tümü (Gri tonlama modu)") },
+                        { value: 0, text: i18nc("@option", "Red & purple (Protanopia)") },
+                        { value: 1, text: i18nc("@option", "Green & purple (Deuteranopia)") },
+                        { value: 2, text: i18nc("@option", "Yellow, green & purple (Tritanopia)") },
+                        { value: 3, text: i18nc("@option", "All (Grayscale)") },
                     ]
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 13
 
@@ -136,11 +136,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label", "Düzeltme Yoğunluğu")
+                        text: i18nc("@label", "Correction Intensity")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Renk dönüşümünün belirginlik seviyesi")
+                        text: i18n("How strongly colors are transformed")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -215,7 +215,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Renk Önizlemesi")
+        text: i18nc("@title:group", "Color Preview")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: kcm.colorblindnessCorrectionSettings.colorblindnessCorrection
@@ -250,10 +250,10 @@ ColumnLayout {
 
                 Repeater {
                     model: [
-                        { name: i18n("Kırmızılar"), colors: ["#ef4444", "#f97316", "#eab308"] },
-                        { name: i18n("Yeşiller"), colors: ["#22c55e", "#10b981", "#14b8a6"] },
-                        { name: i18n("Maviler"), colors: ["#3b82f6", "#06b6d4", "#6366f1"] },
-                        { name: i18n("Morlar"), colors: ["#8b5cf6", "#a855f7", "#ec4899"] },
+                        { name: i18nc("@title:group for color rectangles", "Reds:"), colors: ["#ef4444", "#f97316", "#eab308"] },
+                        { name: i18nc("@title:group for color rectangles", "Greens:"), colors: ["#22c55e", "#10b981", "#14b8a6"] },
+                        { name: i18nc("@title:group for color rectangles", "Blues:"), colors: ["#3b82f6", "#06b6d4", "#6366f1"] },
+                        { name: i18nc("@title:group for color rectangles", "Purples:"), colors: ["#8b5cf6", "#a855f7", "#ec4899"] },
                     ]
 
                     delegate: ColumnLayout {

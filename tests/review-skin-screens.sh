@@ -19,7 +19,7 @@ xvfb=$!
 trap 'kill $xvfb 2>/dev/null || true' EXIT
 sleep 2
 export DISPLAY=:99 QT_QPA_PLATFORM=xcb XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true \
-    KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde LANG=tr_TR.UTF-8 LANGUAGE=tr \
+    KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde LANG="${REVIEW_LANG:-tr_TR.UTF-8}" LANGUAGE="${REVIEW_LANGUAGE:-tr}" \
     QT_LOGGING_RULES='org.ro.systemsettings.skin=true' QT_FORCE_STDERR_LOGGING=1
 
 own='ro-systemsettings-skin-|qrc:/kcm/|/kcm/|kf\.kcmutils|org/kde/systemsettings|org/kde/kirigami|org/kde/desktop|org/kde/breeze'

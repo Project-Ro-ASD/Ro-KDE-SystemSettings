@@ -93,7 +93,7 @@ KCMUtils.SimpleKCM {
                     }
 
                     QQC2.Label {
-                        text: i18n("KDE Plasma 6 Masaüstü Ortamı • Ro-ASD Tasarım Sistemi")
+                        text: i18n("KDE Plasma 6 Desktop Environment • Ro-ASD Design System")
                         opacity: 0.65
                         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                     }
@@ -136,11 +136,11 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         Kirigami.Heading {
                             level: 3
-                            text: i18n("Tema ve Görünüm")
+                            text: i18n("Theme and Appearance")
                             font.weight: Font.DemiBold
                         }
                         QQC2.Label {
-                            text: i18n("Sistem renk şemasını ve genel arayüz temasını seçin")
+                            text: i18n("Choose the system color scheme and the global theme")
                             opacity: 0.65
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
@@ -213,7 +213,7 @@ KCMUtils.SimpleKCM {
 
                         group: themeGroup
 
-                        text: i18nc("Switch between dark and light look and feel packages automatically", "Otomatik")
+                        text: i18nc("Switch between dark and light look and feel packages automatically", "Automatic")
 
                         checked: kcm.globalsSettings.automaticLookAndFeel
                         onToggled: kcm.globalsSettings.automaticLookAndFeel = true;
@@ -239,7 +239,7 @@ KCMUtils.SimpleKCM {
                             highlight: kcm.globalsSettings.automaticLookAndFeel || kcm.globalsSettings.lookAndFeelPackage != kcm.defaultLookAndFeelPackage
                         }
 
-                        QQC2.ToolTip.text: i18nc("@info:tooltip 1 is the name of a light global theme, 2 is the name of a dark global theme", "Gündüz “%1”, gece “%2” temasını kullan", lightLookAndFeelBox.text, darkLookAndFeelBox.text)
+                        QQC2.ToolTip.text: i18nc("@info:tooltip 1 is the name of a light global theme, 2 is the name of a dark global theme", "Use “%1” by day and “%2” at night", lightLookAndFeelBox.text, darkLookAndFeelBox.text)
                         QQC2.ToolTip.visible: automaticLookAndFeelBox.hovered
                         QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                     }
@@ -301,11 +301,11 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         Kirigami.Heading {
                             level: 3
-                            text: i18n("Masaüstü ve Canlandırma Hızı")
+                            text: i18n("Desktop and Animation Speed")
                             font.weight: Font.DemiBold
                         }
                         QQC2.Label {
-                            text: i18n("Pencere animasyonlarının akıcılığını ve dosya tıklama tercihlerini yapılandırın")
+                            text: i18n("Configure how smooth window animations are and how clicking files behaves")
                             opacity: 0.65
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
@@ -318,7 +318,7 @@ KCMUtils.SimpleKCM {
                     spacing: Kirigami.Units.smallSpacing
 
                     QQC2.Label {
-                        text: i18n("Canlandırma Hızı")
+                        text: i18n("Animation speed")
                         font.weight: Font.Medium
                     }
 
@@ -386,7 +386,7 @@ KCMUtils.SimpleKCM {
                             return index >= 0 ? index : valueMapping.length - 1
                         }
 
-                        Accessible.name: i18nc("@title:slider", "Canlandırma hızı:")
+                        Accessible.name: i18nc("@title:slider", "Animation speed:")
 
                         KCMUtils.SettingStateBinding {
                             configObject: kcm.globalsSettings
@@ -396,13 +396,13 @@ KCMUtils.SimpleKCM {
 
                     RowLayout {
                         QQC2.Label {
-                            text: i18nc("Animation speed", "Yavaş")
+                            text: i18nc("Animation speed", "Slow")
                             opacity: 0.7
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
                         Item { Layout.fillWidth: true }
                         QQC2.Label {
-                            text: i18nc("Animation speed", "Anında")
+                            text: i18nc("Animation speed", "Instant")
                             opacity: 0.7
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }
@@ -415,7 +415,7 @@ KCMUtils.SimpleKCM {
                     spacing: Kirigami.Units.smallSpacing
 
                     QQC2.Label {
-                        text: i18n("Dosyalara ve Klasörlere Tıklamak:")
+                        text: i18nc("part of a sentence: 'Clicking files or folders [opens them/selects them]'", "Clicking files or folders:")
                         font.weight: Font.Medium
                     }
 
@@ -426,7 +426,7 @@ KCMUtils.SimpleKCM {
 
                         QQC2.RadioButton {
                             id: doubleClick
-                            text: i18n("Öğeyi seçer (Açmak için çift tıklayın)")
+                            text: i18n("Selects the item (double-click to open)")
                             checked: !kcm.globalsSettings.singleClick
                             onToggled: kcm.globalsSettings.singleClick = false
                             QQC2.ButtonGroup.group: singleClickGroup
@@ -465,7 +465,7 @@ KCMUtils.SimpleKCM {
 
                         QQC2.RadioButton {
                             id: singleClick
-                            text: i18n("Öğeyi açar (Tek tıklama ile)")
+                            text: i18n("Opens the item (single click)")
                             checked: kcm.globalsSettings.singleClick
                             onToggled: kcm.globalsSettings.singleClick = true
                             QQC2.ButtonGroup.group: singleClickGroup
@@ -509,7 +509,7 @@ KCMUtils.SimpleKCM {
                     readonly property PlasmaCore.Action kcmAction: kcm.kcmAction("kcm_workspace")
                     visible: kcmAction !== null
                     icon.name: "preferences-system-windows"
-                    text: kcmAction?.text ?? i18n("Ek Davranış Ayarları")
+                    text: kcmAction?.text ?? i18nc("@title:group translate as short as possible", "More behavior settings:")
                     onClicked: if (kcmAction) kcmAction.trigger();
                 }
             }
@@ -551,11 +551,11 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         Kirigami.Heading {
                             level: 3
-                            text: i18n("En Sık Kullanılan Sayfalar")
+                            text: i18nc("@title:group for grid of buttons opening kcms", "Most used pages:")
                             font.weight: Font.DemiBold
                         }
                         QQC2.Label {
-                            text: i18n("Sık başvurduğunuz sistem ayarları modüllerine tek tıkla ulaşın")
+                            text: i18n("Reach the settings modules you use most with one click")
                             opacity: 0.65
                             font.pixelSize: Kirigami.Theme.smallFont.pixelSize
                         }

@@ -18,7 +18,7 @@ ColumnLayout {
 
     Dialogs.FileDialog {
         id: fileDialog
-        title: i18nc("@title:window dialog", "Lütfen bir ses dosyası seçin")
+        title: i18nc("@title:window dialog", "Please choose a sound file")
         nameFilters: ["Ses dosyaları (*.ogg *.oga *.wav)"]
         onAccepted: {
             kcm.bellSettings.customBellFile = fileDialog.selectedFile
@@ -68,11 +68,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Sesli Zil")
+                        text: i18nc("@label prefix for checkbox", "Audible bell:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Uyarı ve bildirimlerde sistem sesini çal")
+                        text: i18n("Play the system sound for alerts and notifications")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -106,11 +106,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Özel Zil Sesi")
+                        text: i18nc("@option:check", "Custom Bell Sound")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Varsayılan bip yerine özel bir ses dosyası kullan")
+                        text: i18n("Use a custom sound file instead of the default beep")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -156,7 +156,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Görsel Sistem Zili")
+        text: i18nc("@title:group", "Visual System Bell")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -190,11 +190,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Görsel Zil")
+                        text: i18nc("@label prefix for checkbox", "Visual bell:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Sistem sesi çaldığında ekranı görsel efektle uyar")
+                        text: i18n("Flash the screen when the system bell rings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -228,11 +228,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:radio", "Ekran Renklerini Tersine Çevir")
+                        text: i18nc("@option:radio Invert screen colors when a system bell is rung", "Invert screen colors")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Zil çaldığında tüm ekranın renklerini anlık olarak tersine çevirir")
+                        text: i18n("Briefly inverts the colors of the whole screen when the bell rings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -294,11 +294,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:radio", "Ekranı Yanıp Söndür")
+                        text: i18nc("@option:radio Flash screen when a system bell is rung", "Flash screen")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Zil çaldığında ekranı seçilen renkle parlatır")
+                        text: i18n("Flashes the screen with the chosen color when the bell rings")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -369,11 +369,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Görsel Uyarı Süresi")
+                        text: i18nc("@label:spinbox", "Visual Bell Duration")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Efektin ekranda kalma süresini belirler (ms)")
+                        text: i18n("How long the effect stays on screen (ms)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }

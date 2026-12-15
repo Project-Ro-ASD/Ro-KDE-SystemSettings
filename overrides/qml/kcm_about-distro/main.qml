@@ -106,7 +106,7 @@ KCMUtils.SimpleKCM {
                             implicitHeight: 16
                         }
                         QQC2.Label {
-                            text: i18nc("@title:tab", "Donanım Raporu")
+                            text: i18nc("@title:tab", "Hardware Report")
                             font.weight: Font.Normal
                         }
                     }
@@ -228,7 +228,7 @@ KCMUtils.SimpleKCM {
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18nc("@title:group", "Yazılım Bilgileri")
+                    text: i18nc("@title:group", "Software Information")
                     leftPadding: 4
                 }
 
@@ -355,7 +355,7 @@ KCMUtils.SimpleKCM {
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18nc("@title:group", "Donanım Özellikleri")
+                    text: i18nc("@title:group", "Hardware Information")
                     leftPadding: 4
                 }
 

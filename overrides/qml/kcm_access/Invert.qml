@@ -16,7 +16,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Renkleri Tersine Çevir")
+        text: i18nc("@title:group", "Invert Colors")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -50,11 +50,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Ekran Renklerini Tersine Çevir")
+                        text: i18nc("@option:radio Invert screen colors when a system bell is rung", "Invert screen colors")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Göz yorgunluğunu azaltmak veya okunabilirliği artırmak için ekran renklerini tersine çevirir")
+                        text: i18n("Inverts screen colors to reduce eye strain or improve readability")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -88,18 +88,18 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@action:button", "Tersine Çevirme Kısayolu")
+                        text: i18nc("@action:button", "Invert Shortcut")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Renkleri anında tersine çevirmek için özel bir kısayol tuşu yapılandırın")
+                        text: i18n("Configure a shortcut to invert colors instantly")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
                 }
 
                 QQC2.Button {
-                    text: i18nc("@action:button", "Kısayolları Yapılandır…")
+                    text: i18nc("@action:button", "Configure Shortcuts…")
                     icon.name: "preferences-desktop-keyboard-shortcut"
                     onClicked: kcm.configureInvertShortcuts()
                 }

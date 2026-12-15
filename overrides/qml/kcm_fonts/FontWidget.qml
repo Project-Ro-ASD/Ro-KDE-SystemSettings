@@ -44,7 +44,7 @@ Item {
 
             Layout.preferredWidth: root.width * 0.45
             text: i18nc("%1 is the name of a font type, %2 is the size in points", "%1 %2 pt", root.font.family, root.font.pointSize)
-            Accessible.name: i18nc("Font setting and current value", "%1: %2", root.label, text)
+            Accessible.name: i18nc("TransactioName - TransactionStatus: speed", "%1: %2", root.label, text)
             icon.name: "document-edit"
             padding: Kirigami.Units.smallSpacing * 2
 

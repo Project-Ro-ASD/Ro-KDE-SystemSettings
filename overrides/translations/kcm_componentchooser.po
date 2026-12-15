@@ -47,4 +47,3 @@ msgstr "Telefon Numaraları"
 msgctxt "Map related application’s category’s name"
 msgid "Map"
 msgstr "Harita"
-

@@ -17,7 +17,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Fare Dolaşımı (Numpad Tuşları)")
+        text: i18nc("@title:group", "Mouse Navigation (Numpad Keys)")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -51,11 +51,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Sayısal Tuş Takımı ile Fareyi Taşı")
+                        text: i18nc("@option:check", "Move Pointer with the Numeric Keypad")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Numpad 5 tuşu tıklama, diğer yön tuşları fare hareketini sağlar")
+                        text: i18n("Numpad 5 clicks; the other numpad keys move the pointer")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -89,11 +89,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "İvmelenme Gecikmesi")
+                        text: i18nc("@label:spinbox", "Acceleration Delay")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Tuşa basıldıktan sonra hızlanmanın başlaması için geçen süre (ms)")
+                        text: i18n("Time after a key press before acceleration starts (ms)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -131,11 +131,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Yineleme Aralığı")
+                        text: i18nc("@label:spinbox", "Repeat interval:")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("İmleç adımları arasındaki süre aralığı (ms)")
+                        text: i18n("Interval between pointer steps (ms)")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -209,7 +209,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Maksimum Hız")
+                        text: i18nc("@label:spinbox", "Maximum Speed")
                         font.weight: Font.DemiBold
                     }
                 }

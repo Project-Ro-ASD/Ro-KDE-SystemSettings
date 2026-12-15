@@ -36,7 +36,7 @@ KCM.SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Genel Canlandırma Hızı")
+                    text: i18n("Global Animation Speed")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -74,7 +74,7 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QQC2.Label {
-                                    text: i18n("Canlandırma Hızı")
+                                    text: i18nc("@title:slider", "Animation speed:")
                                     font.weight: Font.DemiBold
                                     color: Kirigami.Theme.textColor
                                     Layout.preferredWidth: 200
@@ -86,7 +86,7 @@ KCM.SimpleKCM {
                                     spacing: 8
 
                                     QQC2.Label {
-                                        text: i18nc("Animation speed", "Yavaş")
+                                        text: i18nc("Animation speed", "Slow")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                     }
@@ -170,7 +170,7 @@ KCM.SimpleKCM {
                                     }
 
                                     QQC2.Label {
-                                        text: i18nc("Animation speed", "Anında")
+                                        text: i18nc("Animation speed", "Instant")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                     }
@@ -190,7 +190,7 @@ KCM.SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Masaüstü ve Pencere Canlandırmaları")
+                    text: i18n("Desktop and Window Animations")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -217,12 +217,12 @@ KCM.SimpleKCM {
 
                         Repeater {
                             model: [
-                                {"animationsModel": kcm.windowOpenCloseAnimations,  "label": i18n("Pencere Açma/Kapatma")        },
-                                {"animationsModel": kcm.windowMaximizeAnimations,   "label": i18n("Pencere Ekranı Kaplama")     },
+                                {"animationsModel": kcm.windowOpenCloseAnimations,  "label": i18n("Window Open/Close")        },
+                                {"animationsModel": kcm.windowMaximizeAnimations,   "label": i18n("Window Maximize")     },
                                 {"animationsModel": kcm.windowMinimizeAnimations,   "label": i18n("Pencere Simge Durumuna")     },
-                                {"animationsModel": kcm.windowFullscreenAnimations, "label": i18n("Tam Ekran Geçişi")           },
-                                {"animationsModel": kcm.peekDesktopAnimations,      "label": i18n("Masaüstüne Göz Atma")         },
-                                {"animationsModel": kcm.virtualDesktopAnimations,   "label": i18n("Sanal Masaüstü Değiştirme")   }
+                                {"animationsModel": kcm.windowFullscreenAnimations, "label": i18n("Full Screen Transition")           },
+                                {"animationsModel": kcm.peekDesktopAnimations,      "label": i18n("Peek at Desktop")         },
+                                {"animationsModel": kcm.virtualDesktopAnimations,   "label": i18n("Virtual Desktop Switch")   }
                             ]
                             delegate: ColumnLayout {
                                 Layout.fillWidth: true

@@ -45,4 +45,3 @@ msgstr "Öntanımlı kullanıcı"
 msgctxt "@label"
 msgid "Default session"
 msgstr "Öntanımlı oturum"
-

@@ -9,7 +9,49 @@ msgstr ""
 msgid "Bu Bilgisayar"
 msgstr "Bu Bilgisayar"
 
+msgid "KDE Plasma 6 Desktop Environment • Ro-ASD Design System"
+msgstr "KDE Plasma 6 Masaüstü Ortamı • Ro-ASD Tasarım Sistemi"
+
+msgid "Theme and Appearance"
+msgstr "Tema ve Görünüm"
+
+msgid "Choose the system color scheme and the global theme"
+msgstr "Sistem renk şemasını ve genel arayüz temasını seçin"
+
+msgid "Desktop and Animation Speed"
+msgstr "Masaüstü ve Canlandırma Hızı"
+
+msgid "Configure how smooth window animations are and how clicking files behaves"
+msgstr "Pencere animasyonlarının akıcılığını ve dosya tıklama tercihlerini yapılandırın"
+
+msgid "Animation speed"
+msgstr "Canlandırma Hızı"
+
+msgctxt "part of a sentence: 'Clicking files or folders [opens them/selects them]'"
+msgid "Clicking files or folders:"
+msgstr "Dosyalara ve Klasörlere Tıklamak:"
+
+msgid "Selects the item (double-click to open)"
+msgstr "Öğeyi seçer (Açmak için çift tıklayın)"
+
+msgid "Opens the item (single click)"
+msgstr "Öğeyi açar (Tek tıklama ile)"
+
+msgctxt "@title:group translate as short as possible"
+msgid "More behavior settings:"
+msgstr "Ek Davranış Ayarları"
+
+msgctxt "@title:group for grid of buttons opening kcms"
+msgid "Most used pages:"
+msgstr "En Sık Kullanılan Sayfalar"
+
+msgid "Reach the settings modules you use most with one click"
+msgstr "Sık başvurduğunuz sistem ayarları modüllerine tek tıkla ulaşın"
+
 msgctxt "Switch between dark and light look and feel packages automatically"
-msgid "Otomatik"
+msgid "Automatic"
 msgstr "Otomatik"
 
+msgctxt "@info:tooltip 1 is the name of a light global theme, 2 is the name of a dark global theme"
+msgid "Use “%1” by day and “%2” at night"
+msgstr "Gündüz “%1”, gece “%2” temasını kullan"

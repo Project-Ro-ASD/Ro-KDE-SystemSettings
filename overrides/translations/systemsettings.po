@@ -6,12 +6,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: tr\n"
 
-msgid "Geri"
-msgstr "Geri"
-
-msgid "Ayarlar"
-msgstr "Ayarlar"
-
 msgctxt "@title Category name in sidebar"
 msgid "Zoom & Magnifier"
 msgstr "Yakınlaştırma ve Büyüteç"
@@ -52,3 +46,13 @@ msgctxt "@title Category name in sidebar, shake pointer to find it"
 msgid "Shake Pointer"
 msgstr "İşaretçiyi Salla"
 
+msgctxt "keyboard label"
+msgid "Forward"
+msgstr "İleri"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "Category"
+msgid "Accessibility"
+msgstr "Erişilebilirlik"

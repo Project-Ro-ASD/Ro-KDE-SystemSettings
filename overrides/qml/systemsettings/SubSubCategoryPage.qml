@@ -85,7 +85,7 @@ Kirigami.ScrollablePage {
                 id: backNavBtn
                 symbol: "<"
                 enabled: true
-                tooltip: i18n("Geri")
+                tooltip: i18nc("@action:button go back", "Back")
                 onClicked: {
                     SettingsNav.goBack();
                 }
@@ -95,7 +95,7 @@ Kirigami.ScrollablePage {
                 id: forwardNavBtn
                 symbol: ">"
                 enabled: false
-                tooltip: i18n("İleri")
+                tooltip: i18nc("keyboard label", "Forward")
             }
 
             QQC2.Label {
@@ -103,7 +103,7 @@ Kirigami.ScrollablePage {
                 color: sidebarPalette.windowText
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: SettingsNav.level2Title !== "" ? SettingsNav.level2Title : i18n("Erişilebilirlik")
+                text: SettingsNav.level2Title !== "" ? SettingsNav.level2Title : i18nc("Category", "Accessibility")
                 font.bold: true
                 font.pixelSize: 14
                 verticalAlignment: Text.AlignVCenter

@@ -66,13 +66,13 @@ Kirigami.ScrollablePage {
             NavButton {
                 symbol: "<"
                 enabled: false
-                tooltip: i18n("Geri")
+                tooltip: i18nc("@action:button go back", "Back")
             }
 
             NavButton {
                 symbol: ">"
                 enabled: SettingsNav.maxReachedLevel > 0
-                tooltip: i18n("İleri")
+                tooltip: i18nc("keyboard label", "Forward")
                 onClicked: {
                     SettingsNav.goForward();
                 }

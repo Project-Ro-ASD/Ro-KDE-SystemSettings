@@ -19,7 +19,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Yapışkan Tuşlar")
+        text: i18nc("@title:group", "Sticky Keys")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -53,11 +53,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Yapışkan Tuşlar")
+                        text: i18nc("@option:check", "Sticky Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Ctrl, Alt, Shift tuşlarını basılı tutmak yerine sırayla basarak kullanın")
+                        text: i18n("Use Ctrl, Alt and Shift by pressing them in sequence instead of holding them")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -91,11 +91,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Yapışkan Tuşları Kilitle")
+                        text: i18nc("@option:check", "Lock Sticky Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Bir niteleyici tuşa iki kez art arda basıldığında kilitli kalır")
+                        text: i18n("A modifier key stays locked after it is pressed twice in a row")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -130,11 +130,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "İki Tuşa Aynı Anda Basıldığında Kapat")
+                        text: i18nc("@option:check", "Turn Off When Two Keys Are Pressed Together")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Aynı anda iki tuşa basıldığında yapışkan tuş modunu otomatik sonlandır")
+                        text: i18n("Turn sticky keys off when two keys are pressed at the same time")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -169,11 +169,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Niteleyici Tuşlarda Ses Çal")
+                        text: i18nc("@option:check", "Play Sound for Modifier Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Niteleyici bir tuşa basıldığında, kilitlendiğinde veya bırakıldığında ses çal")
+                        text: i18n("Play a sound when a modifier key is pressed, locked or released")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -198,7 +198,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Kilitleme Tuşları ve Geri Bildirim")
+        text: i18nc("@title:group", "Lock Keys and Feedback")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -232,11 +232,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Kilitleme Tuşlarında Ses Çal")
+                        text: i18nc("@option:check", "Play Sound for Lock Keys")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Caps Lock, Num Lock veya Scroll Lock tuşlarına basıldığında sesle uyar")
+                        text: i18n("Play a sound when Caps Lock, Num Lock or Scroll Lock is pressed")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }

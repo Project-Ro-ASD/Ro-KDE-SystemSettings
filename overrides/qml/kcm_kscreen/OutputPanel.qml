@@ -47,7 +47,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekranı Etkinleştir")
+                text: i18n("Enable Display")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -100,7 +100,7 @@ ColumnLayout {
 
                 QQC2.Button {
                     visible: root.enabledOutputs.count >= 3
-                    text: i18n("Öncelikleri Değiştir…")
+                    text: i18n("Change Priorities…")
                     icon.name: "document-edit"
                     onClicked: root.reorder();
                 }
@@ -163,7 +163,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekran Çözünürlüğü")
+                text: i18n("Display Resolution")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -221,7 +221,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Arayüz Ölçeği")
+                text: i18n("Interface Scale")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -304,7 +304,7 @@ ColumnLayout {
                         top:  Math.max(spinbox.from, spinbox.to) * spinbox.factor
                     }
                     textFromValue: (value, locale) =>
-                        i18nc("Global scale factor expressed in percentage form", "%%1",
+                        i18nc("Global scale factor expressed in percentage form", "%1%",
                             parseFloat(value * 1.0 / factor * 100.0))
                     valueFromText: (text, locale) =>
                         Number.fromLocaleString(locale, text.replace("%", "")) * factor / 100.0
@@ -336,7 +336,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekran Yönelimi")
+                text: i18n("Display Orientation")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -369,7 +369,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Yenileme Hızı")
+                text: i18n("Refresh rate:")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -428,7 +428,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Uyarlanabilir Eşitleme (VRR)")
+                text: i18n("Adaptive Sync (VRR)")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -474,7 +474,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("RGB Renk Aralığı")
+                text: i18n("RGB Color Range")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -531,7 +531,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Renk Profili")
+                text: i18nc("@label:listbox", "Color profile:")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -586,7 +586,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Yüksek Dinamik Aralık (HDR)")
+                text: i18n("High Dynamic Range (HDR)")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -633,7 +633,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("HDR Parlaklık Kalibrasyonu")
+                text: i18n("HDR Brightness Calibration")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -687,7 +687,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekran Parlaklığı")
+                text: i18nc("Note this is a KRunner keyword, it should end with a space", "screen brightness ")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -789,7 +789,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Genişletilmiş Dinamik Aralık (EDR)")
+                text: i18n("Extended Dynamic Range (EDR)")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -836,7 +836,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Ekranı Yansıt")
+                text: i18n("Mirror Display")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor

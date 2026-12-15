@@ -16,7 +16,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "İşaretçiyi Salla Efekti")
+        text: i18nc("@title:group", "Shake Pointer Effect")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }
@@ -50,11 +50,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@option:check", "Bulmak İçin İşaretçiyi Salla")
+                        text: i18nc("@option:check", "Shake Pointer to Find It")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Fareyi hızlıca salladığınızda işaretçiyi anlık olarak büyüterek bulmanızı kolaylaştırır")
+                        text: i18n("Briefly enlarges the pointer when you shake the mouse, so it is easy to find")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }
@@ -88,11 +88,11 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label", "Büyütme Düzeyi")
+                        text: i18nc("@label", "Magnification")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {
-                        text: i18n("Sallama anında imlecin ulaşacağı maksimum büyüklük")
+                        text: i18n("Largest size the pointer reaches while shaking")
                         font: Kirigami.Theme.smallFont
                         opacity: 0.75
                     }

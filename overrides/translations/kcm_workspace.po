@@ -61,4 +61,3 @@ msgstr "Diğer seçenekleri göstermek için bırakırken <shortcut>Shift</short
 msgctxt "@info:whatsthis contextualhelpbutton tooltip"
 msgid "Tablet Mode enabled when touchscreen detected without keyboard/mouse"
 msgstr "Klavye/fare olmadan dokunmatik ekran algılandığında Tablet Kipi etkinleşir"
-

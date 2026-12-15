@@ -36,7 +36,7 @@ SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Yazılım Güncelleme Tercihleri")
+                    text: i18n("Software Update Preferences")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -80,12 +80,12 @@ SimpleKCM {
                                     spacing: 2
 
                                     QQC2.Label {
-                                        text: i18n("Güncellemeleri Otomatik Olarak İndir")
+                                        text: i18n("Download Updates Automatically")
                                         font.weight: Font.DemiBold
                                         color: Kirigami.Theme.textColor
                                     }
                                     QQC2.Label {
-                                        text: i18n("Güncellemeler çıktığında arka planda otomatik hazırlanır")
+                                        text: i18n("Updates are prepared in the background as soon as they are available")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                         wrapMode: Text.Wrap
@@ -135,12 +135,12 @@ SimpleKCM {
                                     spacing: 2
 
                                     QQC2.Label {
-                                        text: autoSwitch.checked ? i18n("Güncelleme Denetleme Sıklığı") : i18n("Bildirim Gönderme Sıklığı")
+                                        text: autoSwitch.checked ? i18n("Update Check Frequency") : i18n("Notification Frequency")
                                         font.weight: Font.DemiBold
                                         color: Kirigami.Theme.textColor
                                     }
                                     QQC2.Label {
-                                        text: i18n("Sistemin yeni yazılım sürümlerini kontrol etme aralığı")
+                                        text: i18n("How often the system checks for new software versions")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                         wrapMode: Text.Wrap
@@ -208,7 +208,7 @@ SimpleKCM {
 
                 Kirigami.Heading {
                     level: 4
-                    text: i18n("Sistem Güncellemelerini Uygula")
+                    text: i18n("Apply system updates:")
                     font.weight: Font.DemiBold
                     leftPadding: 4
                 }
@@ -251,12 +251,12 @@ SimpleKCM {
                                     spacing: 2
 
                                     QQC2.Label {
-                                        text: i18n("Yeniden Başlatırken Uygula (Çevrimdışı)")
+                                        text: i18n("Apply on Restart (Offline)")
                                         font.weight: Font.DemiBold
                                         color: Kirigami.Theme.textColor
                                     }
                                     QQC2.Label {
-                                        text: i18n("Sistem kararlılığını en üst düzeye çıkarmak için önerilir")
+                                        text: i18n("Recommended for the most stable system")
                                         font: Kirigami.Theme.smallFont
                                         color: Kirigami.Theme.disabledTextColor
                                         wrapMode: Text.Wrap

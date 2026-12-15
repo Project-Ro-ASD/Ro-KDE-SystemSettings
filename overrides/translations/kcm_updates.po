@@ -1,0 +1,34 @@
+# Ro-ASD additions to the upstream "kcm_updates" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Software Update Preferences"
+msgstr "Yazılım Güncelleme Tercihleri"
+
+msgid "Download Updates Automatically"
+msgstr "Güncellemeleri Otomatik Olarak İndir"
+
+msgid "Updates are prepared in the background as soon as they are available"
+msgstr "Güncellemeler çıktığında arka planda otomatik hazırlanır"
+
+msgid "Update Check Frequency"
+msgstr "Güncelleme Denetleme Sıklığı"
+
+msgid "Notification Frequency"
+msgstr "Bildirim Gönderme Sıklığı"
+
+msgid "How often the system checks for new software versions"
+msgstr "Sistemin yeni yazılım sürümlerini kontrol etme aralığı"
+
+msgid "Apply system updates:"
+msgstr "Sistem Güncellemelerini Uygula"
+
+msgid "Apply on Restart (Offline)"
+msgstr "Yeniden Başlatırken Uygula (Çevrimdışı)"
+
+msgid "Recommended for the most stable system"
+msgstr "Sistem kararlılığını en üst düzeye çıkarmak için önerilir"

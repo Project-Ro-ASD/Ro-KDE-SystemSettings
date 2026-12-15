@@ -17,7 +17,7 @@ import org.kde.plasma.kcm.fonts as FontsKCM
 
 KCM.SimpleKCM {
     id: root
-    title: i18n("Yazı Tipleri")
+    title: i18nc("Category", "Fonts")
     globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
 
     background: Rectangle {
@@ -212,7 +212,7 @@ KCM.SimpleKCM {
                     id: adjustAllButton
                     objectName: "roAdjustAllFonts"
                     Layout.alignment: Qt.AlignRight
-                    text: i18n("Tümünü Ayarla…")
+                    text: i18n("Adjust All…")
                     icon.name: "font-select-symbolic"
                     highlighted: true
                     padding: Kirigami.Units.smallSpacing * 2
@@ -262,7 +262,7 @@ KCM.SimpleKCM {
                             Layout.fillWidth: true
                             Layout.bottomMargin: Kirigami.Units.smallSpacing
                             level: 4
-                            text: i18n("Sistem yazı tipleri")
+                            text: i18n("System Fonts")
                             wrapMode: Text.WordWrap
                             color: pagePalette.text
                             font.weight: Font.DemiBold
@@ -271,7 +271,7 @@ KCM.SimpleKCM {
                         FontWidget {
                             foregroundColor: pagePalette.text
                             id: generalFontWidget
-                            label: i18n("Genel yazı tipi")
+                            label: i18n("General font")
                             tooltipText: i18n("Select general font")
                             category: "font"
                             font: kcm.fontsSettings.font
@@ -292,7 +292,7 @@ KCM.SimpleKCM {
                         FontWidget {
                             foregroundColor: pagePalette.text
                             id: fixedWidthFontWidget
-                            label: i18n("Sabit genişlikli yazı tipi")
+                            label: i18n("Fixed width font")
                             tooltipText: i18n("Select fixed width font")
                             category: "fixed"
                             font: kcm.fontsSettings.fixed
@@ -313,7 +313,7 @@ KCM.SimpleKCM {
                         FontWidget {
                             foregroundColor: pagePalette.text
                             id: smallFontWidget
-                            label: i18n("Küçük yazı tipi")
+                            label: i18n("Small font")
                             tooltipText: i18n("Select small font")
                             category: "smallestReadableFont"
                             font: kcm.fontsSettings.smallestReadableFont
@@ -334,7 +334,7 @@ KCM.SimpleKCM {
                         FontWidget {
                             foregroundColor: pagePalette.text
                             id: toolbarFontWidget
-                            label: i18n("Araç çubuğu yazı tipi")
+                            label: i18n("Toolbar font")
                             tooltipText: i18n("Select toolbar font")
                             category: "toolBarFont"
                             font: kcm.fontsSettings.toolBarFont
@@ -355,7 +355,7 @@ KCM.SimpleKCM {
                         FontWidget {
                             foregroundColor: pagePalette.text
                             id: menuFontWidget
-                            label: i18n("Menü yazı tipi")
+                            label: i18n("Menu font")
                             tooltipText: i18n("Select menu font")
                             category: "menuFont"
                             font: kcm.fontsSettings.menuFont
@@ -375,7 +375,7 @@ KCM.SimpleKCM {
 
                         FontWidget {
                             foregroundColor: pagePalette.text
-                            label: i18n("Pencere başlığı yazı tipi")
+                            label: i18n("Window title font")
                             tooltipText: i18n("Select window title font")
                             category: "activeFont"
                             font: kcm.fontsSettings.activeFont
@@ -416,7 +416,7 @@ KCM.SimpleKCM {
                             Layout.fillWidth: true
                             Layout.bottomMargin: Kirigami.Units.smallSpacing
                             level: 4
-                            text: i18n("İşleme ve kenar yumuşatma")
+                            text: i18n("Rendering and Anti-Aliasing")
                             wrapMode: Text.WordWrap
                             color: pagePalette.text
                             font.weight: Font.DemiBold
@@ -438,7 +438,7 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QtControls.Label {
-                                    text: i18n("Kenar Yumuşatma (Anti-Aliasing)")
+                                    text: i18n("Anti-Aliasing")
                                     font.weight: Font.DemiBold
                                     color: pagePalette.text
                                     Layout.fillWidth: true
@@ -447,7 +447,7 @@ KCM.SimpleKCM {
 
                                 QtControls.Switch {
                                     id: antiAliasingCheckBox
-                                    Accessible.name: i18n("Kenar yumuşatma")
+                                    Accessible.name: i18n("Anti-Aliasing:")
                                     indicator: Rectangle {
                                         implicitWidth: Kirigami.Units.gridUnit * 2
                                         implicitHeight: Kirigami.Units.gridUnit
@@ -638,7 +638,7 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QtControls.Label {
-                                    text: i18n("Alt Piksel Oluşturma")
+                                    text: i18n("Sub-pixel Rendering")
                                     font.weight: Font.DemiBold
                                     color: pagePalette.text
                                     Layout.fillWidth: true
@@ -686,7 +686,7 @@ KCM.SimpleKCM {
                                 spacing: Kirigami.Units.largeSpacing
 
                                 QtControls.Label {
-                                    text: i18n("Yazı tipi ipuçları (Hinting)")
+                                    text: i18n("Hinting")
                                     font.weight: Font.DemiBold
                                     color: pagePalette.text
                                     Layout.fillWidth: true

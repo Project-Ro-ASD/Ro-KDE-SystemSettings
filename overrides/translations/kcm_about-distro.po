@@ -10,3 +10,14 @@ msgctxt "@title:tab"
 msgid "Bu Bilgisayar"
 msgstr "Bu Bilgisayar"
 
+msgctxt "@title:tab"
+msgid "Hardware Report"
+msgstr "Donanım Raporu"
+
+msgctxt "@title:group"
+msgid "Software Information"
+msgstr "Yazılım Bilgileri"
+
+msgctxt "@title:group"
+msgid "Hardware Information"
+msgstr "Donanım Özellikleri"
