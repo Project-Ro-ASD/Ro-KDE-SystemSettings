@@ -1,5 +1,8 @@
 QTabBar {
     qproperty-drawBase: 0;
+    /* Ro: show whole tab names; scroll arrows instead of "G..." in narrow panes */
+    qproperty-elideMode: ElideNone;
+    qproperty-usesScrollButtons: 1;
     background: transparent;
     border: none;
     margin: 6px 12px;
@@ -8,8 +11,8 @@ QTabBar::tab {
     background: palette(button);
     color: palette(text);
     border-radius: 16px;
-    padding: 7px 20px;
-    margin: 4px 6px;
+    padding: 6px 12px;
+    margin: 3px 3px;
     font-weight: 600;
     border: 1px solid palette(mid);
 }
@@ -21,6 +24,26 @@ QTabBar::tab:selected {
 QTabBar::tab:hover:!selected {
     background: palette(button);
     color: palette(text);
+}
+QTabBar QToolButton {
+    background-color: palette(button);
+    border: 1px solid palette(mid);
+    border-radius: 8px;
+    padding: 2px;
+    color: palette(button-text);
+}
+QTabBar QToolButton:hover {
+    background-color: palette(midlight);
+    border-color: palette(mid);
+    color: palette(button-text);
+}
+QTabBar QToolButton:pressed {
+    background-color: palette(mid);
+}
+QTabBar QToolButton:disabled {
+    background-color: palette(button);
+    border-color: palette(mid);
+    color: palette(button-text);
 }
 QTabWidget::pane {
     border: none;
