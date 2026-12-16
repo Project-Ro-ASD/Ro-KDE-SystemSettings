@@ -63,7 +63,8 @@ T.Button {
             }
             return Kirigami.Theme.textColor;
         }
-        defaultIconColor: color
+        // Ro: no defaultIconColor; tinting paints full-colour icons (e.g. Papirus preferences-desktop) as a solid square.
+        // Monochrome Ro icons already follow the colour scheme through the icon engine.
     }
 
     background: Rectangle {
