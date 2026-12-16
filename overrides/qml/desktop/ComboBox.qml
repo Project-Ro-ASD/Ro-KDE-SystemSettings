@@ -15,9 +15,25 @@ T.ComboBox {
     Kirigami.Theme.colorSet: editable ? Kirigami.Theme.View : Kirigami.Theme.Button
     Kirigami.Theme.inherit: false
 
+    readonly property real fullTextWidth: fullTextMetrics.width
+
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
-                            implicitContentWidth + leftPadding + rightPadding,
+                            fullTextWidth + leftPadding + rightPadding,
                             140)
+
+    TextMetrics {
+        id: fullTextMetrics
+        font: controlRoot.font
+        text: controlRoot.editable ? controlRoot.editText : controlRoot.displayText
+    }
+
+    TextMetrics {
+        id: elidedTextMetrics
+        font: controlRoot.font
+        text: controlRoot.displayText
+        elide: Text.ElideRight
+        elideWidth: Math.max(0, controlRoot.availableWidth)
+    }
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding,
                              32)
@@ -57,7 +73,7 @@ T.ComboBox {
         topPadding: 0
         bottomPadding: 0
 
-        text: controlRoot.editable ? controlRoot.editText : controlRoot.displayText
+        text: controlRoot.editable ? controlRoot.editText : elidedTextMetrics.elidedText
         font: controlRoot.font
         color: controlRoot.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
         verticalAlignment: Text.AlignVCenter
@@ -73,7 +89,7 @@ T.ComboBox {
     }
 
     background: Rectangle {
-        implicitWidth: 140
+        implicitWidth: 0
         implicitHeight: 32
         radius: height / 2
 
