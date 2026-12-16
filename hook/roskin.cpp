@@ -8,6 +8,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QDirIterator>
+#include <QEvent>
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
@@ -19,6 +20,7 @@
 #include <QQmlEngine>
 #include <QSet>
 #include <QTemporaryDir>
+#include <QTimer>
 #include <QUrl>
 
 #include <KLocalizedString>
@@ -31,6 +33,35 @@ Q_LOGGING_CATEGORY(ROSKIN, "org.ro.systemsettings.skin", QtInfoMsg)
 
 namespace
 {
+// Qt caches palette() brushes in QSS. Refresh once after the palette settles.
+class PaletteRefresh final : public QObject
+{
+public:
+    explicit PaletteRefresh(QApplication *app)
+        : QObject(app)
+    {
+        app->installEventFilter(this);
+    }
+
+    bool eventFilter(QObject *receiver, QEvent *event) override
+    {
+        if (receiver == qApp && event->type() == QEvent::ApplicationPaletteChange && !m_pending) {
+            m_pending = true;
+            QTimer::singleShot(0, this, [this] {
+                const QString sheet = qApp->styleSheet();
+                if (!sheet.isEmpty()) {
+                    qApp->setStyleSheet(sheet);
+                }
+                m_pending = false;
+            });
+        }
+        return false;
+    }
+
+private:
+    bool m_pending = false;
+};
+
 struct Group {
     QString id;
     bool active = false;
@@ -359,6 +390,8 @@ void install(QQmlEngine *engine)
     if (!qss.isEmpty()) {
         if (QFile file(qss); file.open(QIODevice::ReadOnly)) {
             qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
+            static auto *const refresh = new PaletteRefresh(qApp);
+            Q_UNUSED(refresh)
         }
     }
 }
