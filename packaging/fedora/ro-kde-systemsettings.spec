@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.2.0
+Version:        0.2.1
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -80,6 +80,13 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Wed Dec 16 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.1-1.roasd1
+- Refresh the button palette when the colour scheme changes.
+- Buttons with an icon show their text again (Qt 6.11 dropped the mnemonic
+  label next to an icon).
+- Tabs of QWidget modules and combo boxes no longer clip their text in a
+  normal-size window.
+
 * Tue Dec 15 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.0-1.roasd1
 - Ship the Ro page as a regular System Settings KCM with its own Ro category.
 - Remove the ro-systemsettings launcher, the inactive preload library, the
