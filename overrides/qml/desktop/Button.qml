@@ -52,7 +52,9 @@ T.Button {
         display: controlRoot.display
 
         icon: controlRoot.icon
-        text: controlRoot.Kirigami.MnemonicData.mnemonicLabel
+        // Ro: IconLabel draws no text next to an icon when the label carries a mnemonic "&"
+        // (Qt 6.11); show the plain text, "&&" stays a literal ampersand.
+        text: String(controlRoot.text ?? "").replace(/&&/g, "\u0001").replace(/&/g, "").replace(/\u0001/g, "&")
         font: controlRoot.font
         color: {
             if (!controlRoot.enabled) return Kirigami.Theme.disabledTextColor;
