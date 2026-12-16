@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.2.1
+Version:        0.2.2
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -80,6 +80,11 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Thu Dec 17 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.2-1.roasd1
+- Button and tool button icons are no longer tinted with the text colour;
+  full-colour icons (e.g. preferences-desktop, hwinfo) no longer show as a
+  solid square.
+
 * Wed Dec 16 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.1-1.roasd1
 - Refresh the button palette when the colour scheme changes.
 - Buttons with an icon show their text again (Qt 6.11 dropped the mnemonic
