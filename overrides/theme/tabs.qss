@@ -200,3 +200,9 @@ QComboBox::drop-down {
     border-top-right-radius: 16px;
     border-bottom-right-radius: 16px;
 }
+
+/* Ro: the page footer (Apply, Defaults, Reset) must look clearly inactive
+   when there is nothing to apply. */
+ModuleView QDialogButtonBox QPushButton:disabled {
+    color: palette(mid);
+}

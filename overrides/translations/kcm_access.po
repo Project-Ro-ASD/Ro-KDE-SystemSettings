@@ -7,15 +7,15 @@ msgstr ""
 "Language: tr\n"
 
 msgctxt "@title:group"
-msgid "Sesli Sistem Zili"
+msgid "Audible System Bell"
 msgstr "Sesli Sistem Zili"
 
 msgctxt "@label:spinbox"
-msgid "Kabul Gecikmesi"
+msgid "Acceptance Delay"
 msgstr "Kabul Gecikmesi"
 
 msgctxt "@title:group"
-msgid "Ekran Okuyucusu (Orca)"
+msgid "Screen Reader (Orca)"
 msgstr "Ekran Okuyucusu (Orca)"
 
 msgctxt "@label:spinbox"
@@ -392,3 +392,6 @@ msgstr "Bulmak İçin İşaretçiyi Salla"
 msgctxt "@label"
 msgid "Magnification"
 msgstr "Büyütme Düzeyi"
+
+msgid "Sound files (*.ogg *.oga *.wav)"
+msgstr "Ses dosyaları (*.ogg *.oga *.wav)"

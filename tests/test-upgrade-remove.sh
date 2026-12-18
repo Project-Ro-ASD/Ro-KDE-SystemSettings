@@ -20,7 +20,12 @@ for old in overrides.rcc tabs.qss qml systemsettings locale applications; do
     test ! -e "/usr/share/ro-kde-systemsettings/$old"
 done
 test ! -e /usr/share/applications/ro-systemsettings.desktop
-QT_QPA_PLATFORM=offscreen kcmshell6 --list | grep -E '^kcm_ro_settings\b'
+for kcm in "${RO_KCMS[@]}"; do
+    QT_QPA_PLATFORM=offscreen kcmshell6 --list | grep -E "^$kcm\\b"
+done
+# 0.2.x had one Ro page in its own Ro category.
+test ! -e /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so
+test ! -e /usr/share/systemsettings/categories/settings-ro.desktop
 verify_fedora
 rpm -ql ro-kde-systemsettings > /tmp/ro-systemsettings-installed-files
 dnf remove -y ro-kde-systemsettings

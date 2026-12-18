@@ -38,7 +38,7 @@ Kirigami.ApplicationItem {
 
     readonly property Item subSubCategoryColumn: accessibilityLoader.item
 
-    // This navigation page is unused for most KCMs. Keep it after first use;
+    // Level-2 list: Accessibility pages or a subcategory's modules. Keep it after first use;
     // do not unload KCMs or discard settings when navigating back.
     Loader {
         id: accessibilityLoader
@@ -80,7 +80,7 @@ Kirigami.ApplicationItem {
                 if (pageStack.depth < 3) {
                     accessibilityLoader.active = true;
                     if (!subSubCategoryColumn) {
-                        console.warn("Ro accessibility navigation page failed to load");
+                        console.warn("Ro level-2 navigation page failed to load");
                         SettingsNav.navLevel = Math.max(0, pageStack.currentIndex);
                         return;
                     }

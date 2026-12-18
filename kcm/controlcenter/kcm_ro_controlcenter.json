@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Layout and tiles of the Ro control center",
+        "Description[tr]": "Ro kontrol merkezinin düzeni ve kutucukları",
+        "Icon": "view-grid",
+        "License": "GPL-3.0-or-later",
+        "Name": "Control Center",
+        "Name[tr]": "Kontrol Merkezi"
+    },
+    "X-KDE-Keywords": "Ro",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 16
+}

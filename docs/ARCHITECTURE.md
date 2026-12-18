@@ -14,7 +14,7 @@ without forking System Settings and without interposing on it.
 | Ro skin hook | `hook/roskin.{h,cpp}`, `patches/systemsettings/0001-ro-skin-hook.patch` | Compiled into Ro-ASD's rebuild of Fedora's `plasma-systemsettings`. The upstream patch only calls the hook (≈13 lines in `main.cpp`, `SidebarMode.cpp`, `SettingsBase.cpp`, `app/CMakeLists.txt`). Provides `ro-systemsettings-skin-hook = N`. |
 | Ro screens | `overrides/` | The Ro team's QML for the shell, 15 KCMs, Kirigami forms and controls, plus categories, Turkish catalogs and a Qt Widgets style sheet. `overrides/qml/overrides.qrc` maps every Ro file to the upstream resource path it replaces. |
 | Skin manifest | `scripts/generate-skin.py`, `overrides/skin-groups.json` | Built into `/usr/share/ro-kde-systemsettings/skin/manifest.json`: groups of overrides with the upstream versions they were validated against. |
-| Ro page | `kcm/` | `kcm_ro_settings` and the Ro category: an ordinary KCM. |
+| Ro settings pages | `kcm/` | Five ordinary KCMs (`kcm_ro_secondarycolor`, `kcm_ro_launcher`, `kcm_ro_controlcenter`, `kcm_ro_clock`, `kcm_ro_weather`) placed in the KDE categories they belong to; one shared backend. |
 | Packaging | `packaging/fedora/` | `plasma-systemsettings` (Fedora name, `.roasdN` release) and `ro-kde-systemsettings`. |
 
 ## How the screens are loaded

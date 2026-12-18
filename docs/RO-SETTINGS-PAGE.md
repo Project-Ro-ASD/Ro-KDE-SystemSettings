@@ -1,9 +1,23 @@
 # Ro settings page (KCM)
 
-`kcm/` builds `kcm_ro_settings`, a KDE System Settings module with its own
-top-level `Ro` category (`settings-ro.desktop`, `X-KDE-System-Settings-Category=ro`).
+The Ro settings have no category of their own. `kcm/` builds one small KCM per
+topic and places it, through its JSON metadata, in the KDE category where that
+setting belongs:
 
-The page edits two things:
+| KCM | Page | Category |
+| --- | --- | --- |
+| `kcm_ro_secondarycolor` | Secondary Color (Ara Renk) | Appearance & Style, right after Colors |
+| `kcm_ro_launcher` | Application Launcher (Uygulama Başlatıcı) | Workspace |
+| `kcm_ro_controlcenter` | Control Center (Kontrol Merkezi) | Workspace |
+| `kcm_ro_clock` | Panel Clock (Panel Saati), world clocks | Language & Time |
+| `kcm_ro_weather` | Weather (Hava Durumu) | Language & Time |
+
+All five share one backend (`rosets.cpp`, linked as a static library into each
+plugin; `plugin.cpp.in` makes the plugin factory) and one translation catalog
+(`kcm_ro_settings`). Up to 0.2.x this was a single `kcm_ro_settings` page in a
+separate Ro category.
+
+The pages edit two things:
 
 - the Ro secondary color in `kdeglobals` (`[Ro] SecondaryColor`), and
 - the settings shared by the Ro Plasma widgets in `~/.config/rorc` (KConfig).

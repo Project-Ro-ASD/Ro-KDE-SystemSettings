@@ -87,7 +87,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18n("Birincil Ekran")
+                text: i18n("Primary Display")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor
@@ -108,7 +108,7 @@ ColumnLayout {
                 QQC2.RadioButton {
                     id: primaryRadio
                     visible: root.enabledOutputs.count === 2
-                    text: i18n("Birincil Olarak Kullan")
+                    text: i18n("Use as Primary")
                     checked: element.priority === 1
                     onToggled: element.priority = 1
 
@@ -687,7 +687,7 @@ ColumnLayout {
             spacing: Kirigami.Units.largeSpacing
 
             QQC2.Label {
-                text: i18nc("Note this is a KRunner keyword, it should end with a space", "screen brightness ")
+                text: i18n("Screen Brightness")
                 font.weight: Font.DemiBold
                 Layout.preferredWidth: 200
                 color: Kirigami.Theme.textColor

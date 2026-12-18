@@ -92,15 +92,6 @@ KCM.SimpleKCM {
         }
 
         Kirigami.InlineMessage {
-            id: dpiTwiddledMessage
-            Layout.fillWidth: true
-            position: Kirigami.InlineMessage.Position.Header
-            showCloseButton: true
-            text: i18n("The recommended way to scale the user interface is using the global screen scaling feature.")
-            actions: [ kscreenAction ]
-        }
-
-        Kirigami.InlineMessage {
             id: fontTooSmallMessage
             Layout.fillWidth: true
             position: Kirigami.InlineMessage.Position.Header
@@ -235,6 +226,13 @@ KCM.SimpleKCM {
                     Keys.onReturnPressed: clicked()
                     Keys.onEnterPressed: clicked()
                     onClicked: kcm.adjustAllFonts()
+
+                    enabled: !kcm.fontsSettings.isImmutable("font")
+                          || !kcm.fontsSettings.isImmutable("fixed")
+                          || !kcm.fontsSettings.isImmutable("smallestReadableFont")
+                          || !kcm.fontsSettings.isImmutable("toolBarFont")
+                          || !kcm.fontsSettings.isImmutable("menuFont")
+                          || !kcm.fontsSettings.isImmutable("activeFont")
                 }
             }
 
@@ -477,6 +475,10 @@ KCM.SimpleKCM {
                                         extraEnabledConditions: !kcm.fontsAASettings.isAaImmutable
                                     }
                                 }
+
+                                Kirigami.ContextualHelpButton {
+                                    toolTipText: xi18nc("@info:tooltip Anti-Aliasing", "Pixels on displays are generally aligned in a grid. Therefore shapes of fonts that do not align with this grid will look blocky and wrong unless <emphasis>anti-aliasing</emphasis> techniques are used to reduce this effect. You generally want to keep this option enabled unless it causes problems.")
+                                }
                             }
                         }
 
@@ -653,12 +655,36 @@ KCM.SimpleKCM {
                                     }
                                     model: kcm.subPixelOptionsModel
                                     textRole: "display"
+                                    popup.width: popup.implicitWidth
+                                    delegate: QtControls.ItemDelegate {
+                                        id: subPixelDelegate
+                                        contentItem: ColumnLayout {
+                                            id: subPixelLayout
+                                            Kirigami.Heading {
+                                                id: subPixelComboText
+                                                text: model.display
+                                                textFormat: Text.PlainText
+                                                level: 5
+                                            }
+                                            Image {
+                                                id: subPixelComboImage
+                                                Layout.preferredWidth: implicitWidth / dprHelper.devicePixelRatio
+                                                Layout.preferredHeight: implicitHeight / dprHelper.devicePixelRatio
+                                                source: kcm.imageProviderReady ? "image://preview/" + model.index + "_" + kcm.hintingCurrentIndex + "_" + dprHelper.devicePixelRatio : ""
+                                                asynchronous: true
+                                            }
+                                        }
+                                    }
 
                                     KCM.SettingStateBinding {
                                         configObject: kcm.fontsAASettings
                                         settingName: "subPixel"
                                         extraEnabledConditions: antiAliasingCheckBox.checked && !kcm.fontsAASettings.isAaImmutable
                                     }
+                                }
+
+                                Kirigami.ContextualHelpButton {
+                                    toolTipText: xi18nc("@info:tooltip Sub-pixel rendering", "<para>On TFT or LCD screens every single pixel is actually composed of three or four smaller monochrome lights. These <emphasis>sub-pixels</emphasis> can be changed independently to further improve the quality of displayed fonts.</para> <para>The rendering quality is only improved if the selection matches the manner in which the sub-pixels of your display are aligned. Most displays have a linear ordering of <emphasis>RGB</emphasis> sub-pixels, some have <emphasis>BGR</emphasis> and some exotic orderings are not supported by this feature.</para>This does not work with CRT monitors.")
                                 }
                             }
                         }
@@ -701,12 +727,36 @@ KCM.SimpleKCM {
                                     }
                                     model: kcm.hintingOptionsModel
                                     textRole: "display"
+                                    popup.width: popup.implicitWidth
+                                    delegate: QtControls.ItemDelegate {
+                                        id: hintingDelegate
+                                        contentItem: ColumnLayout {
+                                            id: hintingLayout
+                                            Kirigami.Heading {
+                                                id: hintingComboText
+                                                text: model.display
+                                                textFormat: Text.PlainText
+                                                level: 5
+                                            }
+                                            Image {
+                                                id: hintingComboImage
+                                                Layout.preferredWidth: implicitWidth / dprHelper.devicePixelRatio
+                                                Layout.preferredHeight: implicitHeight / dprHelper.devicePixelRatio
+                                                source: kcm.imageProviderReady ? "image://preview/" + kcm.subPixelCurrentIndex + "_" + model.index + "_" + dprHelper.devicePixelRatio : ""
+                                                asynchronous: true
+                                            }
+                                        }
+                                    }
 
                                     KCM.SettingStateBinding {
                                         configObject: kcm.fontsAASettings
                                         settingName: "hinting"
                                         extraEnabledConditions: antiAliasingCheckBox.checked && !kcm.fontsAASettings.isAaImmutable
                                     }
+                                }
+
+                                Kirigami.ContextualHelpButton {
+                                    toolTipText: xi18nc("@info:tooltip Hinting", "Hinting is a technique in which hints embedded in a font are used to enhance the rendering quality especially at small sizes. Stronger hinting generally leads to sharper edges but the small letters will less closely resemble their shape at big sizes.")
                                 }
                             }
                         }

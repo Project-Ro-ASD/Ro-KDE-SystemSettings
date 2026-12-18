@@ -39,7 +39,6 @@ QQC2.AbstractButton {
         text: root.symbol
         font.pixelSize: 15
         font.bold: true
-        font.family: "Noto Sans, Inter, Roboto, sans-serif"
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         color: root.palette.buttonText

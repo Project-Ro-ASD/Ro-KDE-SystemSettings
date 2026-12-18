@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml.Models
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -22,6 +23,110 @@ Kirigami.ScrollablePage {
 
     background: Rectangle {
         color: sidebarPalette.window
+    }
+
+    // Children of the subcategory opened from SubCategoryPage (stock
+    // systemsettings shows them the same way). Not used for Accessibility.
+    DelegateModel {
+        id: childModules
+        model: SettingsNav.level2IsAccess ? null : systemsettings.subCategoryModel
+        rootIndex: SettingsNav.level2Index ?? null
+        delegate: RoSidebar.CategoryItem {
+            id: moduleDelegate
+
+            required property int index
+            required property var model
+            required property string iconName
+
+            foregroundColor: sidebarPalette.text
+            selectionForegroundColor: sidebarPalette.highlightedText
+            width: subSubView.width
+            text: model.display
+            icon.name: iconName
+            highlighted: subSubView.currentIndex === index
+
+            onClicked: {
+                subSubCategoryColumn.moduleRow = index;
+                systemsettings.loadModule(childModules.modelIndex(index));
+            }
+            Keys.onEnterPressed: clicked()
+            Keys.onReturnPressed: clicked()
+            Keys.onEscapePressed: SettingsNav.goBack()
+            Keys.onLeftPressed: {
+                if (!LayoutMirroring.enabled) {
+                    SettingsNav.goBack();
+                }
+            }
+            Keys.onRightPressed: {
+                if (LayoutMirroring.enabled) {
+                    SettingsNav.goBack();
+                }
+            }
+        }
+    }
+
+    // Opening a subcategory loads its first module (or its own page).
+    property int moduleRow: 0
+    Connections {
+        target: SettingsNav
+        function onLevel2IndexChanged() {
+            subSubCategoryColumn.moduleRow = 0;
+        }
+    }
+
+    // Accessibility: the same list as kcm_access/main.qml. A ListView with its
+    // own delegate ignores an external DelegateModel, so both lists are
+    // DelegateModels and the ListView only switches between them.
+    DelegateModel {
+        id: accessPages
+        model: subSubCategoryColumn.elements
+        delegate: QQC2.ItemDelegate {
+            id: delegate
+
+            required property int index
+            required property var modelData
+
+            // Keep the list identical to kcm_access/main.qml: the index maps to its
+            // StackLayout page, so unavailable entries are hidden, not removed.
+            visible: modelData.available === undefined || modelData.available
+            width: subSubView.width
+            height: visible ? implicitHeight : 0
+            text: modelData.title
+            icon.name: modelData.icon
+
+            highlighted: ListView.isCurrentItem
+
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.smallSpacing
+
+                Kirigami.IconTitleSubtitle {
+                    Layout.fillWidth: true
+                    icon: icon.fromControlsIcon(delegate.icon)
+                    title: delegate.text
+                    selected: delegate.highlighted || delegate.pressed
+                    color: selected ? sidebarPalette.highlightedText : sidebarPalette.text
+                }
+            }
+
+            onClicked: {
+                SettingsNav.selectAccessPage(index);
+            }
+
+            Keys.onEnterPressed: clicked()
+            Keys.onReturnPressed: clicked()
+            Keys.onEscapePressed: SettingsNav.goBack()
+
+            Keys.onLeftPressed: {
+                if (!LayoutMirroring.enabled) {
+                    SettingsNav.goBack();
+                }
+            }
+            Keys.onRightPressed: {
+                if (LayoutMirroring.enabled) {
+                    SettingsNav.goBack();
+                }
+            }
+        }
     }
 
     readonly property var elements: [
@@ -122,59 +227,10 @@ Kirigami.ScrollablePage {
         id: subSubView
 
         anchors.fill: parent
-        model: subSubCategoryColumn.elements
-        currentIndex: SettingsNav.accessIndex
+        model: SettingsNav.level2IsAccess ? accessPages : childModules
+        currentIndex: SettingsNav.level2IsAccess ? SettingsNav.accessIndex : subSubCategoryColumn.moduleRow
         activeFocusOnTab: true
         keyNavigationWraps: true
         Accessible.role: Accessible.List
-
-        delegate: QQC2.ItemDelegate {
-            id: delegate
-
-            required property int index
-            required property var modelData
-
-            // Keep the list identical to kcm_access/main.qml: the index maps to its
-            // StackLayout page, so unavailable entries are hidden, not removed.
-            visible: modelData.available === undefined || modelData.available
-            width: ListView.view?.width ?? 0
-            height: visible ? implicitHeight : 0
-            text: modelData.title
-            icon.name: modelData.icon
-
-            highlighted: ListView.isCurrentItem
-
-            contentItem: RowLayout {
-                spacing: Kirigami.Units.smallSpacing
-
-                Kirigami.IconTitleSubtitle {
-                    Layout.fillWidth: true
-                    icon: icon.fromControlsIcon(delegate.icon)
-                    title: delegate.text
-                    selected: delegate.highlighted || delegate.pressed
-                    color: selected ? sidebarPalette.highlightedText : sidebarPalette.text
-                }
-            }
-
-            onClicked: {
-                SettingsNav.selectAccessPage(index);
-                subSubView.currentIndex = index;
-            }
-
-            Keys.onEnterPressed: clicked()
-            Keys.onReturnPressed: clicked()
-            Keys.onEscapePressed: SettingsNav.goBack()
-
-            Keys.onLeftPressed: {
-                if (!LayoutMirroring.enabled) {
-                    SettingsNav.goBack();
-                }
-            }
-            Keys.onRightPressed: {
-                if (LayoutMirroring.enabled) {
-                    SettingsNav.goBack();
-                }
-            }
-        }
     }
 }

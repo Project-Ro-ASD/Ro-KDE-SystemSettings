@@ -134,7 +134,7 @@ KCM.SimpleKCM {
                     QQC2.Switch {
                         id: tooltipDisablerCheckbox
                         checked: kcm.plasmaSettings.delay > 0
-                        onCheckedChanged: kcm.plasmaSettings.delay = (checked ? 0.7 : -1)
+                        onToggled: kcm.plasmaSettings.delay = (checked ? 0.7 : -1)
 
                         KCM.SettingStateBinding {
                             configObject: kcm.plasmaSettings
@@ -173,7 +173,7 @@ KCM.SimpleKCM {
                     QQC2.Switch {
                         id: osdDisablerCheckbox
                         checked: kcm.plasmaSettings.osdEnabled
-                        onCheckedChanged: kcm.plasmaSettings.osdEnabled = checked
+                        onToggled: kcm.plasmaSettings.osdEnabled = checked
 
                         KCM.SettingStateBinding {
                             configObject: kcm.plasmaSettings

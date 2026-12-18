@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Ro application launcher in the panel",
+        "Description[tr]": "Paneldeki Ro uygulama başlatıcısı",
+        "Icon": "start-here-kde",
+        "License": "GPL-3.0-or-later",
+        "Name": "Application Launcher",
+        "Name[tr]": "Uygulama Başlatıcı"
+    },
+    "X-KDE-Keywords": "Ro",
+    "X-KDE-System-Settings-Parent-Category": "workspace",
+    "X-KDE-Weight": 15
+}

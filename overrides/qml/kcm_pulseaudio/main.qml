@@ -442,6 +442,7 @@ KCM.ScrollViewKCM {
         }
 
         ColumnLayout {
+            Layout.fillHeight: false
             Kirigami.InlineMessage {
                 id: testError
                 type: Kirigami.MessageType.Error
@@ -502,8 +503,10 @@ KCM.ScrollViewKCM {
                         Layout.row: channelData.row
                         Layout.column: channelData.column
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
+                        // No fillHeight: the sheet's implicitHeight derives from this content,
+                        // a height that grows with it is a binding loop.
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 8
+                        Layout.preferredHeight: Kirigami.Units.gridUnit * 4
                         Layout.minimumHeight: Kirigami.Units.gridUnit * 4
 
                         contentItem: ColumnLayout {
@@ -524,7 +527,6 @@ KCM.ScrollViewKCM {
                                 text: channelData.text
                                 color: isPlaying ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                                 Layout.fillWidth: true
-                                Layout.fillHeight: true
                                 Layout.margins: Kirigami.Units.smallSpacing
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignTop
@@ -621,6 +623,7 @@ KCM.ScrollViewKCM {
         ColumnLayout {
             spacing: Kirigami.Units.largeSpacing * 3
             Layout.fillWidth: true
+            Layout.fillHeight: false
 
             Kirigami.InlineMessage {
                 id: micTestError

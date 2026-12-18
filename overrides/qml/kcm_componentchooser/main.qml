@@ -23,6 +23,12 @@ KCM.SimpleKCM {
     topPadding: 0
     bottomPadding: Kirigami.Units.gridUnit
 
+    // The stock label msgids end with a colon (so the upstream translations
+    // match); the Ro layout shows the labels without it.
+    function withoutColon(label: string): string {
+        return label.replace(/\s*[:：]\s*$/, "")
+    }
+
     ComponentOverlay {
         id: overlay
         parent: root.QQC2.Overlay.overlay
@@ -84,7 +90,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Web browser")
+                        text: root.withoutColon(i18n("Web browser:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -106,7 +112,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Email client")
+                        text: root.withoutColon(i18n("Email client:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -128,7 +134,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18nc("Default calendar application", "Calendar")
+                        text: root.withoutColon(i18nc("Default calendar application", "Calendar:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -150,7 +156,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18nc("Default phone app", "Phone Numbers")
+                        text: root.withoutColon(i18nc("Default phone app", "Phone Numbers:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -203,7 +209,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Image viewer")
+                        text: root.withoutColon(i18n("Image viewer:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -225,7 +231,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Music player")
+                        text: root.withoutColon(i18n("Music player:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -247,7 +253,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Video player")
+                        text: root.withoutColon(i18n("Video player:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -300,7 +306,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Text editor")
+                        text: root.withoutColon(i18n("Text editor:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -322,7 +328,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("PDF viewer")
+                        text: root.withoutColon(i18n("PDF viewer:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -375,7 +381,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("File manager")
+                        text: root.withoutColon(i18n("File manager:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -397,7 +403,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Terminal emulator")
+                        text: root.withoutColon(i18n("Terminal emulator:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -419,7 +425,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18n("Archive manager")
+                        text: root.withoutColon(i18n("Archive manager:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }
@@ -441,7 +447,7 @@ KCM.SimpleKCM {
                     spacing: Kirigami.Units.mediumSpacing
 
                     QQC2.Label {
-                        text: i18nc("Map related application’s category’s name", "Map")
+                        text: root.withoutColon(i18nc("Map related application’s category’s name", "Map:"))
                         font.weight: Font.DemiBold
                         Layout.fillWidth: true
                     }

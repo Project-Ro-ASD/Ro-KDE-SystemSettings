@@ -1,3 +1,5 @@
+# Replaces the stock file of the same name. Nothing is placed here in the Ro
+# tree, so System Settings hides this category.
 [Desktop Entry]
 Type=Service
 X-KDE-System-Settings-Category=audio-and-video

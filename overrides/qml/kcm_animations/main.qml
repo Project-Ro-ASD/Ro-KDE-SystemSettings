@@ -219,7 +219,7 @@ KCM.SimpleKCM {
                             model: [
                                 {"animationsModel": kcm.windowOpenCloseAnimations,  "label": i18n("Window Open/Close")        },
                                 {"animationsModel": kcm.windowMaximizeAnimations,   "label": i18n("Window Maximize")     },
-                                {"animationsModel": kcm.windowMinimizeAnimations,   "label": i18n("Pencere Simge Durumuna")     },
+                                {"animationsModel": kcm.windowMinimizeAnimations,   "label": i18n("Window Minimize")     },
                                 {"animationsModel": kcm.windowFullscreenAnimations, "label": i18n("Full Screen Transition")           },
                                 {"animationsModel": kcm.peekDesktopAnimations,      "label": i18n("Peek at Desktop")         },
                                 {"animationsModel": kcm.virtualDesktopAnimations,   "label": i18n("Virtual Desktop Switch")   }

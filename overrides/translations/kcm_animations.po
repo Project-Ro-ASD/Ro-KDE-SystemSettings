@@ -6,7 +6,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: tr\n"
 
-msgid "Pencere Simge Durumuna"
+msgid "Window Minimize"
 msgstr "Pencere Simge Durumuna"
 
 msgid "Global Animation Speed"

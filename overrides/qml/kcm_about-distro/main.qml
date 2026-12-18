@@ -82,7 +82,7 @@ KCMUtils.SimpleKCM {
                             color: Kirigami.Theme.highlightedTextColor
                         }
                         QQC2.Label {
-                            text: i18nc("@title:tab", "Bu Bilgisayar")
+                            text: i18nc("@title:tab", "This Computer")
                             color: Kirigami.Theme.highlightedTextColor
                             font.weight: Font.DemiBold
                         }

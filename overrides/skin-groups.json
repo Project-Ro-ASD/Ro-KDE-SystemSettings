@@ -62,9 +62,9 @@
         "parent": "quick-settings",
         "weight": 10
       },
-      "kcm_ro_settings": {
-        "parent": "quick-settings",
-        "weight": 20
+      "kcm_colors": {
+        "parent": "appearance",
+        "weight": 15
       },
       "kcm_networkmanagement": {
         "parent": "network",

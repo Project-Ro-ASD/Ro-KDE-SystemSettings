@@ -151,6 +151,10 @@ Kirigami.ScrollablePage {
             required property var model
             required property int depth
             required property string iconName
+            required property bool isCategory
+
+            readonly property bool isAccess: model.isKCM === true && model.iconName === "preferences-desktop-accessibility"
+            readonly property bool hasChildren: isCategory && subCategoryView.model.rowCount(subCategoryView.model.index(index, 0)) > 0
 
             text: model.display
             icon.name: model.iconName
@@ -160,13 +164,18 @@ Kirigami.ScrollablePage {
             // The Accessibility KCM has its own drill-down page. Match it by its
             // (untranslated) module icon from kcm_access.json instead of the
             // localized display name; the model exposes no module id role.
-            showArrow: model.isKCM === true && model.iconName === "preferences-desktop-accessibility"
+            // Subcategories (e.g. Colors & Themes, Window Management) open their
+            // own list, like the stock sidebar does.
+            showArrow: isAccess || hasChildren
 
             highlighted: ListView.isCurrentItem
 
             onClicked: {
+                const modelIndex = subCategoryView.model.index(index, 0);
                 if (showArrow) {
                     SettingsNav.level2Title = model.display;
+                    SettingsNav.level2IsAccess = isAccess;
+                    SettingsNav.level2Index = isAccess ? null : modelIndex;
                     SettingsNav.activeSubCategoryIndex = index;
                     SettingsNav.maxReachedLevel = 2;
                     SettingsNav.goToLevel(2);
@@ -174,7 +183,12 @@ Kirigami.ScrollablePage {
                     SettingsNav.maxReachedLevel = 1;
                     SettingsNav.goToLevel(1);
                 }
-                systemsettings.loadModule(subCategoryView.model.index(index, 0));
+                // A subcategory without its own page opens its first module.
+                if (hasChildren && !model.isKCM) {
+                    systemsettings.loadModule(subCategoryView.model.index(0, 0, modelIndex));
+                } else {
+                    systemsettings.loadModule(modelIndex);
+                }
             }
             onFocusChanged: {
                 if (focus) {

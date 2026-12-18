@@ -1,7 +1,8 @@
 # AGENTS.md
 
-This repository adds the Ro page (a KCM) and the Ro category to KDE Plasma
-System Settings. It does not fork, wrap, patch or restyle System Settings.
+This repository adds the Ro screens and the Ro settings pages (small KCMs in
+the KDE categories they belong to; no separate Ro category) to KDE Plasma
+System Settings, through the Ro skin hook in Ro-ASD's plasma-systemsettings.
 
 ## Read first
 
@@ -14,7 +15,7 @@ Allowed:
 - the Ro screens in `overrides/` (the Ro team's redesign of System Settings and
   KCM QML), their manifest groups and Turkish additions
 - the Ro skin hook (`hook/`) and its upstream patch (`patches/systemsettings/`)
-- the Ro page KCM (`kcm/`)
+- the Ro settings pages (`kcm/`)
 - Fedora packaging, CI and the Fedora watch
 
 Not here:

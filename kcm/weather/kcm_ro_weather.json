@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Location and units of the Ro weather widget",
+        "Description[tr]": "Ro hava durumu bileşeninin konumu ve birimleri",
+        "Icon": "weather-few-clouds",
+        "License": "GPL-3.0-or-later",
+        "Name": "Weather",
+        "Name[tr]": "Hava Durumu"
+    },
+    "X-KDE-Keywords": "Ro",
+    "X-KDE-System-Settings-Parent-Category": "regionalsettings",
+    "X-KDE-Weight": 50
+}

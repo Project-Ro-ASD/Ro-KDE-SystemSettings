@@ -4,7 +4,7 @@ X-KDE-System-Settings-Category=network
 X-KDE-System-Settings-Parent-Category=rootcategory
 X-KDE-System-Settings-Category-Module=kcm_networkmanagement
 X-KDE-Weight=10
-Icon=preferences-system-network-connection
+Icon=preferences-system-network
 
 Name=Connections
 Name[ar]=الشبكات

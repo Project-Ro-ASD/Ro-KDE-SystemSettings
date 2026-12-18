@@ -71,7 +71,7 @@ KCMUtils.SimpleKCM {
 
                         Kirigami.Heading {
                             level: 2
-                            text: i18n("Bu Bilgisayar")
+                            text: i18n("This Computer")
                             font.weight: Font.DemiBold
                         }
 
@@ -249,16 +249,19 @@ KCMUtils.SimpleKCM {
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.largeSpacing
+                    uniformCellSizes: true
 
                     MostUsedIcon {
                         id: wallpaperKCMButton
                         Layout.fillWidth: true
+                        Layout.preferredWidth: 1
                         kcmId: "kcm_wallpaper"
                         visible: kcmAction !== null
                     }
 
                     MostUsedIcon {
                         Layout.fillWidth: true
+                        Layout.preferredWidth: 1
                         kcmId: "kcm_lookandfeel"
                         visible: kcmAction !== null
                     }
@@ -570,6 +573,7 @@ KCMUtils.SimpleKCM {
                     columns: 2
                     rowSpacing: Kirigami.Units.smallSpacing
                     columnSpacing: Kirigami.Units.smallSpacing
+                    uniformCellWidths: true
 
                     Repeater {
                         id: recentlyUsedRepeater
@@ -578,6 +582,7 @@ KCMUtils.SimpleKCM {
                         delegate: MostUsedIcon {
                             required property var model
                             Layout.fillWidth: true
+                            Layout.preferredWidth: 1
                             kcmIcon: model.decoration
                             kcmName: model.display
                             onClicked: kcm.openKCM(model.kcmPlugin)

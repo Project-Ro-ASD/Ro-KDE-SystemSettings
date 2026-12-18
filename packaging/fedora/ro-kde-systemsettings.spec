@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.2.2
+Version:        0.3.0
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -62,7 +62,9 @@ replaced files.
 %cmake_install
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/applications/kcm_ro_settings.desktop
+for kcm in kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather; do
+    desktop-file-validate %{buildroot}%{_datadir}/applications/$kcm.desktop
+done
 for catalog in kcm/po/*/*.po; do
     msgfmt --check-format -o /dev/null "$catalog"
 done
@@ -70,16 +72,36 @@ done
 %files
 %license LICENSE LICENSES/
 %doc README.md docs/RO-SETTINGS-PAGE.md
-%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so
-%{_datadir}/systemsettings/categories/settings-ro.desktop
-%{_datadir}/applications/kcm_ro_settings.desktop
-%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_settings.mo
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_secondarycolor.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_launcher.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_controlcenter.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_clock.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_weather.so
+%{_datadir}/applications/kcm_ro_secondarycolor.desktop
+%{_datadir}/applications/kcm_ro_launcher.desktop
+%{_datadir}/applications/kcm_ro_controlcenter.desktop
+%{_datadir}/applications/kcm_ro_clock.desktop
+%{_datadir}/applications/kcm_ro_weather.desktop
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_secondarycolor.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_launcher.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_controlcenter.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_clock.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_weather.mo
 %{_datadir}/ro-kde-systemsettings/
 %dir %{_datadir}/plasma/systemsettings
 %dir %{_datadir}/plasma/systemsettings/externalmodules
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Fri Dec 18 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.0-1.roasd1
+- Spread the Ro page over System Settings: Secondary Color under Appearance,
+  Application Launcher and Control Center under Workspace, Panel Clock and
+  Weather under Language & Time; the separate Ro category is gone.
+- Secondary color: custom color picker; pages follow Defaults and Reset.
+- Sidebar: every subcategory opens its own list (Colors & Themes, Window
+  Management, Search, ...); Colors is directly under Appearance.
+- Translations, QML errors and category names fixed (GitHub #19-#39).
+
 * Thu Dec 17 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.2-1.roasd1
 - Button and tool button icons are no longer tinted with the text colour;
   full-colour icons (e.g. preferences-desktop, hwinfo) no longer show as a
