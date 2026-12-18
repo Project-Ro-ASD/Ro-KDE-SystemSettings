@@ -186,6 +186,9 @@ msgctxt "@info"
 msgid "No places found"
 msgstr "Yer bulunamadı"
 
+msgid "Weather data by Open-Meteo.com"
+msgstr "Hava durumu verisi: Open-Meteo.com"
+
 msgctxt "@label:listbox"
 msgid "Temperature unit:"
 msgstr "Sıcaklık birimi:"
