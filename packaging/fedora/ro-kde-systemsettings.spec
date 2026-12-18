@@ -101,6 +101,9 @@ done
 - Sidebar: every subcategory opens its own list (Colors & Themes, Window
   Management, Search, ...); Colors is directly under Appearance.
 - Translations, QML errors and category names fixed (GitHub #19-#39).
+- Buttons no longer cause a binding loop in dialog button boxes (Login Screen).
+- With plasma-systemsettings 6.8.4-1.roasd2 the Ro pages are compiled once
+  and cached, not on every start.
 
 * Thu Dec 17 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.2.2-1.roasd1
 - Button and tool button icons are no longer tinted with the text colour;
