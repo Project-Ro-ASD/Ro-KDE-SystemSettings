@@ -12,60 +12,97 @@ import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
-import org.kde.plasma.plasma5support as P5Support
 
 KCM.SimpleKCM {
     id: root
 
     property var results: []
-    property string pendingSource: ""
+    property var weatherRequest: null
     property bool searched: false
 
     function currentPlaceName() {
         const parts = String(kcm.rorcSettings.source || "").split("|");
+        if (parts[0] === "openmeteo") {
+            return parts.length >= 4 ? parts[3] : "";
+        }
+        if (parts[0] === "bbcukmet" && parts.length >= 3) {
+            return parts[2];
+        }
         return parts.length >= 3 ? parts[2] : "";
     }
 
-    function parsePlaces(validate) {
-        const parts = String(validate || "").split("|");
+    function formatCoordinate(value) {
+        return Number(value).toFixed(4).replace(/\.?0+$/, "");
+    }
+
+    function parsePlaces(results) {
         const places = [];
-        if (parts.length < 2 || parts[1] !== "valid") {
-            return places;
-        }
-        for (let i = 0; i < parts.length; ++i) {
-            if (parts[i] !== "place" || i + 1 >= parts.length) {
+        const list = Array.isArray(results) ? results : [];
+        for (let i = 0; i < list.length; ++i) {
+            const item = list[i];
+            if (!item || item.name === undefined || item.latitude === undefined || item.longitude === undefined) {
                 continue;
             }
-            const name = parts[i + 1];
-            let id = "";
-            if (parts[i + 2] === "extra" && i + 3 < parts.length) {
-                id = parts[i + 3];
-            }
-            if (name.length > 0 && id.length > 0) {
-                places.push({
-                    name: name,
-                    source: "bbcukmet|weather|" + name + "|" + id
-                });
-            }
+            const name = String(item.name);
+            const details = [name, item.admin1, item.country]
+                .filter(part => part !== undefined && part !== null && String(part).length > 0)
+                .join(", ");
+            places.push({
+                name: name,
+                details: details,
+                source: "openmeteo|" + root.formatCoordinate(item.latitude) + "|" + root.formatCoordinate(item.longitude) + "|" + name
+            });
         }
         return places;
     }
 
     function search() {
         const text = weatherSearchField.text.trim();
+        if (root.weatherRequest) {
+            root.weatherRequest.abort();
+            root.weatherRequest = null;
+        }
         root.searched = false;
         if (text.length === 0) {
             root.results = [];
             return;
         }
-        if (root.pendingSource.length > 0) {
-            weather.disconnectSource(root.pendingSource);
-        }
-        root.pendingSource = "bbcukmet|validate|" + text;
-        weather.connectSource(root.pendingSource);
+        const language = String(Qt.locale().name || "en").slice(0, 2);
+        const url = "https://geocoding-api.open-meteo.com/v1/search?name="
+            + encodeURIComponent(text)
+            + "&count=8&language=" + encodeURIComponent(language)
+            + "&format=json";
+        const request = new XMLHttpRequest();
+        root.weatherRequest = request;
+        request.onreadystatechange = function() {
+            if (request.readyState !== XMLHttpRequest.DONE || root.weatherRequest !== request) {
+                return;
+            }
+            root.weatherRequest = null;
+            if (request.status !== 200) {
+                root.results = [];
+                root.searched = true;
+                return;
+            }
+            let playlist = [];
+            try {
+                const payload = JSON.parse(request.responseText || "{}");
+                playlist = payload.results || [];
+            } catch (error) {
+                playlist = [];
+            }
+            root.results = root.parsePlaces(playlist);
+            root.searched = true;
+        };
+        request.open("GET", url);
+        request.send();
     }
 
     function selectPlace(place) {
+        if (root.weatherRequest) {
+            root.weatherRequest.abort();
+            root.weatherRequest = null;
+        }
         kcm.rorcSettings.source = place.source;
         weatherSearchField.text = place.name;
         weatherSearchDelay.stop();
@@ -76,26 +113,9 @@ KCM.SimpleKCM {
     Timer {
         id: weatherSearchDelay
 
-        interval: 350
+        interval: 400
         repeat: false
         onTriggered: root.search()
-    }
-
-    P5Support.DataSource {
-        id: weather
-
-        engine: "weather"
-        interval: 0
-
-        onNewData: (source, data) => {
-            if (source !== root.pendingSource) {
-                return;
-            }
-            root.results = root.parsePlaces(String(data.validate || ""));
-            root.searched = true;
-            weather.disconnectSource(source);
-            root.pendingSource = "";
-        }
     }
 
     Connections {
@@ -132,6 +152,12 @@ KCM.SimpleKCM {
             }
         }
 
+        QQC2.Label {
+            text: i18n("Weather data by Open-Meteo.com")
+            font: Kirigami.Theme.smallFont
+            opacity: 0.7
+        }
+
         ListView {
             id: weatherResultsList
             implicitWidth: Kirigami.Units.gridUnit * 18
@@ -152,7 +178,7 @@ KCM.SimpleKCM {
                 required property var modelData
 
                 width: weatherResultsList.width
-                text: modelData.name
+                text: modelData.details
                 onClicked: root.selectPlace(modelData)
             }
         }
