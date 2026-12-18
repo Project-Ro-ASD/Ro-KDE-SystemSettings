@@ -11,7 +11,8 @@ modules=("$@")
 if [[ ${#modules[@]} == 0 ]]; then
     modules=(home kcm_mouse kcm_about-distro kcm_powerdevilprofilesconfig kcm_kscreen kcm_access
              kcm_fonts kcm_animations kcm_updates kcm_workspace kcm_plasmalogin kcm_notifications
-             kcm_componentchooser kcm_pulseaudio kcm_ro_settings)
+             kcm_componentchooser kcm_pulseaudio kcm_ro_secondarycolor kcm_ro_launcher
+             kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather)
 fi
 
 Xvfb :99 -screen 0 1400x1000x24 -nolisten tcp >/dev/null 2>&1 &

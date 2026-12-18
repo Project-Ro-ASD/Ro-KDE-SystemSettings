@@ -6,10 +6,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: tr\n"
 
-msgid "Birincil Ekran"
+msgid "Primary Display"
 msgstr "Birincil Ekran"
 
-msgid "Birincil Olarak Kullan"
+msgid "Use as Primary"
 msgstr "Birincil Olarak Kullan"
 
 msgid "Display Settings"
@@ -73,8 +73,7 @@ msgstr "Yüksek Dinamik Aralık (HDR)"
 msgid "HDR Brightness Calibration"
 msgstr "HDR Parlaklık Kalibrasyonu"
 
-msgctxt "Note this is a KRunner keyword, it should end with a space"
-msgid "screen brightness "
+msgid "Screen Brightness"
 msgstr "Ekran Parlaklığı"
 
 msgid "Extended Dynamic Range (EDR)"

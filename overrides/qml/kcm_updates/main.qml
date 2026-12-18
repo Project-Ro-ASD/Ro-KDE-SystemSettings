@@ -173,7 +173,9 @@ SimpleKCM {
 
                                     model: autoSwitch.checked ? unattendedUpdatesFrequencyModel : updatesFrequencyModel
 
-                                    currentValue: kcm.updatesSettings.requiredNotificationInterval
+                                    // currentValue is read-only: bind the index instead
+                                    currentIndex: indexOfValue(kcm.updatesSettings.requiredNotificationInterval)
+                                    onModelChanged: currentIndex = indexOfValue(kcm.updatesSettings.requiredNotificationInterval)
                                     onActivated: kcm.updatesSettings.requiredNotificationInterval = currentValue
 
                                     Connections {

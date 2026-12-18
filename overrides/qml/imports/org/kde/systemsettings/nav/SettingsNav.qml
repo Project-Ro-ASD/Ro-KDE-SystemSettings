@@ -14,6 +14,11 @@ QtObject {
     property int activeSubCategoryIndex: -1
     property int accessIndex: 0
 
+    // Level 2 is either the Accessibility page list (kcm_access has its own
+    // pages) or the children of a subcategory, e.g. Colors & Themes.
+    property bool level2IsAccess: false
+    property var level2Index: null
+
     property bool inDrillDownMode: true
 
     signal requestGoBack()

@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Time format, date and world clocks of the panel clock",
+        "Description[tr]": "Panel saatinin zaman biçimi, tarihi ve dünya saatleri",
+        "Icon": "clock",
+        "License": "GPL-3.0-or-later",
+        "Name": "Panel Clock",
+        "Name[tr]": "Panel Saati"
+    },
+    "X-KDE-Keywords": "Ro",
+    "X-KDE-System-Settings-Parent-Category": "regionalsettings",
+    "X-KDE-Weight": 40
+}

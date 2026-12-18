@@ -52,6 +52,7 @@
     </qresource>
     <qresource prefix="/kcm/kcm_componentchooser">
         <file alias="main.qml">kcm_componentchooser/main.qml</file>
+        <file alias="ComponentComboBox.qml">kcm_componentchooser/ComponentComboBox.qml</file>
     </qresource>
     <qresource prefix="/kcm/kcm_pulseaudio">
         <file alias="main.qml">kcm_pulseaudio/main.qml</file>

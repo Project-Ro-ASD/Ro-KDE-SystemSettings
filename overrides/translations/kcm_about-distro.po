@@ -7,7 +7,7 @@ msgstr ""
 "Language: tr\n"
 
 msgctxt "@title:tab"
-msgid "Bu Bilgisayar"
+msgid "This Computer"
 msgstr "Bu Bilgisayar"
 
 msgctxt "@title:tab"

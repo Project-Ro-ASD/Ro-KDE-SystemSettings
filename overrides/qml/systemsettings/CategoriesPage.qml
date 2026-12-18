@@ -188,13 +188,9 @@ Kirigami.ScrollablePage {
             text: model.display
             icon.name: iconName
 
-            showArrow: {
-                if (!isCategory) {
-                    return false;
-                }
-                const modelIndex = delegate.ListView.view.model.index(index, 0)
-                return delegate.ListView.view.model.rowCount(modelIndex) > 1
-            }
+            // Every category opens its list, also one with a single page
+            // (Accessibility drills into the kcm_access pages from there).
+            showArrow: isCategory && !mainColumn.searchMode
 
             leadingPadding: (depth > 1 && searchField.text.length > 0) ? (( depth - 1 ) * Kirigami.Units.iconSizes.smallMedium) + Kirigami.Units.largeSpacing : 0
 
@@ -206,12 +202,15 @@ Kirigami.ScrollablePage {
             onClicked: {
                 if (!enabled) { return; }
                 const activationBefore = mainColumn.categoryActivationSerial;
+                // Clicking the category that is already active again (after
+                // Back) does not change activeCategoryRow; open it anyway.
+                const alreadyActive = systemsettings.activeCategoryRow === index;
                 systemsettings.loadModule(categoryView.model.index(index, 0));
                 // loadModule() may return after native unsaved-changes Cancel.
                 // A startup subcategory row can equal another top-level row;
                 // only a new native activation confirms this selection.
                 if (!mainColumn.searchMode && (showArrow || isCategory)
-                    && mainColumn.categoryActivationSerial !== activationBefore
+                    && (alreadyActive || mainColumn.categoryActivationSerial !== activationBefore)
                     && systemsettings.activeCategoryRow === index) {
                     SettingsNav.level1Title = model.display;
                     SettingsNav.activeCategoryIndex = index;

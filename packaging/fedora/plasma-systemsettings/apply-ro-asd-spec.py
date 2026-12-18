@@ -17,7 +17,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-RELEASE_TAG = "roasd1"
+# roasd2: QML mirror in a persistent cache (QML disk cache works across runs).
+RELEASE_TAG = "roasd2"
 
 
 def hook_version():
@@ -79,7 +80,8 @@ def main():
     version = re.search(r"^Version:\s*(\S+)", spec, re.M)[1]
     release = re.search(r"^Release:\s*(\S+?)%\{\?dist\}", spec, re.M)[1]
     entry = (f"* {rpm_date()} Ro-ASD Maintainers <maintainers@project-ro-asd.org> - {version}-{release}\n"
-             "- Ro-ASD rebuild: Ro skin hook (Ro-KDE-SystemSettings)\n\n")
+             "- Ro-ASD rebuild: Ro skin hook (Ro-KDE-SystemSettings)\n"
+             "- The Ro QML mirror is kept in ~/.cache, so pages are compiled once, not on every start\n\n")
     spec = replace_once(spec, "%changelog\n", "%changelog\n" + entry)
 
     spec_path.write_text(spec)

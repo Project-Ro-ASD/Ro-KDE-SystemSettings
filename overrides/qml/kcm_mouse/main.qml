@@ -19,7 +19,7 @@ KCMUtils.SimpleKCM {
     id: root
 
     readonly property Mouse.InputBackend backend: KCMUtils.ConfigModule.inputBackend
-    readonly property Mouse.InputDevice device: backend.inputDevices[KCMUtils.ConfigModule.currentDeviceIndex] ?? null
+    readonly property Mouse.InputDevice device: (backend?.inputDevices ?? [])[KCMUtils.ConfigModule.currentDeviceIndex] ?? null
 
     function supportsExtraButtons(dev: Mouse.InputDevice): bool {
         return (dev?.supportedButtons ?? 0) & ~(Qt.LeftButton | Qt.RightButton | Qt.MiddleButton);
@@ -30,8 +30,8 @@ KCMUtils.SimpleKCM {
         text: i18ndc("kcmmouse", "@action:button", "Configure Extra Buttons…")
 
         // Plasma 6.8 dropped isAnonymousInputDevice (plasma-desktop 4aab3477f)
-        visible: root.backend.buttonMappingCount > 0
-                || root.backend.inputDevices.some(root.supportsExtraButtons)
+        visible: (root.backend?.buttonMappingCount ?? 0) > 0
+                || (root.backend?.inputDevices ?? []).some(root.supportsExtraButtons)
 
         onTriggered: source => {
             root.KCMUtils.ConfigModule.push("bindings.qml");
@@ -74,7 +74,7 @@ KCMUtils.SimpleKCM {
             // Placeholder when no devices are found
             Kirigami.PlaceholderMessage {
                 Layout.fillWidth: true
-                visible: root.backend.inputDevices.length === 0
+                visible: (root.backend?.inputDevices?.length ?? 0) === 0
                 icon.name: "input-mouse-symbolic"
                 text: i18ndc("kcmmouse", "@info:status", "No pointing devices found")
             }
@@ -85,12 +85,12 @@ KCMUtils.SimpleKCM {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
-                visible: root.device !== null && root.backend.inputDevices.length > 0
+                visible: root.device !== null && (root.backend?.inputDevices?.length ?? 0) > 0
 
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18ndc("kcmmouse", "@title:group", "Aygıt ve Genel Ayarlar")
+                    text: i18ndc("kcmmouse", "@title:group", "Device and General Settings")
                     leftPadding: 4
                 }
 
@@ -118,7 +118,7 @@ KCMUtils.SimpleKCM {
                         Item {
                             Layout.fillWidth: true
                             implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.8, r1.implicitHeight + 16)
-                            visible: root.backend.inputDevices.length > 1
+                            visible: (root.backend?.inputDevices?.length ?? 0) > 1
 
                             RowLayout {
                                 id: r1
@@ -135,7 +135,7 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@title:listbox select device", "Seçili Fare Aygıtı")
+                                        text: i18ndc("kcmmouse", "@title:listbox select device", "Selected Mouse Device")
                                     }
                                     QQC2.Label {
                                         text: root.device ? root.device.name : ""
@@ -149,7 +149,7 @@ KCMUtils.SimpleKCM {
                                 QQC2.ComboBox {
                                     id: deviceSelector
                                     Layout.preferredWidth: Math.min(parent.width * 0.45, 260)
-                                    model: root.backend.inputDevices
+                                    model: root.backend?.inputDevices ?? []
                                     textRole: "name"
 
                                     Component.onCompleted: {
@@ -168,7 +168,7 @@ KCMUtils.SimpleKCM {
                             height: 1
                             color: Kirigami.Theme.textColor
                             opacity: 0.06
-                            visible: root.backend.inputDevices.length > 1
+                            visible: (root.backend?.inputDevices?.length ?? 0) > 1
                         }
 
                         // Satır 2: Aygıtı Etkinleştir
@@ -191,10 +191,10 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@option:check", "Aygıtı Etkinleştir")
+                                        text: i18ndc("kcmmouse", "@option:check", "Enable Device")
                                     }
                                     QQC2.Label {
-                                        text: "Bu işaretçi aygıtının giriş sinyallerini açık tutun"
+                                        text: i18ndc("kcmmouse", "@info", "Keep the input signals of this pointing device enabled")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -244,7 +244,7 @@ KCMUtils.SimpleKCM {
                                         text: i18ndc("kcmmouse", "@option:check", "Sol El Kipi")
                                     }
                                     QQC2.Label {
-                                        text: i18ndc("kcmmouse", "@info", "Sol ve sağ fare düğmelerinin işlevlerini birbiriyle değiştir")
+                                        text: i18ndc("kcmmouse", "@info", "Swap the functions of the left and right mouse buttons")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -325,12 +325,12 @@ KCMUtils.SimpleKCM {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
-                visible: root.device !== null && root.backend.inputDevices.length > 0
+                visible: root.device !== null && (root.backend?.inputDevices?.length ?? 0) > 0
 
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18ndc("kcmmouse", "@title:group", "İşaretçi ve Hız")
+                    text: i18ndc("kcmmouse", "@title:group", "Pointer and Speed")
                     leftPadding: 4
                 }
 
@@ -374,10 +374,10 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@label:slider", "İşaretçi Hızı")
+                                        text: i18ndc("kcmmouse", "@label:slider", "Pointer Speed")
                                     }
                                     QQC2.Label {
-                                        text: "İmlecin fare hareketine verdiği tepki hızını ayarlayın"
+                                        text: i18ndc("kcmmouse", "@info", "Adjust how fast the cursor reacts to mouse movement")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -527,10 +527,10 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@option:check", "İşaretçi İvmelendirmesini Etkinleştir")
+                                        text: i18ndc("kcmmouse", "@option:check", "Enable Pointer Acceleration")
                                     }
                                     QQC2.Label {
-                                        text: "Hızlı hareketlerde imlecin kat ettiği mesafe artırılır"
+                                        text: i18ndc("kcmmouse", "@info", "The distance the cursor travels is increased during fast movements")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -549,7 +549,7 @@ KCMUtils.SimpleKCM {
                                         }
                                     }
                                     Kirigami.ContextualHelpButton {
-                                        toolTipText: i18ndc("kcmmouse", "@info:whatsthis", "Etkinleştirildiğinde, daha hızlı fare hareketlerinde işaretçi daha uzağa gider.")
+                                        toolTipText: i18ndc("kcmmouse", "@info:whatsthis", "When enabled, the pointer travels further with faster mouse movements.")
                                     }
                                 }
                             }
@@ -564,12 +564,12 @@ KCMUtils.SimpleKCM {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Kirigami.Units.smallSpacing
-                visible: root.device !== null && root.backend.inputDevices.length > 0
+                visible: root.device !== null && (root.backend?.inputDevices?.length ?? 0) > 0
 
                 Kirigami.Heading {
                     level: 4
                     font.weight: Font.DemiBold
-                    text: i18ndc("kcmmouse", "@title:group", "Sarma ve Kaydırma")
+                    text: i18ndc("kcmmouse", "@title:group", "Scrolling and Panning")
                     leftPadding: 4
                 }
 
@@ -613,10 +613,10 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@label:slider", "Sarma Hızı")
+                                        text: i18ndc("kcmmouse", "@label:slider", "Scroll Speed")
                                     }
                                     QQC2.Label {
-                                        text: "Fare tekerleğiyle sayfalarda gezinme çarpanını belirleyin"
+                                        text: i18ndc("kcmmouse", "@info", "Set the multiplier for scrolling through pages with the mouse wheel")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -739,13 +739,13 @@ KCMUtils.SimpleKCM {
                                     RowLayout {
                                         Layout.fillWidth: true
                                         QQC2.Label {
-                                            text: i18ndc("kcmmouse", "@label", "Daha yavaş")
+                                            text: i18ndc("kcmmouse", "@label", "Slower")
                                             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.8
                                             color: Kirigami.Theme.disabledTextColor
                                         }
                                         Item { Layout.fillWidth: true }
                                         QQC2.Label {
-                                            text: i18ndc("kcmmouse", "@label", "Daha hızlı")
+                                            text: i18ndc("kcmmouse", "@label", "Faster")
                                             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.8
                                             color: Kirigami.Theme.disabledTextColor
                                         }
@@ -782,10 +782,10 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@option:check", "Sarma Yönünü Tersine Çevir")
+                                        text: i18ndc("kcmmouse", "@option:check", "Invert Scroll Direction")
                                     }
                                     QQC2.Label {
-                                        text: "İçeriğin hareketini tekerleğin dönüş yönüyle uyumlu kılar (Doğal sarma)"
+                                        text: i18ndc("kcmmouse", "@info", "Makes content movement match the wheel's rotation direction (natural scrolling)")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -832,10 +832,10 @@ KCMUtils.SimpleKCM {
                                     Kirigami.Heading {
                                         level: 5
                                         font.weight: Font.DemiBold
-                                        text: i18ndc("kcmmouse", "@option:check", "Orta Fare Tuşuyla Sarma")
+                                        text: i18ndc("kcmmouse", "@option:check", "Scroll with Middle Mouse Button")
                                     }
                                     QQC2.Label {
-                                        text: i18ndc("kcmmouse", "@info", "Sarmak için orta fare düğmesini basılı tutup fareyi hareket ettirin")
+                                        text: i18ndc("kcmmouse", "@info", "Hold the middle mouse button and move the mouse to scroll")
                                         color: Kirigami.Theme.disabledTextColor
                                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
                                     }
@@ -854,7 +854,7 @@ KCMUtils.SimpleKCM {
                                         }
                                     }
                                     Kirigami.ContextualHelpButton {
-                                        toolTipText: i18ndc("kcmmouse", "@info:whatsthis", "Bu özellik, orta tuşla sürükleme kullanan uygulamalarda çakışabilir. Öncelikle tekerleği bulunmayan cihazlar içindir.")
+                                        toolTipText: i18ndc("kcmmouse", "@info:whatsthis", "This feature may conflict with applications that use middle-button dragging. It is mainly intended for devices without a wheel.")
                                     }
                                 }
                             }

@@ -28,3 +28,6 @@ verify_fedora() {
     [[ -z "$(rpm -V plasma-systemsettings)" ]]
     QT_QPA_PLATFORM=offscreen /usr/bin/systemsettings --help >/dev/null
 }
+
+# The Ro settings pages (kcm/*/): ordinary KCMs in their System Settings categories.
+RO_KCMS=(kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather)

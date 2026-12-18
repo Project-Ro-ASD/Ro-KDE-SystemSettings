@@ -320,3 +320,27 @@ msgstr "Şehir ekle"
 msgctxt "@info:placeholder"
 msgid "Search city or time zone…"
 msgstr "Şehir veya saat dilimi arayın…"
+
+msgctxt "@option:radio secondary color"
+msgid "Custom color…"
+msgstr "Özel renk…"
+
+msgctxt "@info"
+msgid ""
+"The secondary color is used next to the accent color by the Ro style, "
+"widgets and system tray."
+msgstr ""
+"Ara renk, Ro biçemi, bileşenler ve sistem tepsisi tarafından vurgu renginin "
+"yanında kullanılır."
+
+msgctxt "@title:window"
+msgid "Choose Secondary Color"
+msgstr "Ara Rengi Seçin"
+
+msgctxt "@label"
+msgid "Behavior:"
+msgstr "Davranış:"
+
+msgctxt "@label"
+msgid "Tiles:"
+msgstr "Kutucuklar:"

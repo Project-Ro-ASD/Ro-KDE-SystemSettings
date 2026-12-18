@@ -91,7 +91,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
                     QQC2.Label {
-                        text: i18nc("@label:spinbox", "Kabul Gecikmesi")
+                        text: i18nc("@label:spinbox", "Acceptance Delay")
                         font.weight: Font.DemiBold
                     }
                     QQC2.Label {

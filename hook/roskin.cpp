@@ -6,6 +6,8 @@
 #include "roskin.h"
 
 #include <QApplication>
+#include <QCryptographicHash>
+#include <QDateTime>
 #include <QDir>
 #include <QDirIterator>
 #include <QEvent>
@@ -19,6 +21,7 @@
 #include <QQmlAbstractUrlInterceptor>
 #include <QQmlEngine>
 #include <QSet>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QUrl>
@@ -235,10 +238,16 @@ QString partPath(const QJsonObject &part, const char *key)
 }
 
 /*
- * Redirects stock qrc URLs of overridden directories into a per-process
- * mirror. The mirror holds the stock files of that directory, copied from the
- * running KDE build, with the Ro files on top. Sibling QML files therefore
- * always match the installed upstream version.
+ * Redirects stock qrc URLs of overridden directories into a mirror. The mirror
+ * holds the stock files of that directory, copied from the running KDE build,
+ * with the Ro files on top. Sibling QML files therefore always match the
+ * installed upstream version.
+ *
+ * Mirrors live under $XDG_CACHE_HOME/ro-systemsettings-skin/, one directory per
+ * content hash. The same content keeps the same path and file times across
+ * runs, so Qt's QML disk cache compiles each file once instead of on every
+ * start (a fresh temporary path per process defeated it and made every page
+ * compile its controls again). New stock or Ro content gets a new directory.
  */
 class Interceptor : public QQmlAbstractUrlInterceptor
 {
@@ -273,36 +282,46 @@ public:
         if (!m_overrides.contains(dir)) {
             return url;
         }
-        const QString mirror = mirrorFor(dir);
-        if (mirror.isEmpty()) {
+        const Mirror &mirror = mirrorFor(dir);
+        const QString name = QFileInfo(path).fileName();
+        if (mirror.path.isEmpty() || !mirror.files.contains(name)) {
             return url;
         }
-        const QString local = mirror + QLatin1Char('/') + QFileInfo(path).fileName();
-        return QFileInfo::exists(local) ? QUrl::fromLocalFile(local) : url;
+        return QUrl::fromLocalFile(mirror.path + QLatin1Char('/') + name);
     }
 
 private:
-    QString mirrorFor(const QString &dir)
+    struct Mirror {
+        QString path; // empty: use the stock screen
+        QSet<QString> files; // top-level file names present in the mirror
+    };
+
+    // relative path -> content
+    using Content = QList<std::pair<QString, QByteArray>>;
+
+    const Mirror &mirrorFor(const QString &dir)
     {
         if (const auto it = m_mirrors.constFind(dir); it != m_mirrors.constEnd()) {
             return it.value();
         }
-        QString result;
-        if (!m_root) {
-            m_root = std::make_unique<QTemporaryDir>(QDir::tempPath() + QStringLiteral("/ro-systemsettings-skin-XXXXXX"));
+        Mirror mirror;
+        Content content;
+        if (readStock(dir, content) && readRo(dir, content)) {
+            mirror.path = writeMirror(dir, content);
+            for (const auto &[relative, data] : std::as_const(content)) {
+                if (!relative.contains(QLatin1Char('/'))) {
+                    mirror.files.insert(relative);
+                }
+            }
         }
-        const QString target = m_root->path() + dir;
-        if (m_root->isValid() && QDir().mkpath(target) && copyStock(dir, target) && copyRo(dir, target)) {
-            result = target;
-        } else {
+        if (mirror.path.isEmpty()) {
             qCWarning(ROSKIN) << "Cannot prepare" << dir << "- group" << m_groupOfDir.value(dir) << "falls back to the stock screen";
         }
-        m_mirrors.insert(dir, result);
-        return result;
+        return m_mirrors.insert(dir, mirror).value();
     }
 
     // Stock files of the directory (and its subdirectories) from the running build.
-    static bool copyStock(const QString &dir, const QString &target)
+    static bool readStock(const QString &dir, Content &content)
     {
         const QString source = QLatin1Char(':') + dir;
         if (!QFileInfo(source).isDir()) {
@@ -314,11 +333,8 @@ private:
             if (it.fileName() == QLatin1String("qmldir")) {
                 continue; // keep the mirror a plain directory import
             }
-            const QString out = target + file.mid(source.size());
-            QDir().mkpath(QFileInfo(out).path());
             QFile in(file);
-            QFile copy(out);
-            if (!in.open(QIODevice::ReadOnly) || !copy.open(QIODevice::WriteOnly)) {
+            if (!in.open(QIODevice::ReadOnly)) {
                 return false;
             }
             const QByteArray data = in.readAll();
@@ -326,28 +342,123 @@ private:
             if (data.isEmpty() && (file.endsWith(QLatin1String(".qml")) || file.endsWith(QLatin1String(".js")))) {
                 return false;
             }
-            copy.write(data);
+            content.append({file.mid(source.size() + 1), data});
         }
         return true;
     }
 
-    bool copyRo(const QString &dir, const QString &target) const
+    bool readRo(const QString &dir, Content &content) const
     {
         const auto files = m_overrides.value(dir);
         for (auto it = files.begin(); it != files.end(); ++it) {
-            const QString out = target + QLatin1Char('/') + it.key();
-            QFile::remove(out);
-            if (!QFile::copy(it.value(), out)) {
+            QFile in(it.value());
+            if (!in.open(QIODevice::ReadOnly)) {
+                return false;
+            }
+            content.removeIf([&](const auto &entry) {
+                return entry.first == it.key();
+            });
+            content.append({it.key(), in.readAll()});
+        }
+        return true;
+    }
+
+    QString writeMirror(const QString &dir, Content &content)
+    {
+        std::sort(content.begin(), content.end());
+        QCryptographicHash hash(QCryptographicHash::Sha256);
+        hash.addData(dir.toUtf8());
+        for (const auto &[relative, data] : std::as_const(content)) {
+            hash.addData(relative.toUtf8());
+            hash.addData(QByteArray::number(data.size()));
+            hash.addData(data);
+        }
+        const QString key = QString::fromLatin1(hash.result().toHex().left(24));
+
+        const QString cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
+        if (!cache.isEmpty()) {
+            const QString root = cache + QStringLiteral("/ro-systemsettings-skin/") + key;
+            const QString target = root + dir;
+            const QString complete = root + QStringLiteral("/.complete");
+            m_usedKeys.insert(key);
+            if (QFileInfo::exists(complete)) {
+                touch(complete);
+                return target;
+            }
+            QDir(root).removeRecursively(); // left over from an interrupted run
+            // Build next to the final place and rename, so a concurrent
+            // System Settings never sees a half-written mirror.
+            const QString staging = root + QStringLiteral(".tmp-") + QString::number(QCoreApplication::applicationPid());
+            QDir(staging).removeRecursively();
+            if (writeFiles(staging + dir, content) && QFile(staging + QStringLiteral("/.complete")).open(QIODevice::WriteOnly)
+                && (QDir().rename(staging, root) || QFileInfo::exists(complete))) {
+                QDir(staging).removeRecursively();
+                if (!m_pruned) {
+                    m_pruned = true;
+                    pruneOldMirrors(cache + QStringLiteral("/ro-systemsettings-skin"), m_usedKeys);
+                }
+                return target;
+            }
+            QDir(staging).removeRecursively();
+            qCWarning(ROSKIN) << "Cannot write the mirror cache under" << root << "- using a temporary directory";
+        }
+
+        // No usable cache directory: a per-process mirror (compiled every run).
+        if (!m_tempRoot) {
+            m_tempRoot = std::make_unique<QTemporaryDir>(QDir::tempPath() + QStringLiteral("/ro-systemsettings-skin-XXXXXX"));
+        }
+        const QString target = m_tempRoot->path() + dir;
+        return m_tempRoot->isValid() && writeFiles(target, content) ? target : QString();
+    }
+
+    static bool writeFiles(const QString &target, const Content &content)
+    {
+        for (const auto &[relative, data] : content) {
+            const QString out = target + QLatin1Char('/') + relative;
+            if (!QDir().mkpath(QFileInfo(out).path())) {
+                return false;
+            }
+            QFile file(out);
+            if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size()) {
                 return false;
             }
         }
         return true;
     }
 
+    // Marks a mirror as used (its .complete file's modification time).
+    static void touch(const QString &path)
+    {
+        QFile file(path);
+        if (file.open(QIODevice::ReadWrite)) {
+            file.setFileTime(QDateTime::currentDateTime(), QFileDevice::FileModificationTime);
+        }
+    }
+
+    // Mirrors of older KDE or Ro versions: removed when unused for 30 days.
+    // Runs once per process, only after it wrote a new mirror (an upgrade).
+    static void pruneOldMirrors(const QString &cacheRoot, const QSet<QString> &keep)
+    {
+        const QDateTime limit = QDateTime::currentDateTime().addDays(-30);
+        const QFileInfoList entries = QDir(cacheRoot).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot);
+        for (const QFileInfo &entry : entries) {
+            if (keep.contains(entry.fileName())) {
+                continue;
+            }
+            const QFileInfo complete(entry.filePath() + QStringLiteral("/.complete"));
+            const QDateTime used = complete.exists() ? complete.lastModified() : entry.lastModified();
+            if (used.isValid() && used < limit) {
+                QDir(entry.filePath()).removeRecursively();
+            }
+        }
+    }
+
     QHash<QString, QHash<QString, QString>> m_overrides; // dir -> file name -> Ro file
     QHash<QString, QString> m_groupOfDir;
-    QHash<QString, QString> m_mirrors;
-    std::unique_ptr<QTemporaryDir> m_root;
+    QHash<QString, Mirror> m_mirrors;
+    QSet<QString> m_usedKeys;
+    bool m_pruned = false;
+    std::unique_ptr<QTemporaryDir> m_tempRoot;
 };
 }
 

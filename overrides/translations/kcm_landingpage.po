@@ -6,7 +6,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: tr\n"
 
-msgid "Bu Bilgisayar"
+msgid "This Computer"
 msgstr "Bu Bilgisayar"
 
 msgid "KDE Plasma 6 Desktop Environment • Ro-ASD Design System"

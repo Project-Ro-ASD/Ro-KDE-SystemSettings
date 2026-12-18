@@ -13,8 +13,9 @@ Qt'nin herkese açık API'siyle yükler. Ayrıntı: [docs/ARCHITECTURE.md](docs/
 - **Ro tasarımlı KCM sayfaları:** Fare, Erişilebilirlik, Ekran, Ses, Yazı Tipleri,
   Bildirimler, Güç, Giriş Ekranı, Genel Davranış, Öntanımlı Uygulamalar,
   Canlandırmalar, Güncellemeler, Hakkında, Karşılama
-- **Ro sayfası** (`kcm_ro_settings`): ara renk ve Ro Plasma widget'larının ayarları
-  ([docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md))
+- **Ro ayarları**, ayrı bir Ro bölümü olmadan ait oldukları kategorilerde: Ara Renk
+  (Görünüş), Uygulama Başlatıcı ve Kontrol Merkezi (Çalışma Alanı), Panel Saati ve
+  Hava Durumu (Dil ve Zaman) ([docs/RO-SETTINGS-PAGE.md](docs/RO-SETTINGS-PAGE.md))
 
 ## Paketler
 

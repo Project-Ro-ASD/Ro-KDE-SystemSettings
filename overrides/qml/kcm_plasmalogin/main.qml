@@ -178,9 +178,7 @@ KCM.SimpleKCM {
                                 kcm.settings.user = ""
                                 kcm.settings.session = ""
                             }
-                            if (checked && kcm.KDEWalletAvailable()) {
-                                autologinMessage.visible = true;
-                            }
+                            autologinMessage.visible = checked && kcm.KDEWalletAvailable();
                         }
                     }
                 }
@@ -313,6 +311,7 @@ KCM.SimpleKCM {
                 Kirigami.InlineMessage {
                     id: autologinMessage
                     Layout.fillWidth: true
+                    visible: false
                     type: Kirigami.MessageType.Warning
                     text: xi18nc("@info", "Auto-login does not support unlocking your KDE Wallet automatically, so it will ask you to unlock it every time you log in.\n\nTo avoid this, you can change the wallet to have a blank password.")
                     actions: Kirigami.Action {

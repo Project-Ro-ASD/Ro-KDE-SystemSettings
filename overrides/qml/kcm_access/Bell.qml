@@ -19,7 +19,7 @@ ColumnLayout {
     Dialogs.FileDialog {
         id: fileDialog
         title: i18nc("@title:window dialog", "Please choose a sound file")
-        nameFilters: ["Ses dosyaları (*.ogg *.oga *.wav)"]
+        nameFilters: [i18n("Sound files (*.ogg *.oga *.wav)")]
         onAccepted: {
             kcm.bellSettings.customBellFile = fileDialog.selectedFile
         }
@@ -34,7 +34,7 @@ ColumnLayout {
     // ==========================================
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Sesli Sistem Zili")
+        text: i18nc("@title:group", "Audible System Bell")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
     }

@@ -15,10 +15,12 @@ rpm -qp --requires "$RPM_FILE" | grep -qE '^ro-systemsettings-skin-hook >= 1$'
 
 # 2. Ro page: public KCM extension points
 PAYLOAD="$(rpm -qlp "$RPM_FILE")"
-for path in /usr/lib64/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_settings.so \
-    /usr/share/applications/kcm_ro_settings.desktop \
-    /usr/share/locale/tr/LC_MESSAGES/kcm_ro_settings.mo \
-    /usr/share/systemsettings/categories/settings-ro.desktop \
+ro_pages=()
+for kcm in "${RO_KCMS[@]}"; do
+    ro_pages+=("/usr/lib64/qt6/plugins/plasma/kcms/systemsettings/$kcm.so" "/usr/share/applications/$kcm.desktop"
+               "/usr/share/locale/tr/LC_MESSAGES/$kcm.mo")
+done
+for path in "${ro_pages[@]}" \
     /usr/share/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop; do
     grep -Fxq "$path" <<< "$PAYLOAD" || { echo "Missing $path" >&2; exit 1; }
 done
@@ -49,7 +51,11 @@ for path in /usr/bin/ro-systemsettings /usr/bin/systemsettings \
     /usr/lib/environment.d/50-ro-kde-systemsettings.conf /etc/profile.d/ro-kde-systemsettings.sh; do
     if grep -Fxq "$path" <<< "$PAYLOAD"; then echo "Forbidden payload: $path" >&2; exit 1; fi
 done
-if grep -E '\.so$' <<< "$PAYLOAD" | grep -v kcm_ro_settings.so; then
+# The Ro page is no longer a separate category: it is spread over the KDE ones.
+if grep -E '/systemsettings/categories/settings-ro\.desktop$' <<< "$PAYLOAD"; then
+    echo 'The separate Ro category is back in the payload' >&2; exit 1
+fi
+if grep -E '\.so$' <<< "$PAYLOAD" | grep -vE '/kcm_ro_(secondarycolor|launcher|controlcenter|clock|weather)\.so$'; then
     echo 'Unexpected shared library in payload' >&2; exit 1
 fi
 

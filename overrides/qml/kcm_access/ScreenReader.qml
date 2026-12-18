@@ -30,7 +30,7 @@ ColumnLayout {
 
     Kirigami.Heading {
         level: 4
-        text: i18nc("@title:group", "Ekran Okuyucusu (Orca)")
+        text: i18nc("@title:group", "Screen Reader (Orca)")
         font.weight: Font.DemiBold
         Layout.leftMargin: Kirigami.Units.smallSpacing
         visible: screenReaderInstalled

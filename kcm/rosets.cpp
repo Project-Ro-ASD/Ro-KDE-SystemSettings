@@ -18,14 +18,11 @@
 #include <QJsonObject>
 
 #include <KConfigGroup>
-#include <KPluginFactory>
 #include <KSharedConfig>
 
 #include <qqml.h>
 
 using namespace Qt::StringLiterals;
-
-K_PLUGIN_FACTORY_WITH_JSON(RoSettingsFactory, "kcm_ro_settings.json", registerPlugin<RoSettings>(); registerPlugin<RoSettingsData>();)
 
 RoSettings::RoSettings(QObject *parent, const KPluginMetaData &data)
     : KQuickManagedConfigModule(parent, data)
@@ -196,4 +193,3 @@ QString RoSettings::resetTileOrderScript() const
         .arg(order, hidden);
 }
 
-#include "rosets.moc"

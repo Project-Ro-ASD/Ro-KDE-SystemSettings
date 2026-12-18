@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "Second color of the Ro look, next to the accent color",
+        "Description[tr]": "Ro görünümünün vurgu rengi yanındaki ikinci rengi",
+        "Icon": "color-picker",
+        "License": "GPL-3.0-or-later",
+        "Name": "Secondary Color",
+        "Name[tr]": "Ara Renk"
+    },
+    "X-KDE-Keywords": "Ro",
+    "X-KDE-System-Settings-Parent-Category": "appearance",
+    "X-KDE-Weight": 16
+}

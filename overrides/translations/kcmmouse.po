@@ -1,0 +1,91 @@
+# Ro-ASD additions to the upstream "kcmmouse" Turkish catalog.
+# Merged over the installed upstream catalog at build time (scripts/generate-skin.py).
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgctxt "@title:group"
+msgid "Device and General Settings"
+msgstr "Aygıt ve Genel Ayarlar"
+
+msgctxt "@title:listbox select device"
+msgid "Selected Mouse Device"
+msgstr "Seçili Fare Aygıtı"
+
+msgctxt "@option:check"
+msgid "Enable Device"
+msgstr "Aygıtı Etkinleştir"
+
+msgctxt "@info"
+msgid "Swap the functions of the left and right mouse buttons"
+msgstr "Sol ve sağ fare düğmelerinin işlevlerini birbiriyle değiştir"
+
+msgctxt "@title:group"
+msgid "Pointer and Speed"
+msgstr "İşaretçi ve Hız"
+
+msgctxt "@label:slider"
+msgid "Pointer Speed"
+msgstr "İşaretçi Hızı"
+
+msgctxt "@option:check"
+msgid "Enable Pointer Acceleration"
+msgstr "İşaretçi İvmelendirmesini Etkinleştir"
+
+msgctxt "@info:whatsthis"
+msgid "When enabled, the pointer travels further with faster mouse movements."
+msgstr "Etkinleştirildiğinde, daha hızlı fare hareketlerinde işaretçi daha uzağa gider."
+
+msgctxt "@title:group"
+msgid "Scrolling and Panning"
+msgstr "Sarma ve Kaydırma"
+
+msgctxt "@label:slider"
+msgid "Scroll Speed"
+msgstr "Sarma Hızı"
+
+msgctxt "@label"
+msgid "Slower"
+msgstr "Daha yavaş"
+
+msgctxt "@label"
+msgid "Faster"
+msgstr "Daha hızlı"
+
+msgctxt "@option:check"
+msgid "Invert Scroll Direction"
+msgstr "Sarma Yönünü Tersine Çevir"
+
+msgctxt "@option:check"
+msgid "Scroll with Middle Mouse Button"
+msgstr "Orta Fare Tuşuyla Sarma"
+
+msgctxt "@info"
+msgid "Hold the middle mouse button and move the mouse to scroll"
+msgstr "Sarmak için orta fare düğmesini basılı tutup fareyi hareket ettirin"
+
+msgctxt "@info:whatsthis"
+msgid "This feature may conflict with applications that use middle-button dragging. It is mainly intended for devices without a wheel."
+msgstr "Bu özellik, orta tuşla sürükleme kullanan uygulamalarda çakışabilir. Öncelikle tekerleği bulunmayan cihazlar içindir."
+
+msgctxt "@info"
+msgid "Keep the input signals of this pointing device enabled"
+msgstr "Bu işaretçi aygıtının giriş sinyallerini açık tutun"
+
+msgctxt "@info"
+msgid "Adjust how fast the cursor reacts to mouse movement"
+msgstr "İmlecin fare hareketine verdiği tepki hızını ayarlayın"
+
+msgctxt "@info"
+msgid "The distance the cursor travels is increased during fast movements"
+msgstr "Hızlı hareketlerde imlecin kat ettiği mesafe artırılır"
+
+msgctxt "@info"
+msgid "Set the multiplier for scrolling through pages with the mouse wheel"
+msgstr "Fare tekerleğiyle sayfalarda gezinme çarpanını belirleyin"
+
+msgctxt "@info"
+msgid "Makes content movement match the wheel's rotation direction (natural scrolling)"
+msgstr "İçeriğin hareketini tekerleğin dönüş yönüyle uyumlu kılar (Doğal sarma)"

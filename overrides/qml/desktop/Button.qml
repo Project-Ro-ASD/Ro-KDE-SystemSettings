@@ -15,7 +15,27 @@ T.Button {
 
     implicitWidth: Math.max((text && display !== T.AbstractButton.IconOnly ?
         implicitBackgroundWidth : implicitHeight) + leftInset + rightInset,
-        implicitContentWidth + leftPadding + rightPadding)
+        naturalContentWidth + leftPadding + rightPadding)
+
+    // Ro: IconLabel draws no text next to an icon when the label carries a mnemonic "&"
+    // (Qt 6.11); show the plain text, "&&" stays a literal ampersand.
+    readonly property string __plainText: String(text ?? "").replace(/&&/g, "\u0001").replace(/&/g, "").replace(/\u0001/g, "&")
+
+    // Ro: the natural content width comes from an identical label that is never
+    // resized. The visible IconLabel's implicit width follows its elided text,
+    // which made DialogButtonBox (it narrows its buttons) loop on "width".
+    readonly property real naturalContentWidth: contentMeasure.implicitWidth
+
+    QQC2Impl.IconLabel {
+        id: contentMeasure
+        visible: false
+        spacing: controlRoot.spacing
+        display: controlRoot.display
+        icon: controlRoot.icon
+        text: controlRoot.__plainText
+        font: controlRoot.font
+    }
+
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
 
@@ -52,9 +72,7 @@ T.Button {
         display: controlRoot.display
 
         icon: controlRoot.icon
-        // Ro: IconLabel draws no text next to an icon when the label carries a mnemonic "&"
-        // (Qt 6.11); show the plain text, "&&" stays a literal ampersand.
-        text: String(controlRoot.text ?? "").replace(/&&/g, "\u0001").replace(/&/g, "").replace(/\u0001/g, "&")
+        text: controlRoot.__plainText
         font: controlRoot.font
         color: {
             if (!controlRoot.enabled) return Kirigami.Theme.disabledTextColor;
