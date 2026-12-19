@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.3.0
+Version:        0.3.1
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -93,6 +93,10 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Sat Dec 19 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.1-1.roasd1
+- Sound: the speaker and microphone test sheets no longer log a binding loop
+  on "implicitHeight" when the page opens (GitHub #35).
+
 * Fri Dec 18 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.0-1.roasd1
 - Spread the Ro page over System Settings: Secondary Color under Appearance,
   Application Launcher and Control Center under Workspace, Panel Clock and
