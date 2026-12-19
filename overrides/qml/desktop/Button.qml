@@ -17,9 +17,44 @@ T.Button {
         implicitBackgroundWidth : implicitHeight) + leftInset + rightInset,
         naturalContentWidth + leftPadding + rightPadding)
 
-    // Ro: IconLabel draws no text next to an icon when the label carries a mnemonic "&"
-    // (Qt 6.11); show the plain text, "&&" stays a literal ampersand.
-    readonly property string __plainText: String(text ?? "").replace(/&&/g, "\u0001").replace(/&/g, "").replace(/\u0001/g, "&")
+    // Ro: an explicit "&x" mnemonic is grabbed by T.AbstractButton itself; "&&" is a
+    // literal ampersand and does not count. A second Shortcut on the same keys would
+    // make both ambiguous, so ours only serves Kirigami's automatic mnemonic.
+    readonly property bool __hasExplicitMnemonic: /&[^&]/.test(String(text ?? "").replace(/&&/g, ""))
+
+    // Ro: colours are resolved here, in the control's own Theme, and handed to the
+    // children; reading Kirigami.Theme inside contentItem/background can pick up the
+    // palette of the context they were created in instead of this control's colorSet.
+    readonly property color __contentColor: {
+        if (!enabled) return Kirigami.Theme.disabledTextColor;
+        if (highlighted || Accessible.defaultButton) return Kirigami.Theme.highlightedTextColor;
+        return Kirigami.Theme.textColor;
+    }
+    readonly property color __backgroundColor: {
+        const t = Kirigami.Theme.textColor;
+        if (!enabled) return Qt.rgba(t.r, t.g, t.b, 0.04);
+        if (highlighted || Accessible.defaultButton) {
+            if (down) return Qt.darker(Kirigami.Theme.highlightColor, 1.15);
+            if (hovered) return Qt.lighter(Kirigami.Theme.highlightColor, 1.08);
+            return Kirigami.Theme.highlightColor;
+        }
+        if (flat) {
+            if (down) return Qt.rgba(t.r, t.g, t.b, 0.12);
+            if (hovered) return Qt.rgba(t.r, t.g, t.b, 0.06);
+            return "transparent";
+        }
+        if (down || hovered) return Kirigami.Theme.alternateBackgroundColor;
+        return Kirigami.Theme.backgroundColor;
+    }
+    readonly property color __borderColor: {
+        const t = Kirigami.Theme.textColor;
+        if (!enabled) return Qt.rgba(t.r, t.g, t.b, 0.08);
+        if (highlighted || Accessible.defaultButton) return Qt.darker(Kirigami.Theme.highlightColor, 1.15);
+        if (flat && !hovered && !down) return "transparent";
+        if (visualFocus || activeFocus) return Kirigami.Theme.highlightColor;
+        if (hovered) return Qt.rgba(t.r, t.g, t.b, 0.28);
+        return Qt.rgba(t.r, t.g, t.b, 0.16);
+    }
 
     // Ro: the natural content width comes from an identical label that is never
     // resized. The visible IconLabel's implicit width follows its elided text,
@@ -32,7 +67,7 @@ T.Button {
         spacing: controlRoot.spacing
         display: controlRoot.display
         icon: controlRoot.icon
-        text: controlRoot.__plainText
+        text: controlRoot.text
         font: controlRoot.font
     }
 
@@ -55,7 +90,7 @@ T.Button {
     Kirigami.MnemonicData.label: display !== T.AbstractButton.IconOnly ? text : ""
 
     Shortcut {
-        enabled: !(RegExp(/\&[^\&]/).test(controlRoot.text))
+        enabled: controlRoot.Kirigami.MnemonicData.enabled && !controlRoot.__hasExplicitMnemonic
         sequence: controlRoot.Kirigami.MnemonicData.sequence
         onActivated: {
             if (typeof controlRoot.animateClick === "function") {
@@ -72,15 +107,9 @@ T.Button {
         display: controlRoot.display
 
         icon: controlRoot.icon
-        text: controlRoot.__plainText
+        text: controlRoot.text
         font: controlRoot.font
-        color: {
-            if (!controlRoot.enabled) return Kirigami.Theme.disabledTextColor;
-            if (controlRoot.highlighted || controlRoot.Accessible.defaultButton) {
-                return Kirigami.Theme.highlightedTextColor;
-            }
-            return Kirigami.Theme.textColor;
-        }
+        color: controlRoot.__contentColor
         // Ro: no defaultIconColor; tinting paints full-colour icons (e.g. Papirus preferences-desktop) as a solid square.
         // Monochrome Ro icons already follow the colour scheme through the icon engine.
     }
@@ -90,39 +119,8 @@ T.Button {
         implicitHeight: 32
         radius: height / 2
 
-        color: {
-            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04);
-            if (controlRoot.highlighted || controlRoot.Accessible.defaultButton) {
-                if (controlRoot.down) return Qt.darker(Kirigami.Theme.highlightColor, 1.15);
-                if (controlRoot.hovered) return Qt.lighter(Kirigami.Theme.highlightColor, 1.08);
-                return Kirigami.Theme.highlightColor;
-            }
-            if (controlRoot.flat) {
-                if (controlRoot.down) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12);
-                if (controlRoot.hovered) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06);
-                return "transparent";
-            }
-            if (controlRoot.down) return Kirigami.Theme.alternateBackgroundColor;
-            if (controlRoot.hovered) return Kirigami.Theme.alternateBackgroundColor;
-            return Kirigami.Theme.backgroundColor;
-        }
-
-        border.color: {
-            if (!controlRoot.enabled) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08);
-            if (controlRoot.highlighted || controlRoot.Accessible.defaultButton) {
-                return Qt.darker(Kirigami.Theme.highlightColor, 1.15);
-            }
-            if (controlRoot.flat && !controlRoot.hovered && !controlRoot.down) {
-                return "transparent";
-            }
-            if (controlRoot.visualFocus || controlRoot.activeFocus) {
-                return Kirigami.Theme.highlightColor;
-            }
-            if (controlRoot.hovered) {
-                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.28);
-            }
-            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16);
-        }
+        color: controlRoot.__backgroundColor
+        border.color: controlRoot.__borderColor
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus) ? 2 : 1
 
         Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }

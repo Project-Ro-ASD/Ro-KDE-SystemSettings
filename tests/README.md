@@ -16,6 +16,7 @@ bash tests/prepare-fedora44.sh                       # tools, all languages
 RO_FAST_BUILD=1 bash tests/build-plasma-systemsettings.sh .work/hook-rpms
 dnf install -y .work/hook-rpms/plasma-systemsettings-*.x86_64.rpm
 dnf builddep -y packaging/fedora/ro-kde-systemsettings.spec
+python3 tests/test-button-label.py                    # Ro Button/ToolButton (Qt Quick Test)
 bash tests/test-build-rpm.sh                         # RPM + SRPM, payload smoke
 bash tests/test-bundle.sh                            # rpmlint, manifest/checksum +/- tests
 bash tests/fetch-previous-rpm.sh
