@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.3.1
+Version:        0.3.2
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -93,6 +93,11 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Sat Dec 19 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.2-1.roasd1
+- Buttons: mnemonic letters are underlined again, "&&" shows a single "&", and
+  Alt+letter works on labels containing "&&"; button colours are resolved in
+  the control's own theme (GitHub #45).
+
 * Sat Dec 19 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.1-1.roasd1
 - Sound: the speaker and microphone test sheets no longer log a binding loop
   on "implicitHeight" when the page opens (GitHub #35).
