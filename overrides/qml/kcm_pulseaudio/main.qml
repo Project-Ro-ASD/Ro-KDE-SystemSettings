@@ -408,6 +408,15 @@ KCM.ScrollViewKCM {
             speakerTestOverlay.open();
         }
 
+        // Ro: Kirigami's OverlaySheet computes implicitHeight from y and y from
+        // implicitHeight ("Binding loop detected for property implicitHeight",
+        // GitHub #35; stock KDE logs it too). The same height, capped by the
+        // window instead of by y.
+        implicitHeight: Math.min(speakerTestContent.implicitHeight + Kirigami.Units.largeSpacing * 2
+                                 + (header ? header.implicitHeight + Kirigami.Units.largeSpacing * 2 : 0)
+                                 + topPadding + bottomPadding,
+                                 (parent?.height ?? 0) - Kirigami.Units.gridUnit * 3)
+
         onSinkObjectChanged: {
             if (!sinkObject) {
                 speakerTestOverlay.close();
@@ -442,6 +451,7 @@ KCM.ScrollViewKCM {
         }
 
         ColumnLayout {
+            id: speakerTestContent
             Layout.fillHeight: false
             Kirigami.InlineMessage {
                 id: testError
@@ -609,6 +619,15 @@ KCM.ScrollViewKCM {
             microphoneTestOverlay.open();
         }
 
+        // Ro: Kirigami's OverlaySheet computes implicitHeight from y and y from
+        // implicitHeight ("Binding loop detected for property implicitHeight",
+        // GitHub #35; stock KDE logs it too). The same height, capped by the
+        // window instead of by y.
+        implicitHeight: Math.min(microphoneTestContent.implicitHeight + Kirigami.Units.largeSpacing * 2
+                                 + (header ? header.implicitHeight + Kirigami.Units.largeSpacing * 2 : 0)
+                                 + topPadding + bottomPadding,
+                                 (parent?.height ?? 0) - Kirigami.Units.gridUnit * 3)
+
         onOpenedChanged: {
             if (opened) {
                 micTester.source = sourceObject;
@@ -621,6 +640,7 @@ KCM.ScrollViewKCM {
         }
 
         ColumnLayout {
+            id: microphoneTestContent
             spacing: Kirigami.Units.largeSpacing * 3
             Layout.fillWidth: true
             Layout.fillHeight: false
