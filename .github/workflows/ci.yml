@@ -58,6 +58,9 @@ jobs:
       - name: Install spec build dependencies
         run: dnf builddep -y packaging/fedora/ro-kde-systemsettings.spec
 
+      - name: Ro buttons (mnemonic label, Alt shortcuts, colours)
+        run: python3 tests/test-button-label.py
+
       - name: Build RPM and SRPM
         run: bash tests/test-build-rpm.sh
 

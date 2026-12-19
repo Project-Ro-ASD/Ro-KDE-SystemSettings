@@ -34,12 +34,35 @@ T.ToolButton {
     hoverEnabled: Qt.styleHints.useHoverEffects
 
     flat: true
+
+    // Ro: see Button.qml; "&&" is a literal ampersand, not a mnemonic.
+    readonly property bool __hasExplicitMnemonic: /&[^&]/.test(String(text ?? "").replace(/&&/g, ""))
+
+    // Ro: colours resolved in the control's own Theme (see Button.qml).
+    readonly property color __contentColor: {
+        if (!enabled) return Kirigami.Theme.disabledTextColor;
+        if (highlighted) return Kirigami.Theme.highlightedTextColor;
+        return Kirigami.Theme.textColor;
+    }
+    readonly property color __backgroundColor: {
+        if (!enabled) return "transparent";
+        if (down || checked || hovered) return Kirigami.Theme.alternateBackgroundColor;
+        return Kirigami.Theme.backgroundColor;
+    }
+    readonly property color __borderColor: {
+        const t = Kirigami.Theme.textColor;
+        if (!enabled) return "transparent";
+        if (visualFocus || activeFocus) return Kirigami.Theme.highlightColor;
+        if (down || checked || hovered) return Qt.rgba(t.r, t.g, t.b, 0.28);
+        return Qt.rgba(t.r, t.g, t.b, 0.16);
+    }
+    readonly property color __indicatorColor: enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
     Kirigami.MnemonicData.enabled: enabled && visible
     Kirigami.MnemonicData.controlType: Kirigami.MnemonicData.SecondaryControl
     Kirigami.MnemonicData.label: text
 
     Shortcut {
-        enabled: !(RegExp(/\&[^\&]/).test(controlRoot.text))
+        enabled: controlRoot.Kirigami.MnemonicData.enabled && !controlRoot.__hasExplicitMnemonic
         sequence: controlRoot.Kirigami.MnemonicData.sequence
         onActivated: {
             if (typeof controlRoot.animateClick === "function") {
@@ -56,15 +79,10 @@ T.ToolButton {
         display: controlRoot.display
 
         icon: controlRoot.icon
-        // Ro: IconLabel draws no text next to an icon when the label carries a mnemonic "&"
-        // (Qt 6.11); show the plain text, "&&" stays a literal ampersand.
-        text: String(controlRoot.text ?? "").replace(/&&/g, "\u0001").replace(/&/g, "").replace(/\u0001/g, "&")
+        // IconLabel's MnemonicLabel parses "&" itself: underlines the letter, "&&" is "&".
+        text: controlRoot.text
         font: controlRoot.font
-        color: {
-            if (!controlRoot.enabled) return Kirigami.Theme.disabledTextColor;
-            if (controlRoot.highlighted) return Kirigami.Theme.highlightedTextColor;
-            return Kirigami.Theme.textColor;
-        }
+        color: controlRoot.__contentColor
         // Ro: no defaultIconColor; tinting paints full-colour icons (e.g. Papirus preferences-desktop) as a solid square.
         // Monochrome Ro icons already follow the colour scheme through the icon engine.
     }
@@ -76,7 +94,7 @@ T.ToolButton {
         width: 12
         height: 12
         source: "go-down-symbolic"
-        color: controlRoot.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
+        color: controlRoot.__indicatorColor
     }
 
     background: Rectangle {
@@ -84,23 +102,8 @@ T.ToolButton {
         implicitHeight: 30
         radius: height / 2
 
-        color: {
-            if (!controlRoot.enabled) return "transparent";
-            if (controlRoot.down || controlRoot.checked) return Kirigami.Theme.alternateBackgroundColor;
-            if (controlRoot.hovered) return Kirigami.Theme.alternateBackgroundColor;
-            return Kirigami.Theme.backgroundColor;
-        }
-
-        border.color: {
-            if (!controlRoot.enabled) return "transparent";
-            if (controlRoot.visualFocus || controlRoot.activeFocus) {
-                return Kirigami.Theme.highlightColor;
-            }
-            if (controlRoot.down || controlRoot.checked || controlRoot.hovered) {
-                return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.28);
-            }
-            return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16);
-        }
+        color: controlRoot.__backgroundColor
+        border.color: controlRoot.__borderColor
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus) ? 2 : 1
 
         Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
