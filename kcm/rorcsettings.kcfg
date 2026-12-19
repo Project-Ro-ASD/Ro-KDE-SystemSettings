@@ -72,6 +72,10 @@
       <label>Control center layout</label>
       <default>tray</default>
     </entry>
+    <entry name="keyboardClick" type="String">
+      <label>Keyboard layout click action in panel: switch = next layout, page = open layout list</label>
+      <default>switch</default>
+    </entry>
   </group>
 
   <group name="Clock">
