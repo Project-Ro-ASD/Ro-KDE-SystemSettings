@@ -29,6 +29,15 @@ KCM.SimpleKCM {
             ]
         }
 
+        SettingComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Clicking the keyboard layout in the panel:")
+            settingName: "keyboardClick"
+            model: [
+                { value: "switch", text: i18nc("@option:inlistbox keyboard layout click action", "Switches to the next layout") },
+                { value: "page", text: i18nc("@option:inlistbox keyboard layout click action", "Opens the layout list") }
+            ]
+        }
+
         QQC2.Button {
             Kirigami.FormData.label: i18nc("@label", "Tiles:")
             text: i18nc("@action:button", "Reset tile order")

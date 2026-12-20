@@ -46,6 +46,7 @@ plasmashell is not running the D-Bus call is ignored.
 | Weather | `source` | String | empty |
 | Weather | `temperatureUnit` | Int | `0` (0 Celsius, 1 Fahrenheit) |
 | ControlCenter | `layout` | String | `tray` (`tray`, `ro`, `kartlar`, `halka`, `sekmeler`) |
+| ControlCenter | `keyboardClick` | String | `switch` (`switch`, `page`) |
 | Clock | `use24hFormat` | Int | `2` (0 12-hour, 1 locale, 2 24-hour) |
 | Clock | `showSeconds` | Bool | `false` |
 | Clock | `showDate` | Bool | `false` |
