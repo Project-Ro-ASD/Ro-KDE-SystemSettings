@@ -71,7 +71,9 @@ T.Button {
     // Ro: the natural content width comes from an identical label that is never
     // resized. The visible IconLabel's implicit width follows its elided text,
     // which made DialogButtonBox (it narrows its buttons) loop on "width".
-    readonly property real naturalContentWidth: contentMeasure.implicitWidth
+    // The hidden label sizes a theme icon a little smaller (22.4 instead of 24 px
+    // at 1.4x), which elided "Önizle" to "Öni…"; take the larger of the two.
+    readonly property real naturalContentWidth: Math.max(contentMeasure.implicitWidth, contentItem ? contentItem.implicitWidth : 0)
 
     QQC2Impl.IconLabel {
         id: contentMeasure
