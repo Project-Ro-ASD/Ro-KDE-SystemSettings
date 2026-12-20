@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Description": "Status row, quick settings, notifications and glass card of the Ro lock screen",
+        "Description[tr]": "Ro kilit ekranının durum satırı, hızlı ayarları, bildirimleri ve cam kartı",
+        "Icon": "preferences-desktop-user-password",
+        "License": "GPL-3.0-or-later",
+        "Name": "Lock Screen Appearance",
+        "Name[tr]": "Kilit Ekranı Görünümü"
+    },
+    "X-KDE-Keywords": "Ro,lock,quick settings,notifications,battery,glass",
+    "X-KDE-Keywords[tr]": "Ro,kilit,hızlı ayarlar,bildirimler,pil,cam",
+    "X-KDE-System-Settings-Parent-Category": "security-privacy",
+    "X-KDE-Weight": 11
+}

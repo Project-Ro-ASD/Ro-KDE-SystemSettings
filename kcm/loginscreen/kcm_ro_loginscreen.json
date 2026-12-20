@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Description": "Accent colour, wallpaper tint and glass card of the Ro login screen",
+        "Description[tr]": "Ro giriş ekranının vurgu rengi, duvar kâğıdı boyaması ve cam kartı",
+        "Icon": "preferences-system-login",
+        "License": "GPL-3.0-or-later",
+        "Name": "Login Screen Appearance",
+        "Name[tr]": "Giriş Ekranı Görünümü"
+    },
+    "X-KDE-Keywords": "Ro,login,greeter,accent,wallpaper,glass",
+    "X-KDE-Keywords[tr]": "Ro,giriş,oturum açma,vurgu,duvar kâğıdı,cam",
+    "X-KDE-System-Settings-Parent-Category": "security-privacy",
+    "X-KDE-Weight": 6
+}

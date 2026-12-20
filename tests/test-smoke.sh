@@ -26,6 +26,16 @@ for path in "${ro_pages[@]}" \
 done
 echo "  [OK] Ro page"
 
+# 2b. Login screen accent sync: KAuth helper, its polkit actions and the KDED module
+for path in /usr/libexec/kf6/kauth/ro_loginscreen_helper \
+    /usr/share/polkit-1/actions/org.projectro.loginscreen.policy \
+    /usr/share/dbus-1/system.d/org.projectro.loginscreen.conf \
+    /usr/share/dbus-1/system-services/org.projectro.loginscreen.service \
+    /usr/lib64/qt6/plugins/kf6/kded/ro_login_accent.so; do
+    grep -Fxq "$path" <<< "$PAYLOAD" || { echo "Missing $path" >&2; exit 1; }
+done
+echo "  [OK] Login screen accent sync"
+
 # 3. Ro skin: manifest and every file it names
 SKIN=/usr/share/ro-kde-systemsettings/skin
 grep -Fxq "$SKIN/manifest.json" <<< "$PAYLOAD"
@@ -55,7 +65,8 @@ done
 if grep -E '/systemsettings/categories/settings-ro\.desktop$' <<< "$PAYLOAD"; then
     echo 'The separate Ro category is back in the payload' >&2; exit 1
 fi
-if grep -E '\.so$' <<< "$PAYLOAD" | grep -vE '/kcm_ro_(secondarycolor|launcher|controlcenter|clock|weather)\.so$'; then
+if grep -E '\.so$' <<< "$PAYLOAD" | grep -vE '/kcm_ro_(secondarycolor|launcher|controlcenter|clock|weather|lockscreen|loginscreen)\.so$' \
+    | grep -vFx /usr/lib64/qt6/plugins/kf6/kded/ro_login_accent.so; then
     echo 'Unexpected shared library in payload' >&2; exit 1
 fi
 

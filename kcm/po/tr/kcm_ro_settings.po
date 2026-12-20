@@ -344,3 +344,159 @@ msgstr "Davranış:"
 msgctxt "@label"
 msgid "Tiles:"
 msgstr "Kutucuklar:"
+
+msgctxt "@info"
+msgid "The Ro lock screen is not installed; these settings take effect once it is."
+msgstr "Ro kilit ekranı kurulu değil; bu ayarlar kurulunca geçerli olur."
+
+msgctxt "@info"
+msgid "The Ro login screen is not installed; these settings take effect once it is."
+msgstr "Ro giriş ekranı kurulu değil; bu ayarlar kurulunca geçerli olur."
+
+msgctxt "@action:button"
+msgid "Show Preview"
+msgstr "Önizle"
+
+msgctxt "@action:button"
+msgid "Hide Preview"
+msgstr "Önizlemeyi Gizle"
+
+msgctxt "@label"
+msgid "Sign-in area:"
+msgstr "Giriş alanı:"
+
+msgctxt "@option:check"
+msgid "Glass card behind the avatar and password field"
+msgstr "Avatarın ve parola alanının arkasında cam kart"
+
+msgctxt "@label:listbox"
+msgid "Status icons:"
+msgstr "Durum simgeleri:"
+
+msgctxt "@item:inlistbox status icons position"
+msgid "Bottom right"
+msgstr "Sağ alt"
+
+msgctxt "@item:inlistbox status icons position"
+msgid "Bottom left"
+msgstr "Sol alt"
+
+msgctxt "@item:inlistbox status icons position"
+msgid "Top right"
+msgstr "Sağ üst"
+
+msgctxt "@item:inlistbox status icons position"
+msgid "Top left"
+msgstr "Sol üst"
+
+msgctxt "@item:inlistbox status icons position"
+msgid "Under the clock"
+msgstr "Saatin altında"
+
+msgctxt "@label:listbox"
+msgid "Battery icon:"
+msgstr "Pil simgesi:"
+
+msgctxt "@item:inlistbox battery icon"
+msgid "Vertical"
+msgstr "Dikey"
+
+msgctxt "@item:inlistbox battery icon"
+msgid "Horizontal"
+msgstr "Yatay"
+
+msgctxt "@title:group"
+msgid "Quick Settings"
+msgstr "Hızlı Ayarlar"
+
+msgctxt "@option:check"
+msgid "Show the quick settings panel"
+msgstr "Hızlı ayarlar panelini göster"
+
+msgctxt "@label:listbox"
+msgid "Sliders:"
+msgstr "Kaydırıcılar:"
+
+msgctxt "@item:inlistbox quick settings sliders"
+msgid "Below the tiles"
+msgstr "Döşemelerin altında"
+
+msgctxt "@item:inlistbox quick settings sliders"
+msgid "Above the tiles"
+msgstr "Döşemelerin üstünde"
+
+msgctxt "@label:slider"
+msgid "Glass opacity:"
+msgstr "Cam saydamlığı:"
+
+msgctxt "@label percentage"
+msgid "%1%"
+msgstr "%%1"
+
+msgctxt "@option:check"
+msgid "Follow the menu opacity"
+msgstr "Menü saydamlığını izle"
+
+msgctxt "@title:group"
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgctxt "@option:check"
+msgid "Show notifications that arrive while locked"
+msgstr "Kilitliyken gelen bildirimleri göster"
+
+msgctxt "@label:listbox"
+msgid "Position:"
+msgstr "Konum:"
+
+msgctxt "@item:inlistbox notification side"
+msgid "Right"
+msgstr "Sağ"
+
+msgctxt "@item:inlistbox notification side"
+msgid "Left"
+msgstr "Sol"
+
+msgctxt "@label:listbox"
+msgid "Content:"
+msgstr "İçerik:"
+
+msgctxt "@item:inlistbox notification content"
+msgid "Application only"
+msgstr "Yalnız uygulama"
+
+msgctxt "@item:inlistbox notification content"
+msgid "Title"
+msgstr "Başlık"
+
+msgctxt "@item:inlistbox notification content"
+msgid "Title and text"
+msgstr "Başlık ve metin"
+
+msgctxt "@label"
+msgid "Accent color:"
+msgstr "Vurgu rengi:"
+
+msgctxt "@option:check"
+msgid "Follow the accent color"
+msgstr "Vurgu rengini izle"
+
+msgctxt "@info"
+msgid "The avatar, the sign-in button and the password field use the accent color of the user who changed it last."
+msgstr "Avatar, giriş düğmesi ve parola alanı, vurgu rengini en son değiştiren kullanıcının rengini kullanır."
+
+msgctxt "@info"
+msgid "The login screen uses the Ro blue."
+msgstr "Giriş ekranı Ro mavisini kullanır."
+
+msgctxt "@label"
+msgid "Wallpaper:"
+msgstr "Duvar kâğıdı:"
+
+msgctxt "@option:check"
+msgid "Tint the wallpaper with the accent color"
+msgstr "Duvar kâğıdını vurgu rengiyle boya"
+
+msgctxt "@info:status"
+msgid "The login screen settings could not be saved."
+msgstr "Giriş ekranı ayarları kaydedilemedi."

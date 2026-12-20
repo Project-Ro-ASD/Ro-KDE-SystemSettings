@@ -1,0 +1,21 @@
+[Domain]
+Name=Ro Login Screen
+Name[tr]=Ro Giriş Ekranı
+Icon=preferences-system-login
+URL=https://github.com/Project-Ro-ASD/Ro-KDE-SystemSettings
+
+[org.projectro.loginscreen.save]
+Name=Save login screen settings
+Name[tr]=Giriş ekranı ayarlarını kaydet
+Description=Administrator privileges are required to change the login screen appearance
+Description[tr]=Giriş ekranının görünümünü değiştirmek için yönetici yetkisi gerekir
+Policy=auth_admin
+Persistence=session
+
+[org.projectro.loginscreen.syncaccent]
+Name=Apply the accent colour to the login screen
+Name[tr]=Vurgu rengini giriş ekranına uygula
+Description=Copies the accent colour of the active user to the login screen
+Description[tr]=Etkin kullanıcının vurgu rengini giriş ekranına kopyalar
+Policy=yes
+PolicyInactive=no

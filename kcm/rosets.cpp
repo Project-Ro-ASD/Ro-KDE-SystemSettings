@@ -8,11 +8,14 @@
 
 #include "rorcsettings.h"
 #include "rosdata.h"
+#include "rolock.h"
 #include "rosecondary.h"
+#include "rowallpaper.h"
 
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
+#include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -32,6 +35,7 @@ RoSettings::RoSettings(QObject *parent, const KPluginMetaData &data)
     const auto uri = "org.kde.private.kcm_ro_settings";
     qmlRegisterAnonymousType<RorcSettings>(uri, 1);
     qmlRegisterAnonymousType<RoSecondarySettings>(uri, 1);
+    qmlRegisterAnonymousType<RoLockSettings>(uri, 1);
 }
 
 RoSettings::~RoSettings() = default;
@@ -44,6 +48,22 @@ RorcSettings *RoSettings::rorcSettings() const
 RoSecondarySettings *RoSettings::roSecondarySettings() const
 {
     return m_data->roSecondarySettings();
+}
+
+RoLockSettings *RoSettings::roLockSettings() const
+{
+    return m_data->roLockSettings();
+}
+
+QUrl RoSettings::lockPreviewSource() const
+{
+    const QString path = u"/usr/share/ro-plasma-login/preview/LockScreenPreview.qml"_s;
+    return QFile::exists(path) ? QUrl::fromLocalFile(path) : QUrl();
+}
+
+QUrl RoSettings::lockWallpaper() const
+{
+    return RoWallpaper::lockScreenWallpaper();
 }
 
 void RoSettings::load()

@@ -11,7 +11,7 @@ include(KDECMakeSettings)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
 find_package(Qt6 REQUIRED COMPONENTS Core DBus Qml Quick)
-find_package(KF6 REQUIRED COMPONENTS Config CoreAddons I18n KCMUtils)
+find_package(KF6 REQUIRED COMPONENTS Auth Config CoreAddons DBusAddons I18n KCMUtils)
 
 set(CMAKE_AUTOMOC ON)
 
@@ -20,13 +20,15 @@ set_target_properties(ro_settings_backend PROPERTIES POSITION_INDEPENDENT_CODE O
 kcmutils_generate_module_data(ro_settings_backend
     MODULE_DATA_HEADER rosdata.h
     MODULE_DATA_CLASS_NAME RoSettingsData
-    SETTINGS_HEADERS rorcsettings.h rosecondary.h
-    SETTINGS_CLASSES RorcSettings RoSecondarySettings
+    SETTINGS_HEADERS rorcsettings.h rosecondary.h rolock.h
+    SETTINGS_CLASSES RorcSettings RoSecondarySettings RoLockSettings
 )
 kconfig_add_kcfg_files(ro_settings_backend rorcsettings.kcfgc GENERATE_MOC)
 kconfig_add_kcfg_files(ro_settings_backend rosecondary.kcfgc GENERATE_MOC)
+kconfig_add_kcfg_files(ro_settings_backend rolock.kcfgc GENERATE_MOC)
 target_include_directories(ro_settings_backend PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(ro_settings_backend PUBLIC
+    ro_loginscreen_common
     Qt6::DBus
     Qt6::Qml
     Qt6::Quick
@@ -46,12 +48,14 @@ function(ro_add_kcm name)
     target_link_libraries(${name} PRIVATE ro_settings_backend)
 endfunction()
 
-set(RO_KCMS kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather)
+set(RO_KCMS kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen)
 add_subdirectory(secondarycolor)
 add_subdirectory(launcher)
 add_subdirectory(controlcenter)
 add_subdirectory(clock)
 add_subdirectory(weather)
+add_subdirectory(lockscreen)
+add_subdirectory(loginscreen)
 
 # KCMUtils reads a KCM's QML strings from the catalog named after its plugin
 # id, so the one shared catalog (po/<lang>/kcm_ro_settings.po) is installed
