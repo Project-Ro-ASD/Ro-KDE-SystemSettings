@@ -34,6 +34,12 @@ Item {
         }
     }
 
+    TextMetrics {
+        id: applyMetrics
+        font: explicitButton.font
+        text: "Apply"
+    }
+
     TestCase {
         name: "ButtonLabel"
         when: windowShown
@@ -63,8 +69,12 @@ Item {
             compare(explicitButton.contentItem.text, "&Apply");
             compare(ampersandButton.contentItem.text, "Read && Write");
             compare(toolButton.contentItem.text, "&Tools");
-            // With an icon beside it the label is still laid out with its full width.
-            verify(explicitButton.contentItem.implicitWidth > explicitButton.icon.width + 20);
+            // With an icon beside it the label still gets the full text width (the
+            // icon itself is not drawn where no icon theme is installed, e.g. CI).
+            verify(explicitButton.contentItem.implicitWidth >= applyMetrics.advanceWidth,
+                   explicitButton.contentItem.implicitWidth + " < " + applyMetrics.advanceWidth);
+            // Whole pixels: a layout never gives the button less than its text needs.
+            compare(explicitButton.implicitWidth, Math.ceil(explicitButton.implicitWidth));
         }
 
         function test_shortcuts() {
