@@ -38,16 +38,19 @@ KCM.SimpleKCM {
     ]
 
     // The stored value is "accent", "off" or "r,g,b" (docs/RO-SETTINGS-PAGE.md).
-    function encode(color) {
+    // The presets are "#rrggbb" strings; Qt.color() makes them colours (a string has
+    // no .r and gave "NaN,NaN,NaN").
+    function encode(value) {
+        const color = typeof value === "string" ? Qt.color(value) : value;
         return Math.round(color.r * 255) + "," + Math.round(color.g * 255) + "," + Math.round(color.b * 255);
     }
 
     function decode(value) {
-        const parts = String(value).split(",");
-        if (parts.length !== 3) {
+        const parts = String(value).split(",").map(Number);
+        if (parts.length !== 3 || parts.some(part => !Number.isInteger(part) || part < 0 || part > 255)) {
             return null;
         }
-        return Qt.rgba(Number(parts[0]) / 255, Number(parts[1]) / 255, Number(parts[2]) / 255, 1);
+        return Qt.rgba(parts[0] / 255, parts[1] / 255, parts[2] / 255, 1);
     }
 
     function harmonious(color) {
