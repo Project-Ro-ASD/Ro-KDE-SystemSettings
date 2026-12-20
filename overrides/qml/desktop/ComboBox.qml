@@ -12,6 +12,18 @@ import org.kde.desktop as Desktop
 T.ComboBox {
     id: controlRoot
 
+    // Ro: colours animate only once the theme has its real palette and the user has
+    // touched the control. A new page gets its Kirigami colours a few frames after it
+    // is created (all #000000 until then); animating that change painted black pills
+    // while the page opened (GitHub #48).
+    property bool __touched: false
+    onHoveredChanged: __touched = true
+    onDownChanged: __touched = true
+    onVisualFocusChanged: __touched = true
+    onEnabledChanged: __touched = true
+    readonly property bool __animateColors: __touched
+        && !Qt.colorEqual(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor)
+
     Kirigami.Theme.colorSet: editable ? Kirigami.Theme.View : Kirigami.Theme.Button
     Kirigami.Theme.inherit: false
 
@@ -112,8 +124,8 @@ T.ComboBox {
         }
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus || controlRoot.popup.visible) ? 2 : 1
 
-        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
-        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on color { enabled: controlRoot.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { enabled: controlRoot.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 
     popup: Desktop.Menu {

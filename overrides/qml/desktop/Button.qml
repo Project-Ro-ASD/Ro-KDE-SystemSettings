@@ -10,6 +10,18 @@ import org.kde.kirigami as Kirigami
 T.Button {
     id: controlRoot
 
+    // Ro: colours animate only once the theme has its real palette and the user has
+    // touched the control. A new page gets its Kirigami colours a few frames after it
+    // is created (all #000000 until then); animating that change painted black pills
+    // while the page opened (GitHub #48).
+    property bool __touched: false
+    onHoveredChanged: __touched = true
+    onDownChanged: __touched = true
+    onVisualFocusChanged: __touched = true
+    onEnabledChanged: __touched = true
+    readonly property bool __animateColors: __touched
+        && !Qt.colorEqual(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor)
+
     Kirigami.Theme.colorSet: Kirigami.Theme.Button
     Kirigami.Theme.inherit: false
 
@@ -59,7 +71,9 @@ T.Button {
     // Ro: the natural content width comes from an identical label that is never
     // resized. The visible IconLabel's implicit width follows its elided text,
     // which made DialogButtonBox (it narrows its buttons) loop on "width".
-    readonly property real naturalContentWidth: contentMeasure.implicitWidth
+    // The hidden label sizes a theme icon a little smaller (22.4 instead of 24 px
+    // at 1.4x), which elided "Önizle" to "Öni…"; take the larger of the two.
+    readonly property real naturalContentWidth: Math.max(contentMeasure.implicitWidth, contentItem ? contentItem.implicitWidth : 0)
 
     QQC2Impl.IconLabel {
         id: contentMeasure
@@ -123,7 +137,7 @@ T.Button {
         border.color: controlRoot.__borderColor
         border.width: (controlRoot.visualFocus || controlRoot.activeFocus) ? 2 : 1
 
-        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
-        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on color { enabled: controlRoot.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { enabled: controlRoot.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 }

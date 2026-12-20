@@ -20,6 +20,7 @@ Item {
         RoButton { id: explicitButton; text: "&Apply"; icon.name: "dialog-ok"; property int hits: 0; onClicked: hits++ }
         RoButton { id: ampersandButton; text: "Read && Write"; property int hits: 0; onClicked: hits++ }
         RoButton { id: plainButton; text: "Search"; property int hits: 0; onClicked: hits++ }
+        RoButton { id: untouchedButton; text: "Untouched" }
         RoButton { id: defaultButton; text: "Default"; highlighted: true }
         RoButton { id: disabledButton; text: "Disabled"; enabled: false }
         RoToolButton { id: toolButton; text: "&Tools"; property int hits: 0; onClicked: hits++ }
@@ -45,6 +46,16 @@ Item {
             const key = letter(button.Kirigami.MnemonicData.sequence);
             verify(key.length === 1, "no mnemonic for " + button.text + ": " + button.Kirigami.MnemonicData.sequence);
             keyClick(key.charCodeAt(0), Qt.AltModifier);
+        }
+
+        function test_colorAnimationsWaitForTouch() {
+            // GitHub #48: a fresh control must not animate its first palette change.
+            verify(!untouchedButton.__animateColors);
+            // Pressing touches the control (hover depends on the platform's hover setting).
+            mousePress(untouchedButton);
+            tryVerify(() => untouchedButton.down);
+            mouseRelease(untouchedButton);
+            verify(untouchedButton.__animateColors);
         }
 
         function test_labelText() {
