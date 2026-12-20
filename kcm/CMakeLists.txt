@@ -48,7 +48,7 @@ function(ro_add_kcm name)
     target_link_libraries(${name} PRIVATE ro_settings_backend)
 endfunction()
 
-set(RO_KCMS kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen)
+set(RO_KCMS kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen kcm_ro_bootscreen)
 add_subdirectory(secondarycolor)
 add_subdirectory(launcher)
 add_subdirectory(controlcenter)
@@ -56,6 +56,7 @@ add_subdirectory(clock)
 add_subdirectory(weather)
 add_subdirectory(lockscreen)
 add_subdirectory(loginscreen)
+add_subdirectory(bootscreen)
 
 # KCMUtils reads a KCM's QML strings from the catalog named after its plugin
 # id, so the one shared catalog (po/<lang>/kcm_ro_settings.po) is installed

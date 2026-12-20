@@ -64,7 +64,7 @@ replaced files.
 %cmake_install
 
 %check
-for kcm in kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen; do
+for kcm in kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen kcm_ro_bootscreen; do
     desktop-file-validate %{buildroot}%{_datadir}/applications/$kcm.desktop
 done
 for catalog in kcm/po/*/*.po; do
@@ -81,6 +81,7 @@ done
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_weather.so
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_lockscreen.so
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_loginscreen.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_bootscreen.so
 %{_datadir}/applications/kcm_ro_secondarycolor.desktop
 %{_datadir}/applications/kcm_ro_launcher.desktop
 %{_datadir}/applications/kcm_ro_controlcenter.desktop
@@ -88,6 +89,7 @@ done
 %{_datadir}/applications/kcm_ro_weather.desktop
 %{_datadir}/applications/kcm_ro_lockscreen.desktop
 %{_datadir}/applications/kcm_ro_loginscreen.desktop
+%{_datadir}/applications/kcm_ro_bootscreen.desktop
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_secondarycolor.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_launcher.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_controlcenter.mo
@@ -95,6 +97,7 @@ done
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_weather.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_lockscreen.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_loginscreen.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_bootscreen.mo
 %{_datadir}/ro-kde-systemsettings/
 %{_datadir}/icons/hicolor/scalable/apps/ro-settings-*.svg
 # Login screen accent sync (KAuth helper, polkit actions, KDED module)
@@ -103,6 +106,11 @@ done
 %{_datadir}/dbus-1/system.d/org.projectro.loginscreen.conf
 %{_datadir}/dbus-1/system-services/org.projectro.loginscreen.service
 %{_datadir}/polkit-1/actions/org.projectro.loginscreen.policy
+# Boot screen background (KAuth helper and its polkit action)
+%{_libexecdir}/kf6/kauth/ro_bootscreen_helper
+%{_datadir}/dbus-1/system.d/org.projectro.bootscreen.conf
+%{_datadir}/dbus-1/system-services/org.projectro.bootscreen.service
+%{_datadir}/polkit-1/actions/org.projectro.bootscreen.policy
 %dir %{_datadir}/plasma/systemsettings
 %dir %{_datadir}/plasma/systemsettings/externalmodules
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop

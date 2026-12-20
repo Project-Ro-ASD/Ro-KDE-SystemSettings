@@ -1,0 +1,13 @@
+[Domain]
+Name=Ro Boot Screen
+Name[tr]=Ro Önyükleme Ekranı
+Icon=grub-customizer
+URL=https://github.com/Project-Ro-ASD/Ro-KDE-SystemSettings
+
+[org.projectro.bootscreen.apply]
+Name=Change the boot screen background
+Name[tr]=Önyükleme ekranı arka planını değiştir
+Description=Administrator privileges are required to change the background of the boot screen
+Description[tr]=Önyükleme ekranının arka planını değiştirmek için yönetici yetkisi gerekir
+Policy=auth_admin
+Persistence=session

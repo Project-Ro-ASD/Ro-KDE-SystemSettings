@@ -30,4 +30,4 @@ verify_fedora() {
 }
 
 # The Ro settings pages (kcm/*/): ordinary KCMs in their System Settings categories.
-RO_KCMS=(kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen)
+RO_KCMS=(kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen kcm_ro_bootscreen)
