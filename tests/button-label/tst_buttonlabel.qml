@@ -51,10 +51,11 @@ Item {
         function test_colorAnimationsWaitForTouch() {
             // GitHub #48: a fresh control must not animate its first palette change.
             verify(!untouchedButton.__animateColors);
-            mouseMove(untouchedButton, untouchedButton.width / 2, untouchedButton.height / 2);
-            tryVerify(() => untouchedButton.hovered);
+            // Pressing touches the control (hover depends on the platform's hover setting).
+            mousePress(untouchedButton);
+            tryVerify(() => untouchedButton.down);
+            mouseRelease(untouchedButton);
             verify(untouchedButton.__animateColors);
-            mouseMove(scene, scene.width - 1, scene.height - 1);
         }
 
         function test_labelText() {
