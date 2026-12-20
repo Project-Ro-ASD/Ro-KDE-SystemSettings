@@ -5,6 +5,7 @@ On the host, without installing anything:
 ```sh
 python3 scripts/validate.py
 python3 tests/test-contract.py   # workflows, versions, architecture guard, patch size
+python3 tests/check-kcm-i18n.py  # every string of the Ro pages has Turkish
 bash tests/check-workflows.sh    # downloads pinned actionlint
 ```
 

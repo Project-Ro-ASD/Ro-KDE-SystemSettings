@@ -29,6 +29,7 @@ jobs:
           sudo apt-get install -y python3-yaml
           python3 scripts/validate.py
           /usr/bin/python3 tests/test-contract.py
+          /usr/bin/python3 tests/check-kcm-i18n.py
           bash tests/check-workflows.sh
 
   rpm-build-and-test:
