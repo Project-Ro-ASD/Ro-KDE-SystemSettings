@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.3.2
+Version:        0.3.3
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -93,6 +93,11 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Sun Dec 20 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.3-1.roasd1
+- Control Center page: new option for what clicking the keyboard layout in the
+  panel does (switch to the next layout or open the layout list), stored as
+  rorc [ControlCenter] keyboardClick (GitHub #51).
+
 * Sat Dec 19 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.2-1.roasd1
 - Buttons: mnemonic letters are underlined again, "&&" shows a single "&", and
   Alt+letter works on labels containing "&&"; button colours are resolved in
