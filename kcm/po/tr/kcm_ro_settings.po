@@ -87,6 +87,10 @@ msgid "Classic"
 msgstr "Klasik"
 
 msgctxt "@option:inlistbox launcher layout"
+msgid "KDE Kickoff"
+msgstr "KDE Kickoff"
+
+msgctxt "@option:inlistbox launcher layout"
 msgid "Category rail"
 msgstr "Kategori rayı"
 

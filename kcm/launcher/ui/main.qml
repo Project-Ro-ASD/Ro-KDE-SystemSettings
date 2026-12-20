@@ -16,7 +16,7 @@ import org.kde.kcmutils as KCM
 KCM.SimpleKCM {
     id: root
 
-    readonly property bool isClassicLayout: kcm.rorcSettings.launcherLayout === "classic"
+    readonly property bool isClassicLayout: (kcm.rorcSettings.launcherLayout === "classic" || kcm.rorcSettings.launcherLayout === "kickoff")
 
     Kirigami.FormLayout {
         SettingComboBox {
@@ -25,6 +25,7 @@ KCM.SimpleKCM {
             model: [
                 { value: "ro", text: i18nc("@option:inlistbox launcher layout", "Ro (default)") },
                 { value: "classic", text: i18nc("@option:inlistbox launcher layout", "Classic") },
+                { value: "kickoff", text: i18nc("@option:inlistbox launcher layout", "KDE Kickoff") },
                 { value: "rail", text: i18nc("@option:inlistbox launcher layout", "Category rail") },
                 { value: "cards", text: i18nc("@option:inlistbox launcher layout", "Cards") },
                 { value: "compact", text: i18nc("@option:inlistbox launcher layout", "Compact") },
