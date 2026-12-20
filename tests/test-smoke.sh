@@ -11,7 +11,10 @@ echo "==> Running smoke tests for ro-kde-systemsettings..."
 [[ "$(rpm -qp --qf '%{VERSION}' "$RPM_FILE")" == "$VERSION" ]]
 [[ "$(rpm -qp --qf '%{RELEASE}' "$RPM_FILE")" == 1.roasd1.fc44 ]]
 [[ "$(rpm -qp --qf '%{LICENSE}' "$RPM_FILE")" == "$(sed -n 's/^License: *//p' "$REPO_DIR/packaging/fedora/ro-kde-systemsettings.spec")" ]]
-rpm -qp --requires "$RPM_FILE" | grep -qE '^ro-systemsettings-skin-hook >= 1$'
+HOOK_VERSION="$(sed -n 's/.*HookVersion = \([0-9]*\);.*/\1/p' "$REPO_DIR/hook/roskin.h")"
+rpm -qp --requires "$RPM_FILE" | grep -qE "^ro-systemsettings-skin-hook >= ${HOOK_VERSION}\$"
+# Ro icons for the sidebar
+[[ "$(rpm -qlp "$RPM_FILE" | grep -c '^/usr/share/icons/hicolor/scalable/apps/ro-settings-.*\.svg$')" -ge 14 ]]
 
 # 2. Ro page: public KCM extension points
 PAYLOAD="$(rpm -qlp "$RPM_FILE")"

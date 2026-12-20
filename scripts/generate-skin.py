@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 QML = ROOT / "overrides" / "qml"
-HOOK_VERSION = 1
+HOOK_VERSION = 2
 
 
 def qrc_entries():

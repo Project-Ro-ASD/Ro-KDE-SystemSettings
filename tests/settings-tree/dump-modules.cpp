@@ -27,6 +27,7 @@ int main(int argc, char **argv)
             modules.append(QJsonObject{
                 {QStringLiteral("id"), data.pluginId()},
                 {QStringLiteral("name"), data.name()},
+                {QStringLiteral("icon"), data.iconName()},
                 {QStringLiteral("hidden"), data.isHidden()},
                 {QStringLiteral("relevance"), data.value(QStringLiteral("X-KDE-System-Settings-Uses-ModuleData"), false)},
                 {QStringLiteral("weight"), data.value(QStringLiteral("X-KDE-Weight"), 100)},

@@ -2,7 +2,7 @@
     "KPlugin": {
         "Description": "Layout and tiles of the Ro control center",
         "Description[tr]": "Ro kontrol merkezinin düzeni ve kutucukları",
-        "Icon": "view-grid",
+        "Icon": "ro-settings-control-center",
         "License": "GPL-3.0-or-later",
         "Name": "Control Center",
         "Name[tr]": "Kontrol Merkezi"

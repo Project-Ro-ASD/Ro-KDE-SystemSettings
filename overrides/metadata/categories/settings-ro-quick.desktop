@@ -6,6 +6,6 @@ X-KDE-System-Settings-Category=quick-settings
 X-KDE-System-Settings-Parent-Category=rootcategory
 X-KDE-System-Settings-Category-Module=kcm_landingpage
 X-KDE-Weight=5
-Icon=favorite
+Icon=preferences-desktop-tweaks
 Name=Quick Settings
 Name[tr]=Tez Ayarlar

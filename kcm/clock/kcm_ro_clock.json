@@ -2,7 +2,7 @@
     "KPlugin": {
         "Description": "Time format, date and world clocks of the panel clock",
         "Description[tr]": "Panel saatinin zaman biçimi, tarihi ve dünya saatleri",
-        "Icon": "clock",
+        "Icon": "ro-settings-panel-clock",
         "License": "GPL-3.0-or-later",
         "Name": "Panel Clock",
         "Name[tr]": "Panel Saati"

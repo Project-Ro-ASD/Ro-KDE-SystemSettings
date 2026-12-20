@@ -50,8 +50,11 @@ def load():
         for module in modules:
             place = places.get(module["id"])
             if place:
-                module["parent"], module["parent2"] = place["parent"], ""
+                if "parent" in place:
+                    module["parent"], module["parent2"] = place["parent"], ""
                 module["weight"] = place.get("weight", module["weight"])
+                if "icon" in place:
+                    module["icon"] = place["icon"]
     categories, seen = [], set()
     for directory in CATEGORY_DIRS:
         for path in sorted(glob.glob(directory + "/*.desktop")):

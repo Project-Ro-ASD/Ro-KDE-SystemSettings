@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" version="1.1">
+<g style="opacity:0.2" transform="translate(0,1)"><circle cx="14" cy="15" r="11"/></g>
+
+ <circle cx="14" cy="15" r="11" fill="#29b6f6"/>
+ <path fill="#66bb6a" d="M 8,8.5 C 10,8 12,9.5 11.5,11.5 11,13.5 8.5,13 7.5,15 6.8,16.5 5,16.8 3.4,16.2 A 11,11 0 0 1 8,8.5 Z M 15,18 C 17,17 19.5,18 19.5,20.5 19.5,22.5 17,24 15.5,25.9 A 11,11 0 0 1 14.6,26 C 13.8,23.5 13,19 15,18 Z"/>
+ <path fill="none" stroke="#fff" stroke-width="1" opacity="0.5" d="M 3,15 H 25 M 14,4 C 9,8 9,22 14,26 M 14,4 C 19,8 19,22 14,26"/>
+<g style="opacity:0.2" transform="translate(0,1)"><circle cx="24" cy="23" r="6"/></g>
+
+ <circle cx="24" cy="23" r="6" fill="#ff9800"/>
+ <path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M 20.8,21.5 H 27 L 25,19.5 M 27.2,24.5 H 21 L 23,26.5"/>
+</svg>

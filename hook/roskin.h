@@ -27,7 +27,8 @@ namespace RoSkin
 {
 // Bumped when the manifest contract changes; the RPM provides
 // ro-systemsettings-skin-hook(N) so the skin package can require it.
-inline constexpr int HookVersion = 1;
+// 2: placement entries may set "icon" and may leave "parent" out.
+inline constexpr int HookVersion = 2;
 
 // Default manifest location; RO_SYSTEMSETTINGS_SKIN_MANIFEST overrides it
 // (used by tests). RO_SYSTEMSETTINGS_SKIN=0 disables the skin entirely.
@@ -45,8 +46,8 @@ void install(QQmlEngine *engine);
 // Extra category directories, searched before the stock ones.
 QStringList categoryDirs();
 
-// Ro placement of modules: returns the list with the parent category (and
-// weight) of the modules named in the manifest's "placement" part replaced.
+// Ro placement of modules: returns the list with the parent category, weight
+// and icon of the modules named in the manifest's "placement" part replaced.
 // Unchanged when the skin or that part is inactive.
 QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules);
 }
