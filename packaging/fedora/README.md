@@ -7,7 +7,7 @@ Two Ro-Repo V2 components come from this repository:
 | `ro-kde-systemsettings` | `ro-kde-systemsettings.spec` | `vVERSION` | `release.yml` |
 | `ro-plasma-systemsettings` | `plasma-systemsettings/` (Fedora spec + Ro hook) | `plasma-systemsettings-v<Version>-<Release>` | `release-plasma-systemsettings.yml` |
 
-`ro-kde-systemsettings` requires `ro-systemsettings-skin-hook >= 1`, which only
+`ro-kde-systemsettings` requires `ro-systemsettings-skin-hook >= 2`, which only
 the rebuild provides; release the rebuild first. Its payload: the Ro page KCM
 and category, `/usr/share/ro-kde-systemsettings/skin/` (Ro screens, manifest,
 merged Turkish catalogs, categories, style sheet) and licenses. It replaces no

@@ -3,7 +3,7 @@ Type=Service
 X-KDE-System-Settings-Category=session
 X-KDE-System-Settings-Parent-Category=system-administration
 X-KDE-Weight=70
-Icon=preferences-system-login
+Icon=system-save-session
 
 Name=Session
 Name[ar]=الجلسة

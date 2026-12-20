@@ -3,7 +3,7 @@ Type=Service
 X-KDE-System-Settings-Category=appearance
 X-KDE-System-Settings-Parent-Category=rootcategory
 X-KDE-Weight=30
-Icon=preferences-desktop-theme-global
+Icon=ro-settings-appearance
 
 Name=Appearance & Style
 Name[ar]=المظهر والأنماط

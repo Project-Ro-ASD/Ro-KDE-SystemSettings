@@ -2,7 +2,7 @@
     "KPlugin": {
         "Description": "Ro application launcher in the panel",
         "Description[tr]": "Paneldeki Ro uygulama başlatıcısı",
-        "Icon": "start-here-kde",
+        "Icon": "ro-settings-launcher",
         "License": "GPL-3.0-or-later",
         "Name": "Application Launcher",
         "Name[tr]": "Uygulama Başlatıcı"

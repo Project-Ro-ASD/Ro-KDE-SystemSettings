@@ -520,10 +520,18 @@ QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules)
             continue;
         }
         QJsonObject raw = module.rawData();
-        raw.insert(QStringLiteral("X-KDE-System-Settings-Parent-Category"), place.value(QStringLiteral("parent")).toString());
-        raw.remove(QStringLiteral("X-KDE-System-Settings-Parent-Category-V2"));
+        if (place.contains(QStringLiteral("parent"))) {
+            raw.insert(QStringLiteral("X-KDE-System-Settings-Parent-Category"), place.value(QStringLiteral("parent")).toString());
+            raw.remove(QStringLiteral("X-KDE-System-Settings-Parent-Category-V2"));
+        }
         if (place.contains(QStringLiteral("weight"))) {
             raw.insert(QStringLiteral("X-KDE-Weight"), place.value(QStringLiteral("weight")).toInt());
+        }
+        // Hook 2: a Ro icon, so that no two neighbouring pages share one.
+        if (place.contains(QStringLiteral("icon"))) {
+            QJsonObject plugin = raw.value(QStringLiteral("KPlugin")).toObject();
+            plugin.insert(QStringLiteral("Icon"), place.value(QStringLiteral("icon")).toString());
+            raw.insert(QStringLiteral("KPlugin"), plugin);
         }
         // Keep the plugin file so the module still loads from the same place.
         module = KPluginMetaData(raw, module.fileName());

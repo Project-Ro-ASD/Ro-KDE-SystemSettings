@@ -40,7 +40,7 @@ BuildRequires:  qt6-qtdeclarative-devel
 
 Requires:       plasma-systemsettings
 # The Ro screens need Ro-ASD's System Settings build with the skin hook.
-Requires:       ro-systemsettings-skin-hook >= 1
+Requires:       ro-systemsettings-skin-hook >= 2
 Requires:       kf6-kirigami
 # QML modules imported by kcm/ui/main.qml (weather sources, world clock zones)
 Requires:       qt6qml(org.kde.plasma.plasma5support)
@@ -96,6 +96,7 @@ done
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_lockscreen.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_loginscreen.mo
 %{_datadir}/ro-kde-systemsettings/
+%{_datadir}/icons/hicolor/scalable/apps/ro-settings-*.svg
 # Login screen accent sync (KAuth helper, polkit actions, KDED module)
 %{_libdir}/qt6/plugins/kf6/kded/ro_login_accent.so
 %{_libexecdir}/kf6/kauth/ro_loginscreen_helper

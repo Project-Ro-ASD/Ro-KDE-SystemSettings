@@ -2,7 +2,7 @@
     "KPlugin": {
         "Description": "Status row, quick settings, notifications and glass card of the Ro lock screen",
         "Description[tr]": "Ro kilit ekranının durum satırı, hızlı ayarları, bildirimleri ve cam kartı",
-        "Icon": "preferences-desktop-user-password",
+        "Icon": "ro-settings-lock-appearance",
         "License": "GPL-3.0-or-later",
         "Name": "Lock Screen Appearance",
         "Name[tr]": "Kilit Ekranı Görünümü"

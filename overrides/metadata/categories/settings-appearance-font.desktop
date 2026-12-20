@@ -3,7 +3,7 @@ Type=Service
 X-KDE-System-Settings-Category=font
 X-KDE-System-Settings-Parent-Category=appearance
 X-KDE-Weight=30
-Icon=preferences-desktop-font
+Icon=accessories-text-editor
 
 Name=Text & Fonts
 Name[ar]=النص والخطوط

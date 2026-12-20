@@ -3,7 +3,7 @@ Type=Service
 X-KDE-System-Settings-Category=workspace
 X-KDE-System-Settings-Parent-Category=rootcategory
 X-KDE-Weight=50
-Icon=preferences-desktop
+Icon=preferences-desktop-plasma
 
 Name=Workspace
 Name[ar]=مساحة العمل

@@ -2,7 +2,7 @@
     "KPlugin": {
         "Description": "Accent colour, wallpaper tint and glass card of the Ro login screen",
         "Description[tr]": "Ro giriş ekranının vurgu rengi, duvar kâğıdı boyaması ve cam kartı",
-        "Icon": "preferences-system-login",
+        "Icon": "ro-settings-login-appearance",
         "License": "GPL-3.0-or-later",
         "Name": "Login Screen Appearance",
         "Name[tr]": "Giriş Ekranı Görünümü"

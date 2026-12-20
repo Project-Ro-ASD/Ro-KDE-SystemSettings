@@ -3,7 +3,7 @@ Type=Service
 X-KDE-System-Settings-Category=applications-permissions
 X-KDE-System-Settings-Parent-Category=security-privacy
 X-KDE-Weight=20
-Icon=preferences-security
+Icon=preferences-system-privacy
 
 Name=Application Permissions
 Name[ar]=صلاحيات التّطبيقات

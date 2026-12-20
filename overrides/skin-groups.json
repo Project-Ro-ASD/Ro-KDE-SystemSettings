@@ -56,11 +56,12 @@
     "file": "overrides/theme/tabs.qss"
   },
   "placement": {
-    "comment": "Ro sidebar order (2026-12-15): Tez Ayarlar, Bağlantılar, Donanım, Görünüş ve Stil, Uygulamalar ve Pencereler, Çalışma Alanı, Erişilebilirlik, Güvenlik ve Gizlilik, Dil ve Zaman, Sistem. Modules listed here get this parent category and weight instead of the ones in their KDE metadata.",
+    "comment": "Ro sidebar order (2026-12-15): Tez Ayarlar, Bağlantılar, Donanım, Görünüş ve Stil, Uygulamalar ve Pencereler, Çalışma Alanı, Erişilebilirlik, Güvenlik ve Gizlilik, Dil ve Zaman, Sistem. Modules listed here get this parent category and weight instead of the ones in their KDE metadata. \"icon\" (hook 2) gives a module a Ro icon so that no two pages in the sidebar share one.",
     "modules": {
       "kcm_landingpage": {
         "parent": "quick-settings",
-        "weight": 10
+        "weight": 10,
+        "icon": "preferences-desktop-tweaks"
       },
       "kcm_colors": {
         "parent": "appearance",
@@ -76,11 +77,13 @@
       },
       "kcm_krdpserver": {
         "parent": "network",
-        "weight": 40
+        "weight": 40,
+        "icon": "preferences-desktop-remote-desktop"
       },
       "kcm_proxy": {
         "parent": "network",
-        "weight": 50
+        "weight": 50,
+        "icon": "ro-settings-proxy"
       },
       "kcm_kaccounts": {
         "parent": "network",
@@ -88,7 +91,8 @@
       },
       "kcm_push_notifications": {
         "parent": "network",
-        "weight": 70
+        "weight": 70,
+        "icon": "preferences-system-notifications"
       },
       "kcm_pulseaudio": {
         "parent": "input-devices",
@@ -112,7 +116,8 @@
       },
       "kcm_colord": {
         "parent": "input-devices",
-        "weight": 110
+        "weight": 110,
+        "icon": "ro-settings-color-management"
       },
       "kcm_audiocd": {
         "parent": "input-devices",
@@ -121,6 +126,48 @@
       "kcm_access": {
         "parent": "accessibility",
         "weight": 10
+      },
+      "kcm_ro_pulse": {
+        "icon": "ro-settings-pulse"
+      },
+      "kcm_kwintouchscreen": {
+        "icon": "ro-settings-touch-gestures"
+      },
+      "kcm_fontinst": {
+        "icon": "ro-settings-font-manager"
+      },
+      "kcm_baloofile": {
+        "icon": "ro-settings-file-search"
+      },
+      "kcm_soundtheme": {
+        "icon": "ro-settings-system-sounds"
+      },
+      "kcm_kwinoptions": {
+        "icon": "preferences-system-windows-behavior"
+      },
+      "kcm_kwinrules": {
+        "icon": "preferences-desktop-filter"
+      },
+      "kcm_kwin_scripts": {
+        "icon": "preferences-plugin"
+      },
+      "kcm_app-permissions": {
+        "icon": "preferences-system-privacy"
+      },
+      "kcm_recentFiles": {
+        "icon": "preferences-system-privacy-housekeeping"
+      },
+      "kcm_solid_actions": {
+        "icon": "kcmdevices"
+      },
+      "kcm_autostart": {
+        "icon": "preferences-system-services"
+      },
+      "kcm_cddb": {
+        "icon": "preferences-desktop-multimedia"
+      },
+      "kcm_nighttime": {
+        "icon": "weather-clear-night"
       }
     }
   }

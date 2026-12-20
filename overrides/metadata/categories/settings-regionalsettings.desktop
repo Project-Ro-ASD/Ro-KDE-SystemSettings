@@ -3,7 +3,7 @@ Type=Service
 X-KDE-System-Settings-Category=regionalsettings
 X-KDE-System-Settings-Parent-Category=rootcategory
 X-KDE-Weight=80
-Icon=preferences-desktop-locale
+Icon=preferences-calendar-and-tasks
 
 Name=Language & Time
 Name[ar]=اللغة والوقت

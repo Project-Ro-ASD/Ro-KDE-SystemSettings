@@ -32,6 +32,9 @@ add_custom_command(
 )
 add_custom_target(ro_skin ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/skin/manifest.json)
 # Phone Connection entry under Connections (System Settings external module).
+# Ro icons for System Settings pages (Papirus style, hicolor so every icon theme finds them)
+file(GLOB RO_SETTINGS_ICONS ${CMAKE_CURRENT_SOURCE_DIR}/icons/hicolor/scalable/apps/ro-settings-*.svg)
+install(FILES ${RO_SETTINGS_ICONS} DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES overrides/externalmodules/ro-kdeconnect.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/systemsettings/externalmodules
 )
