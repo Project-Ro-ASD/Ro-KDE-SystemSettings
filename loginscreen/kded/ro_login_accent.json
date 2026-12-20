@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Description": "Copies the accent colour to the login screen",
+        "Description[tr]": "Vurgu rengini giriş ekranına kopyalar",
+        "Name": "Ro Login Screen Accent",
+        "Name[tr]": "Ro Giriş Ekranı Vurgusu"
+    },
+    "X-KDE-Kded-autoload": true,
+    "X-KDE-Kded-load-on-demand": false,
+    "X-KDE-Kded-phase": 1
+}

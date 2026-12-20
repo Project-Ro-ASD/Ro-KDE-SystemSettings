@@ -9,7 +9,10 @@
 #include <KQuickManagedConfigModule>
 
 #include "rorcsettings.h"
+#include "rolock.h"
 #include "rosecondary.h"
+
+#include <QUrl>
 
 class RoSettingsData;
 
@@ -19,6 +22,10 @@ class RoSettings : public KQuickManagedConfigModule
 
     Q_PROPERTY(RorcSettings *rorcSettings READ rorcSettings CONSTANT)
     Q_PROPERTY(RoSecondarySettings *roSecondarySettings READ roSecondarySettings CONSTANT)
+    Q_PROPERTY(RoLockSettings *roLockSettings READ roLockSettings CONSTANT)
+    // Lock screen preview (Ro-KDE-Plasma-Login ui/preview); empty when not installed.
+    Q_PROPERTY(QUrl lockPreviewSource READ lockPreviewSource CONSTANT)
+    Q_PROPERTY(QUrl lockWallpaper READ lockWallpaper CONSTANT)
 
 public:
     RoSettings(QObject *parent, const KPluginMetaData &data);
@@ -26,6 +33,9 @@ public:
 
     RorcSettings *rorcSettings() const;
     RoSecondarySettings *roSecondarySettings() const;
+    RoLockSettings *roLockSettings() const;
+    QUrl lockPreviewSource() const;
+    QUrl lockWallpaper() const;
 
     Q_INVOKABLE void resetTileOrder();
 

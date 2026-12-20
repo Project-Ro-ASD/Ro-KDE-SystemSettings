@@ -28,9 +28,11 @@ BuildRequires:  plasma-pa
 BuildRequires:  plasma-systemsettings
 BuildRequires:  plasma-workspace
 BuildRequires:  powerdevil
+BuildRequires:  kf6-kauth-devel
 BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kf6-kconfig-devel
 BuildRequires:  kf6-kcoreaddons-devel
+BuildRequires:  kf6-kdbusaddons-devel
 BuildRequires:  kf6-ki18n-devel
 BuildRequires:  kf6-rpm-macros
 BuildRequires:  qt6-qtbase-devel
@@ -62,7 +64,7 @@ replaced files.
 %cmake_install
 
 %check
-for kcm in kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather; do
+for kcm in kcm_ro_secondarycolor kcm_ro_launcher kcm_ro_controlcenter kcm_ro_clock kcm_ro_weather kcm_ro_lockscreen kcm_ro_loginscreen; do
     desktop-file-validate %{buildroot}%{_datadir}/applications/$kcm.desktop
 done
 for catalog in kcm/po/*/*.po; do
@@ -77,17 +79,29 @@ done
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_controlcenter.so
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_clock.so
 %{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_weather.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_lockscreen.so
+%{_libdir}/qt6/plugins/plasma/kcms/systemsettings/kcm_ro_loginscreen.so
 %{_datadir}/applications/kcm_ro_secondarycolor.desktop
 %{_datadir}/applications/kcm_ro_launcher.desktop
 %{_datadir}/applications/kcm_ro_controlcenter.desktop
 %{_datadir}/applications/kcm_ro_clock.desktop
 %{_datadir}/applications/kcm_ro_weather.desktop
+%{_datadir}/applications/kcm_ro_lockscreen.desktop
+%{_datadir}/applications/kcm_ro_loginscreen.desktop
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_secondarycolor.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_launcher.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_controlcenter.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_clock.mo
 %lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_weather.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_lockscreen.mo
+%lang(tr) %{_datadir}/locale/tr/LC_MESSAGES/kcm_ro_loginscreen.mo
 %{_datadir}/ro-kde-systemsettings/
+# Login screen accent sync (KAuth helper, polkit actions, KDED module)
+%{_libdir}/qt6/plugins/kf6/kded/ro_login_accent.so
+%{_libexecdir}/kf6/kauth/ro_loginscreen_helper
+%{_datadir}/dbus-1/system.d/org.projectro.loginscreen.conf
+%{_datadir}/dbus-1/system-services/org.projectro.loginscreen.service
+%{_datadir}/polkit-1/actions/org.projectro.loginscreen.policy
 %dir %{_datadir}/plasma/systemsettings
 %dir %{_datadir}/plasma/systemsettings/externalmodules
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop

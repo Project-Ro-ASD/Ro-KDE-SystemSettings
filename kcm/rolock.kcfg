@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Ro lock screen options (Ro-KDE-Plasma-Login, ui/common/RoOptions.qml).
+    The lock screen reads ~/.config/ro-plasma-loginrc, then /etc/xdg/ro-plasma-loginrc.
+    KConfig writes the root group as [General]; RoOptions reads it with
+    Settings { category: "" } (QSettings treats [General] as the root group).
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name="ro-plasma-loginrc"/>
+
+  <group name="General">
+    <entry name="card" key="Card" type="Bool">
+      <label>Glass card behind the avatar and the password field</label>
+      <default>false</default>
+    </entry>
+    <entry name="statusPosition" key="StatusPosition" type="String">
+      <label>Status row position: bottom-right, top-right, top-left, bottom-left or clock</label>
+      <default>bottom-right</default>
+    </entry>
+    <entry name="batteryStyle" key="BatteryStyle" type="String">
+      <label>Battery icon: vertical or horizontal</label>
+      <default>vertical</default>
+    </entry>
+    <entry name="showQuickSettings" key="ShowQuickSettings" type="Bool">
+      <label>Quick settings panel</label>
+      <default>true</default>
+    </entry>
+    <entry name="quickSettingsSliders" key="QuickSettingsSliders" type="String">
+      <label>Quick settings sliders: bottom or top</label>
+      <default>bottom</default>
+    </entry>
+    <entry name="quickSettingsOpacity" key="QuickSettingsOpacity" type="String">
+      <label>Quick settings glass opacity: 20..100, or "menu" to follow the Ro menu opacity</label>
+      <default>30</default>
+    </entry>
+    <entry name="showNotifications" key="ShowNotifications" type="Bool">
+      <label>Notifications on the lock screen</label>
+      <default>true</default>
+    </entry>
+    <entry name="notificationPosition" key="NotificationPosition" type="String">
+      <label>Notification side: left or right</label>
+      <default>right</default>
+    </entry>
+    <entry name="notificationContent" key="NotificationContent" type="String">
+      <label>Notification content: hidden, summary or full</label>
+      <default>hidden</default>
+    </entry>
+  </group>
+</kcfg>

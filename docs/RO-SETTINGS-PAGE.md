@@ -11,13 +11,53 @@ setting belongs:
 | `kcm_ro_controlcenter` | Control Center (Kontrol Merkezi) | Workspace |
 | `kcm_ro_clock` | Panel Clock (Panel Saati), world clocks | Language & Time |
 | `kcm_ro_weather` | Weather (Hava Durumu) | Language & Time |
+| `kcm_ro_lockscreen` | Lock Screen Appearance (Kilit Ekranı Görünümü) | Security & Privacy, after Screen Locking |
+| `kcm_ro_loginscreen` | Login Screen Appearance (Giriş Ekranı Görünümü) | Security & Privacy, after Login Screen |
 
-All five share one backend (`rosets.cpp`, linked as a static library into each
+All pages but the login screen share one backend (`rosets.cpp`, linked as a static library into each
 plugin; `plugin.cpp.in` makes the plugin factory) and one translation catalog
 (`kcm_ro_settings`). Up to 0.2.x this was a single `kcm_ro_settings` page in a
 separate Ro category.
 
-The pages edit two things:
+## Lock and login screen
+
+`kcm_ro_lockscreen` edits the Ro lock screen options of Ro-KDE-Plasma-Login in
+`~/.config/ro-plasma-loginrc` (`[General]`; KConfig writes the root group as
+`[General]` and the lock screen reads it with `Settings { category: "" }`):
+`Card`, `StatusPosition`, `BatteryStyle`, `ShowQuickSettings`,
+`QuickSettingsSliders`, `QuickSettingsOpacity` (20–100 or `menu`),
+`ShowNotifications`, `NotificationPosition`, `NotificationContent`.
+
+`kcm_ro_loginscreen` is system-wide and has its own module class. Apply runs the
+`org.projectro.loginscreen.save` KAuth action (administrator), which writes:
+
+- `/etc/xdg/ro-login-screenrc` `[Greeter]` `FollowAccent`, `TintWallpaper`, `Card`
+  (the record the page and the KDED module read);
+- `Card` into the greeter's own `~plasmalogin/.config/ro-plasma-loginrc`, so the
+  lock screen keeps the user's choice;
+- `/etc/plasmalogin.conf.d/80-ro-accent-tint.conf`
+  (`[Greeter][Wallpaper][org.kde.image][General]` `FollowAccent=true`,
+  `TintSource=system`) when the wallpaper is tinted, removed otherwise. A value
+  saved explicitly on the stock Login Screen page in `/etc/plasmalogin.conf`
+  takes precedence over the drop-in;
+- the accent colours into the greeter's `kdeglobals`, or the greeter scheme's
+  own values when following is off.
+
+The accent colours are only the accent-derived keys of the colour groups
+(`loginscreen/roaccentkeys.cpp`). The `ro_login_accent` KDED module watches the
+user's `kdeglobals` and runs `org.projectro.loginscreen.syncaccent` (allowed for
+the active session without a password) when they change, so the last user to
+change the accent wins. The helper accepts only those keys with `r,g,b` values,
+does nothing while following is off, and writes files in the plasmalogin home
+with that user's filesystem identity.
+
+Both pages show an optional preview of the unsaved values when Ro-KDE-Plasma-Login
+provides `/usr/share/ro-plasma-login/preview/` (`LockScreenPreview.qml`,
+`GreeterPreview.qml`).
+
+## Panel and colour pages
+
+The other pages edit two things:
 
 - the Ro secondary color in `kdeglobals` (`[Ro] SecondaryColor`), and
 - the settings shared by the Ro Plasma widgets in `~/.config/rorc` (KConfig).

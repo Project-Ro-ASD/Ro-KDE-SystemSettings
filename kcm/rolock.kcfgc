@@ -1,0 +1,7 @@
+File=rolock.kcfg
+ClassName=RoLockSettings
+Mutators=true
+DefaultValueGetters=true
+GenerateProperties=true
+ParentInConstructor=true
+Notifiers=true

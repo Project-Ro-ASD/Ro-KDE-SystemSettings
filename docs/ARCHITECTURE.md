@@ -14,7 +14,8 @@ without forking System Settings and without interposing on it.
 | Ro skin hook | `hook/roskin.{h,cpp}`, `patches/systemsettings/0001-ro-skin-hook.patch` | Compiled into Ro-ASD's rebuild of Fedora's `plasma-systemsettings`. The upstream patch only calls the hook (≈13 lines in `main.cpp`, `SidebarMode.cpp`, `SettingsBase.cpp`, `app/CMakeLists.txt`). Provides `ro-systemsettings-skin-hook = N`. |
 | Ro screens | `overrides/` | The Ro team's QML for the shell, 15 KCMs, Kirigami forms and controls, plus categories, Turkish catalogs and a Qt Widgets style sheet. `overrides/qml/overrides.qrc` maps every Ro file to the upstream resource path it replaces. |
 | Skin manifest | `scripts/generate-skin.py`, `overrides/skin-groups.json` | Built into `/usr/share/ro-kde-systemsettings/skin/manifest.json`: groups of overrides with the upstream versions they were validated against. |
-| Ro settings pages | `kcm/` | Five ordinary KCMs (`kcm_ro_secondarycolor`, `kcm_ro_launcher`, `kcm_ro_controlcenter`, `kcm_ro_clock`, `kcm_ro_weather`) placed in the KDE categories they belong to; one shared backend. |
+| Ro settings pages | `kcm/` | Seven ordinary KCMs (`kcm_ro_secondarycolor`, `kcm_ro_launcher`, `kcm_ro_controlcenter`, `kcm_ro_clock`, `kcm_ro_weather`, `kcm_ro_lockscreen`, `kcm_ro_loginscreen`) placed in the KDE categories they belong to; one shared backend, the login screen page has its own class. |
+| Login screen accent sync | `loginscreen/` | KAuth helper `org.projectro.loginscreen` (save: admin; syncaccent: active session) and the `ro_login_accent` KDED module; see `docs/RO-SETTINGS-PAGE.md`. |
 | Packaging | `packaging/fedora/` | `plasma-systemsettings` (Fedora name, `.roasdN` release) and `ro-kde-systemsettings`. |
 
 ## How the screens are loaded
