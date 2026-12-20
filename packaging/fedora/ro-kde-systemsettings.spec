@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.3.4
+Version:        0.4.0
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -116,6 +116,20 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Sun Dec 20 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.0-1.roasd1
+- Boot Screen page (Colors & Themes): background of the Ro GRUB theme, the Ro
+  picture, tinted with the accent colour or the user's own picture, with a preview;
+  a narrow KAuth helper writes only the GRUB background (GitHub #54).
+- Every sidebar page has its own icon: 14 Ro icons, distinct icons for stock pages
+  and categories; requires plasma-systemsettings with Ro skin hook 2 (GitHub #56).
+- Login and boot screen pages: closing the password dialog shows a notice instead
+  of an error; no password prompt while the Ro GRUB theme is off.
+- Buttons: text no longer elided at fractional widths, icons no longer cover the
+  first letter, symbolic icons follow the text colour (GitHub #60).
+- Secondary Color: presets no longer save "NaN,NaN,NaN" (GitHub #60).
+- Control Center: keyboard layout click option in Turkish; CI checks that every
+  string of the Ro pages has a Turkish translation (GitHub #60).
+
 * Sun Dec 20 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.3.4-1.roasd1
 - Application Launcher page: layout choice (Ro, Classic, KDE Kickoff, category rail,
   cards, compact, category chips), stored as rorc [Launcher] layout (GitHub #58).
