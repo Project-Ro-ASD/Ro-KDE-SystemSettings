@@ -10,6 +10,19 @@ import org.kde.desktop.private as Private
 T.RadioButton {
     id: controlRoot
 
+    // Ro: colours animate only once the theme has its real palette and the user has
+    // touched the control. A new page gets its Kirigami colours a few frames after it
+    // is created (all #000000 until then); animating that change painted black pills
+    // while the page opened (GitHub #48).
+    property bool __touched: false
+    onHoveredChanged: __touched = true
+    onDownChanged: __touched = true
+    onCheckedChanged: __touched = true
+    onVisualFocusChanged: __touched = true
+    onEnabledChanged: __touched = true
+    readonly property bool __animateColors: __touched
+        && !Qt.colorEqual(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor)
+
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding,
                             implicitIndicatorWidth + leftPadding + rightPadding)
@@ -53,8 +66,8 @@ T.RadioButton {
             border.color: controlRoot.checked ? Kirigami.Theme.highlightColor : (controlRoot.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor)
             border.width: controlRoot.checked ? 0 : 1.5
 
-            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
-            Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on color { enabled: controlRoot.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on border.color { enabled: controlRoot.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
             // İç beyaz nokta (Modern saf beyaz nokta - siyah nokta kaldırıldı)
             Rectangle {

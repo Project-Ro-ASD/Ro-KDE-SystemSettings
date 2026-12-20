@@ -5,6 +5,17 @@ import org.kde.kirigami as Kirigami
 QQC2.AbstractButton {
     id: root
 
+    // Ro: colours animate only once the theme has its real palette and the user has
+    // touched the control. A new page gets its Kirigami colours a few frames after it
+    // is created (all #000000 until then); animating that change painted black pills
+    // while the page opened (GitHub #48).
+    property bool __touched: false
+    onHoveredChanged: __touched = true
+    onDownChanged: __touched = true
+    onEnabledChanged: __touched = true
+    readonly property bool __animateColors: __touched
+        && !Qt.colorEqual(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor)
+
     property string symbol: "<"
     property string tooltip: ""
 
@@ -28,9 +39,11 @@ QQC2.AbstractButton {
         border.width: root.visualFocus ? 2 : 1
 
         Behavior on color {
+            enabled: root.__animateColors
             ColorAnimation { duration: Kirigami.Units.shortDuration }
         }
         Behavior on border.color {
+            enabled: root.__animateColors
             ColorAnimation { duration: Kirigami.Units.shortDuration }
         }
     }

@@ -6,6 +6,18 @@ import org.kde.kirigami as Kirigami
 QQC2.Slider {
     id: control
 
+    // Ro: colours animate only once the theme has its real palette and the user has
+    // touched the control. A new page gets its Kirigami colours a few frames after it
+    // is created (all #000000 until then); animating that change painted black pills
+    // while the page opened (GitHub #48).
+    property bool __touched: false
+    onHoveredChanged: __touched = true
+    onPressedChanged: __touched = true
+    onVisualFocusChanged: __touched = true
+    onEnabledChanged: __touched = true
+    readonly property bool __animateColors: __touched
+        && !Qt.colorEqual(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor)
+
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitHandleWidth + leftPadding + rightPadding,
                             160)
@@ -31,7 +43,7 @@ QQC2.Slider {
             radius: 3
             color: control.enabled ? Kirigami.Theme.highlightColor : Kirigami.Theme.disabledTextColor
 
-            Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on color { enabled: control.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
         }
     }
 
@@ -58,6 +70,6 @@ QQC2.Slider {
 
         scale: control.pressed ? 1.08 : (control.hovered ? 1.04 : 1.0)
         Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
-        Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+        Behavior on border.color { enabled: control.__animateColors; ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 }
