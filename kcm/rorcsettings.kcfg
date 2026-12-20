@@ -6,6 +6,10 @@
   <kcfgfile name="rorc"/>
 
   <group name="Launcher">
+    <entry name="launcherLayout" key="layout" type="String">
+      <label>Launcher layout: ro, classic, rail, cards, compact, chips</label>
+      <default>ro</default>
+    </entry>
     <entry name="menuLabel" type="String">
       <label>Text label for the launcher panel button</label>
       <default></default>

@@ -78,6 +78,30 @@ msgctxt "@title:section"
 msgid "Launcher"
 msgstr "Başlatıcı"
 
+msgctxt "@option:inlistbox launcher layout"
+msgid "Ro (default)"
+msgstr "Ro (varsayılan)"
+
+msgctxt "@option:inlistbox launcher layout"
+msgid "Classic"
+msgstr "Klasik"
+
+msgctxt "@option:inlistbox launcher layout"
+msgid "Category rail"
+msgstr "Kategori rayı"
+
+msgctxt "@option:inlistbox launcher layout"
+msgid "Cards"
+msgstr "Kartlar"
+
+msgctxt "@option:inlistbox launcher layout"
+msgid "Compact"
+msgstr "Kompakt"
+
+msgctxt "@option:inlistbox launcher layout"
+msgid "Category chips"
+msgstr "Kategori çipleri"
+
 msgctxt "@label:textbox"
 msgid "Button label:"
 msgstr "Düğme etiketi:"

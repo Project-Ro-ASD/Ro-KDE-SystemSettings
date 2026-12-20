@@ -31,6 +31,7 @@ plasmashell is not running the D-Bus call is ignored.
 
 | Group | Key | Type | Default |
 | --- | --- | --- | --- |
+| Launcher | `layout` | String | `ro` (`ro`, `classic`, `rail`, `cards`, `compact`, `chips`) |
 | Launcher | `menuLabel` | String | empty |
 | Launcher | `appNameFormat` | Int | `0` (0 name only, 1 generic only, 2 name (generic), 3 generic (name)) |
 | Launcher | `favoritesDisplay` | Int | `0` (0 grid, 1 list) |

@@ -16,7 +16,22 @@ import org.kde.kcmutils as KCM
 KCM.SimpleKCM {
     id: root
 
+    readonly property bool isClassicLayout: kcm.rorcSettings.launcherLayout === "classic"
+
     Kirigami.FormLayout {
+        SettingComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Layout:")
+            settingName: "launcherLayout"
+            model: [
+                { value: "ro", text: i18nc("@option:inlistbox launcher layout", "Ro (default)") },
+                { value: "classic", text: i18nc("@option:inlistbox launcher layout", "Classic") },
+                { value: "rail", text: i18nc("@option:inlistbox launcher layout", "Category rail") },
+                { value: "cards", text: i18nc("@option:inlistbox launcher layout", "Cards") },
+                { value: "compact", text: i18nc("@option:inlistbox launcher layout", "Compact") },
+                { value: "chips", text: i18nc("@option:inlistbox launcher layout", "Category chips") }
+            ]
+        }
+
         QQC2.TextField {
             Kirigami.FormData.label: i18nc("@label:textbox", "Button label:")
             placeholderText: i18nc("@info:placeholder", "No label")
@@ -43,6 +58,7 @@ KCM.SimpleKCM {
         SettingComboBox {
             Kirigami.FormData.label: i18nc("@label:listbox", "Favorites display:")
             settingName: "favoritesDisplay"
+            extraEnabled: root.isClassicLayout
             model: [
                 { value: 0, text: i18nc("@option:inlistbox display mode", "Grid") },
                 { value: 1, text: i18nc("@option:inlistbox display mode", "List") }
@@ -52,6 +68,7 @@ KCM.SimpleKCM {
         SettingComboBox {
             Kirigami.FormData.label: i18nc("@label:listbox", "Applications display:")
             settingName: "applicationsDisplay"
+            extraEnabled: root.isClassicLayout
             model: [
                 { value: 0, text: i18nc("@option:inlistbox display mode", "Grid") },
                 { value: 1, text: i18nc("@option:inlistbox display mode", "List") }
@@ -85,6 +102,7 @@ KCM.SimpleKCM {
         SettingCheckBox {
             text: i18nc("@option:check", "Switch category on hover")
             settingName: "switchCategoryOnHover"
+            extraEnabled: root.isClassicLayout
         }
         SettingCheckBox {
             text: i18nc("@option:check", "Show recent files")
@@ -97,6 +115,7 @@ KCM.SimpleKCM {
         SettingCheckBox {
             text: i18nc("@option:check", "Swap panes")
             settingName: "paneSwap"
+            extraEnabled: root.isClassicLayout
         }
         SettingCheckBox {
             text: i18nc("@option:check", "Show action button captions")
@@ -110,6 +129,7 @@ KCM.SimpleKCM {
         id: settingCombo
 
         required property string settingName
+        property bool extraEnabled: true
         readonly property var settingValue: kcm.rorcSettings[settingName]
 
         textRole: "text"
@@ -120,6 +140,7 @@ KCM.SimpleKCM {
         KCM.SettingStateBinding {
             configObject: kcm.rorcSettings
             settingName: settingCombo.settingName
+            extraEnabledConditions: settingCombo.extraEnabled
         }
     }
 
@@ -127,6 +148,7 @@ KCM.SimpleKCM {
         id: settingCheck
 
         required property string settingName
+        property bool extraEnabled: true
 
         checked: kcm.rorcSettings[settingName]
         onToggled: kcm.rorcSettings[settingName] = checked
@@ -134,6 +156,7 @@ KCM.SimpleKCM {
         KCM.SettingStateBinding {
             configObject: kcm.rorcSettings
             settingName: settingCheck.settingName
+            extraEnabledConditions: settingCheck.extraEnabled
         }
     }
 }

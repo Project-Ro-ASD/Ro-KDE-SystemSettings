@@ -98,6 +98,7 @@ void RoSettings::runPlasmaScript(const QString &script)
 QString RoSettings::widgetConfigScript() const
 {
     QJsonObject launcher;
+    launcher.insert(u"layout"_s, rorcSettings()->launcherLayout());
     launcher.insert(u"menuLabel"_s, rorcSettings()->menuLabel());
     launcher.insert(u"appNameFormat"_s, rorcSettings()->appNameFormat());
     launcher.insert(u"favoritesDisplay"_s, rorcSettings()->favoritesDisplay());
