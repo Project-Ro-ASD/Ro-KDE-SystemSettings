@@ -16,6 +16,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core)
 include(GNUInstallDirs)
 
 add_subdirectory(loginscreen)
+add_subdirectory(bootscreen)
 add_subdirectory(kcm)
 
 # Ro skin: the developer's System Settings screens, staged from

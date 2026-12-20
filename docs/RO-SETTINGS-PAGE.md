@@ -13,6 +13,7 @@ setting belongs:
 | `kcm_ro_weather` | Weather (Hava Durumu) | Language & Time |
 | `kcm_ro_lockscreen` | Lock Screen Appearance (Kilit Ekranı Görünümü) | Security & Privacy, after Screen Locking |
 | `kcm_ro_loginscreen` | Login Screen Appearance (Giriş Ekranı Görünümü) | Security & Privacy, after Login Screen |
+| `kcm_ro_bootscreen` | Boot Screen (Önyükleme Ekranı) | Appearance › Colors & Themes, after Splash Screen |
 
 All pages but the login screen share one backend (`rosets.cpp`, linked as a static library into each
 plugin; `plugin.cpp.in` makes the plugin factory) and one translation catalog
@@ -54,6 +55,24 @@ with that user's filesystem identity.
 Both pages show an optional preview of the unsaved values when Ro-KDE-Plasma-Login
 provides `/usr/share/ro-plasma-login/preview/` (`LockScreenPreview.qml`,
 `GreeterPreview.qml`).
+
+## Boot screen
+
+`kcm_ro_bootscreen` sets the background of the Ro GRUB theme (ro-theme,
+`ro-grub-theme enable`): the Ro picture, the Ro picture tinted with the accent
+colour (the dark ramp of the Ro wallpaper tint) or the user's own picture, scaled
+and cropped to `GRUB_GFXMODE` (1920×1080 when unset). The page makes a baseline
+JPEG itself and Apply runs `org.projectro.bootscreen.apply` (administrator). The
+helper never decodes images and runs no commands; it checks the JPEG markers and
+the size (8 MiB) and writes only:
+
+- `/boot/grub2/themes/ro/bg.jpg` (the file `theme.txt` names; no `grub2-mkconfig`),
+- `/var/lib/ro-boot-screen/background.jpg`, which `ro-grub-theme enable` puts back
+  after copying the packaged theme again (removed for the Ro picture),
+- `/etc/xdg/ro-boot-screenrc` `[Grub]` `Background=ro|accent|custom`, `AccentColor`.
+
+When the accent changes after the boot screen was tinted the page offers to apply
+it again; it does not ask for the password by itself.
 
 ## Panel and colour pages
 

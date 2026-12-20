@@ -540,3 +540,71 @@ msgstr "Sonraki düzene geçer"
 msgctxt "@option:inlistbox keyboard layout click action"
 msgid "Opens the layout list"
 msgstr "Düzen listesini açar"
+
+msgctxt "@info"
+msgid "The Ro boot screen theme is off. Turn it on with “sudo ro-grub-theme enable” to use these settings."
+msgstr "Ro önyükleme ekranı teması kapalı. Bu ayarları kullanmak için “sudo ro-grub-theme enable” ile açın."
+
+msgctxt "@info"
+msgid "The accent color changed since the boot screen was colored."
+msgstr "Önyükleme ekranı boyandıktan sonra vurgu rengi değişti."
+
+msgctxt "@action:button"
+msgid "Apply Again"
+msgstr "Yeniden Uygula"
+
+msgctxt "@item boot menu sketch"
+msgid "Ro-ASD"
+msgstr "Ro-ASD"
+
+msgctxt "@item boot menu sketch"
+msgid "Ro-ASD (rescue)"
+msgstr "Ro-ASD (kurtarma)"
+
+msgctxt "@item boot menu sketch"
+msgid "UEFI Firmware Settings"
+msgstr "UEFI Ürün Yazılımı Ayarları"
+
+msgctxt "@label"
+msgid "Background:"
+msgstr "Arka plan:"
+
+msgctxt "@option:radio boot background"
+msgid "Ro default"
+msgstr "Ro varsayılanı"
+
+msgctxt "@option:radio boot background"
+msgid "Use the accent color"
+msgstr "Vurgu rengini kullan"
+
+msgctxt "@option:radio boot background"
+msgid "My own picture"
+msgstr "Kendi görselim"
+
+msgctxt "@action:button"
+msgid "Choose Picture…"
+msgstr "Görsel Seç…"
+
+msgctxt "@info"
+msgid "The picture is scaled to the boot screen resolution (%1×%2). Applying asks for the administrator password."
+msgstr "Görsel önyükleme ekranı çözünürlüğüne (%1×%2) ölçeklenir. Uygulamak yönetici parolası ister."
+
+msgctxt "@title:window"
+msgid "Choose a Boot Screen Picture"
+msgstr "Önyükleme Ekranı Görseli Seçin"
+
+msgctxt "@item file filter"
+msgid "Images (*.png *.jpg *.jpeg *.webp)"
+msgstr "Görseller (*.png *.jpg *.jpeg *.webp)"
+
+msgctxt "@info:status"
+msgid "Choose an image first."
+msgstr "Önce bir görsel seçin."
+
+msgctxt "@info:status"
+msgid "The image could not be prepared for the boot screen."
+msgstr "Görsel önyükleme ekranı için hazırlanamadı."
+
+msgctxt "@info:status"
+msgid "The boot screen background could not be changed."
+msgstr "Önyükleme ekranı arka planı değiştirilemedi."

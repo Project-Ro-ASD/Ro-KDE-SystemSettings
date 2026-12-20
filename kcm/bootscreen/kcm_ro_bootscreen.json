@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Description": "Background of the boot menu (GRUB)",
+        "Description[tr]": "Önyükleme menüsünün (GRUB) arka planı",
+        "Icon": "grub-customizer",
+        "License": "GPL-3.0-or-later",
+        "Name": "Boot Screen",
+        "Name[tr]": "Önyükleme Ekranı"
+    },
+    "X-KDE-Keywords": "Ro,GRUB,boot,background",
+    "X-KDE-Keywords[tr]": "Ro,GRUB,önyükleme,açılış,arka plan",
+    "X-KDE-System-Settings-Parent-Category": "themes",
+    "X-KDE-Weight": 105
+}
