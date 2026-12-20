@@ -13,6 +13,7 @@
 #include <QUrl>
 
 #include <KAuth/Action>
+#include <KAuth/ActionReply>
 #include <KAuth/ExecuteJob>
 #include <KConfig>
 #include <KConfigGroup>
@@ -93,6 +94,11 @@ QString RoLoginScreen::errorText() const
     return m_errorText;
 }
 
+bool RoLoginScreen::notAuthorized() const
+{
+    return m_notAuthorized;
+}
+
 void RoLoginScreen::load()
 {
     const KConfig system(QString::fromLatin1(RoAccentKeys::SystemOptionsFile), KConfig::SimpleConfig);
@@ -102,7 +108,9 @@ void RoLoginScreen::load()
     values.tintWallpaper = greeter.readEntry("TintWallpaper", false);
     values.card = greeter.readEntry("Card", false);
     m_saved = values;
+    m_notAuthorized = false;
     setErrorText(QString());
+    Q_EMIT errorTextChanged();
     setValues(values);
 }
 
@@ -126,12 +134,22 @@ void RoLoginScreen::save()
     KAuth::ExecuteJob *job = action.execute();
     connect(job, &KJob::result, this, [this, saving](KJob *job) {
         if (job->error()) {
-            setErrorText(job->errorString().isEmpty() ? i18ndc("kcm_ro_loginscreen", "@info:status", "The login screen settings could not be saved.")
-                                                      : job->errorString());
+            // Closing the password dialog is the user's choice, not an error: a quiet
+            // notice, the change stays and Apply can be pressed again.
+            if (job->error() == KAuth::ActionReply::UserCancelledError || job->error() == KAuth::ActionReply::AuthorizationDeniedError) {
+                m_notAuthorized = true;
+                setErrorText(QString());
+                Q_EMIT errorTextChanged();
+            } else {
+                m_notAuthorized = false;
+                setErrorText(job->errorString().isEmpty() ? i18ndc("kcm_ro_loginscreen", "@info:status", "The login screen settings could not be saved.") : job->errorString());
+            }
             setNeedsSave(true);
             return;
         }
+        m_notAuthorized = false;
         setErrorText(QString());
+        Q_EMIT errorTextChanged();
         m_saved = saving;
         updateState();
     });

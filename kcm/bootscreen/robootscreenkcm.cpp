@@ -14,6 +14,7 @@
 #include <QStandardPaths>
 
 #include <KAuth/Action>
+#include <KAuth/ActionReply>
 #include <KAuth/ExecuteJob>
 #include <KConfig>
 #include <KConfigGroup>
@@ -117,6 +118,11 @@ QString RoBootScreenKcm::errorText() const
     return m_errorText;
 }
 
+bool RoBootScreenKcm::notAuthorized() const
+{
+    return m_notAuthorized;
+}
+
 void RoBootScreenKcm::reapply()
 {
     m_dirty = true;
@@ -184,7 +190,9 @@ void RoBootScreenKcm::load()
     m_mode = m_savedMode;
     m_customImage = QUrl();
     m_dirty = false;
+    m_notAuthorized = false;
     setErrorText(QString());
+    Q_EMIT errorTextChanged();
     Q_EMIT changed();
     updatePreview();
     updateState();
@@ -197,7 +205,7 @@ void RoBootScreenKcm::defaults()
 
 void RoBootScreenKcm::save()
 {
-    if (!m_dirty) {
+    if (!m_dirty || !RoBootScreen::themeEnabled()) {
         return;
     }
     if (m_mode == u"custom"_s && m_customImage.isEmpty() && m_savedMode != u"custom"_s) {
@@ -227,12 +235,22 @@ void RoBootScreenKcm::save()
     KAuth::ExecuteJob *job = action.execute();
     connect(job, &KJob::result, this, [this, mode, accent](KJob *job) {
         if (job->error()) {
-            setErrorText(job->errorString().isEmpty() ? i18ndc("kcm_ro_bootscreen", "@info:status", "The boot screen background could not be changed.")
-                                                      : job->errorString());
+            // Closing the password dialog is the user's choice, not an error: a quiet
+            // notice, the change stays and Apply can be pressed again.
+            if (job->error() == KAuth::ActionReply::UserCancelledError || job->error() == KAuth::ActionReply::AuthorizationDeniedError) {
+                m_notAuthorized = true;
+                setErrorText(QString());
+                Q_EMIT errorTextChanged();
+            } else {
+                m_notAuthorized = false;
+                setErrorText(job->errorString().isEmpty() ? i18ndc("kcm_ro_bootscreen", "@info:status", "The boot screen background could not be changed.") : job->errorString());
+            }
             setNeedsSave(true);
             return;
         }
+        m_notAuthorized = false;
         setErrorText(QString());
+        Q_EMIT errorTextChanged();
         m_savedMode = mode;
         m_savedAccent = mode == u"accent"_s ? accent : QString();
         m_customImage = QUrl();
@@ -245,6 +263,12 @@ void RoBootScreenKcm::save()
 
 void RoBootScreenKcm::updateState()
 {
+    if (!RoBootScreen::themeEnabled()) {
+        // Nothing to apply while the Ro GRUB theme is off: no password prompt.
+        setNeedsSave(false);
+        setRepresentsDefaults(true);
+        return;
+    }
     const bool accentChanged = m_mode == u"accent"_s && m_savedAccent != accentString(currentAccent());
     setNeedsSave(m_dirty && (m_mode != m_savedMode || !m_customImage.isEmpty() || accentChanged));
     setRepresentsDefaults(m_mode == u"ro"_s);

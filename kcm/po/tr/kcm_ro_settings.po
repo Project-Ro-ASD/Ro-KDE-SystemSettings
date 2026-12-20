@@ -608,3 +608,7 @@ msgstr "Görsel önyükleme ekranı için hazırlanamadı."
 msgctxt "@info:status"
 msgid "The boot screen background could not be changed."
 msgstr "Önyükleme ekranı arka planı değiştirilemedi."
+
+msgctxt "@info"
+msgid "Not applied: the password dialog was closed or authorization was refused. Press Apply to try again."
+msgstr "Uygulanmadı: parola penceresi kapatıldı ya da yetki verilmedi. Yeniden denemek için Uygula’ya basın."

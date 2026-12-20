@@ -28,6 +28,8 @@ class RoBootScreenKcm : public KQuickConfigModule
     Q_PROPERTY(bool themeEnabled READ themeEnabled CONSTANT)
     Q_PROPERTY(bool accentOutdated READ accentOutdated NOTIFY changed)
     Q_PROPERTY(QString errorText READ errorText NOTIFY errorTextChanged)
+    // The password dialog was closed or authorization refused (polkit reports both alike).
+    Q_PROPERTY(bool notAuthorized READ notAuthorized NOTIFY errorTextChanged)
 
 public:
     RoBootScreenKcm(QObject *parent, const KPluginMetaData &data);
@@ -42,6 +44,7 @@ public:
     bool themeEnabled() const;
     bool accentOutdated() const;
     QString errorText() const;
+    bool notAuthorized() const;
 
     // Applies the accent background again after the accent colour changed.
     Q_INVOKABLE void reapply();
@@ -72,4 +75,5 @@ private:
     QUrl m_preview;
     int m_previewSerial = 0;
     QString m_errorText;
+    bool m_notAuthorized = false;
 };

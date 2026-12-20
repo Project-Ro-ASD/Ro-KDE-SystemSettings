@@ -34,6 +34,15 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             Layout.margins: Kirigami.Units.smallSpacing
             position: Kirigami.InlineMessage.Position.Header
+            visible: kcm.notAuthorized
+            type: Kirigami.MessageType.Information
+            text: i18nc("@info", "Not applied: the password dialog was closed or authorization was refused. Press Apply to try again.")
+        }
+
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            Layout.margins: Kirigami.Units.smallSpacing
+            position: Kirigami.InlineMessage.Position.Header
             visible: !kcm.themeEnabled
             type: Kirigami.MessageType.Information
             text: i18nc("@info", "The Ro boot screen theme is off. Turn it on with “sudo ro-grub-theme enable” to use these settings.")
@@ -111,6 +120,7 @@ KCM.SimpleKCM {
 
         Kirigami.FormLayout {
             Layout.fillWidth: true
+            enabled: kcm.themeEnabled
 
             QQC2.RadioButton {
                 Kirigami.FormData.label: i18nc("@label", "Background:")

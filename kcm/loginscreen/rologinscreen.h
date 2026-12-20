@@ -22,6 +22,8 @@ class RoLoginScreen : public KQuickConfigModule
     Q_PROPERTY(QUrl previewSource READ previewSource CONSTANT)
     Q_PROPERTY(QUrl wallpaper READ wallpaper CONSTANT)
     Q_PROPERTY(QString errorText READ errorText NOTIFY errorTextChanged)
+    // The password dialog was closed or authorization refused (polkit reports both alike).
+    Q_PROPERTY(bool notAuthorized READ notAuthorized NOTIFY errorTextChanged)
 
 public:
     RoLoginScreen(QObject *parent, const KPluginMetaData &data);
@@ -36,6 +38,7 @@ public:
     QUrl previewSource() const;
     QUrl wallpaper() const;
     QString errorText() const;
+    bool notAuthorized() const;
 
 public Q_SLOTS:
     void load() override;
@@ -63,4 +66,5 @@ private:
     Values m_saved;
     Values m_current;
     QString m_errorText;
+    bool m_notAuthorized = false;
 };
