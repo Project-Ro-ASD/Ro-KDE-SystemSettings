@@ -528,3 +528,15 @@ msgstr "Duvar kâğıdını vurgu rengiyle boya"
 msgctxt "@info:status"
 msgid "The login screen settings could not be saved."
 msgstr "Giriş ekranı ayarları kaydedilemedi."
+
+msgctxt "@label:listbox"
+msgid "Clicking the keyboard layout in the panel:"
+msgstr "Paneldeki klavye düzenine tıklayınca:"
+
+msgctxt "@option:inlistbox keyboard layout click action"
+msgid "Switches to the next layout"
+msgstr "Sonraki düzene geçer"
+
+msgctxt "@option:inlistbox keyboard layout click action"
+msgid "Opens the layout list"
+msgstr "Düzen listesini açar"

@@ -25,9 +25,11 @@ T.Button {
     Kirigami.Theme.colorSet: Kirigami.Theme.Button
     Kirigami.Theme.inherit: false
 
-    implicitWidth: Math.max((text && display !== T.AbstractButton.IconOnly ?
+    // Ro: rounded up; layouts give whole pixels and a width a fraction short of
+    // the text elided the label ("İptal" -> "İp…", "Önizle" -> "Öni…").
+    implicitWidth: Math.ceil(Math.max((text && display !== T.AbstractButton.IconOnly ?
         implicitBackgroundWidth : implicitHeight) + leftInset + rightInset,
-        naturalContentWidth + leftPadding + rightPadding)
+        naturalContentWidth + leftPadding + rightPadding))
 
     // Ro: an explicit "&x" mnemonic is grabbed by T.AbstractButton itself; "&&" is a
     // literal ampersand and does not count. A second Shortcut on the same keys would
@@ -99,6 +101,12 @@ T.Button {
 
     hoverEnabled: Qt.styleHints.useHoverEffects
 
+    // Ro: a fixed icon size like the other KDE styles. With none, a theme icon took
+    // its own size once loaded, after the label was laid out, and the icon covered
+    // the first letter ("Plasma Ayarlarını Uygula…").
+    icon.width: Kirigami.Units.iconSizes.sizeForLabels
+    icon.height: Kirigami.Units.iconSizes.sizeForLabels
+
     Kirigami.MnemonicData.enabled: enabled && visible
     Kirigami.MnemonicData.controlType: Kirigami.MnemonicData.ActionElement
     Kirigami.MnemonicData.label: display !== T.AbstractButton.IconOnly ? text : ""
@@ -120,7 +128,19 @@ T.Button {
         mirrored: controlRoot.mirrored
         display: controlRoot.display
 
-        icon: controlRoot.icon
+        // Ro: field by field, so that only symbolic icons follow the text colour.
+        // Full-colour icons (Papirus) are never tinted, or they turn into a solid
+        // square; a symbolic icon kept its dark ink on dark buttons before
+        // ("Görünüşü Yapılandır…"). Writing the control's icon.color would loop
+        // with buttons that take their icon from an action.
+        icon.name: controlRoot.icon.name
+        icon.source: controlRoot.icon.source
+        icon.width: controlRoot.icon.width
+        icon.height: controlRoot.icon.height
+        icon.cache: controlRoot.icon.cache
+        icon.color: Qt.colorEqual(controlRoot.icon.color, "transparent")
+            ? (String(controlRoot.icon.name).endsWith("-symbolic") ? controlRoot.__contentColor : "transparent")
+            : controlRoot.icon.color
         text: controlRoot.text
         font: controlRoot.font
         color: controlRoot.__contentColor
