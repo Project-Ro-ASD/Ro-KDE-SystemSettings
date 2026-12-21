@@ -66,14 +66,19 @@ KCM.SimpleKCM {
     ColumnLayout {
         spacing: Kirigami.Units.largeSpacing
 
-        // Preview: the chosen background and a sketch of the Ro boot menu.
+        // Preview: the chosen background and the real Ro boot menu geometry.
         Rectangle {
+            id: previewFrame
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: Math.min(Kirigami.Units.gridUnit * 28, root.width - Kirigami.Units.gridUnit * 4)
             Layout.preferredHeight: Layout.preferredWidth * kcm.screenSize.height / Math.max(1, kcm.screenSize.width)
             radius: Kirigami.Units.cornerRadius
             color: "black"
             clip: true
+
+            readonly property real unit: width / 1920
+            readonly property color selectBase: kcm.mode === "accent" ? kcm.accentColor : Qt.rgba(122 / 255, 163 / 255, 232 / 255, 1)
+            readonly property color selectBorderBase: kcm.mode === "accent" ? kcm.accentColor : Qt.rgba(126 / 255, 162 / 255, 231 / 255, 1)
 
             Image {
                 anchors.fill: parent
@@ -83,38 +88,65 @@ KCM.SimpleKCM {
                 cache: false
             }
 
-            // Ro GRUB theme: menu at 5 % / 28 %, 740 px wide on a 1920 px screen, 52 px rows.
+            // Ro GRUB theme: menu left 5 %, top 28 %, width 740, row height 32,
+            // spacing 20, icon 32 with 14 space.
             Column {
-                readonly property real unit: parent.width / 1920
-                x: parent.width * 0.05
-                y: parent.height * 0.28
-                spacing: 6 * unit
+                x: previewFrame.width * 0.05
+                y: previewFrame.height * 0.28
+                spacing: 20 * previewFrame.unit
 
                 Repeater {
                     model: [
-                        i18nc("@item boot menu sketch", "Ro-ASD"),
-                        i18nc("@item boot menu sketch", "Ro-ASD (rescue)"),
-                        i18nc("@item boot menu sketch", "UEFI Firmware Settings")
+                        { label: i18nc("@item boot menu sketch", "Ro-ASD"), icon: kcm.roIcon },
+                        { label: i18nc("@item boot menu sketch", "Ro-ASD (rescue)"), icon: kcm.recoveryIcon },
+                        { label: i18nc("@item boot menu sketch", "UEFI Firmware Settings"), icon: kcm.uefiIcon }
                     ]
-                    delegate: Rectangle {
-                        required property string modelData
+                    delegate: Item {
+                        required property var modelData
                         required property int index
-                        width: 740 * parent.unit
-                        height: 46 * parent.unit
-                        radius: height * 0.15
-                        color: index === 0 ? Qt.rgba(0.36, 0.47, 0.66, 0.45) : "transparent"
-                        border.width: index === 0 ? Math.max(1, 2 * parent.unit) : 0
-                        border.color: Qt.rgba(0.55, 0.66, 0.85, 0.7)
+                        width: 740 * previewFrame.unit
+                        height: 32 * previewFrame.unit
+
+                        // select_*.png draws an 8 px border around the 32 px row.
+                        Rectangle {
+                            visible: index === 0
+                            x: -8 * previewFrame.unit
+                            y: -8 * previewFrame.unit
+                            width: parent.width + 16 * previewFrame.unit
+                            height: parent.height + 16 * previewFrame.unit
+                            radius: 6 * previewFrame.unit
+                            color: Qt.rgba(previewFrame.selectBase.r, previewFrame.selectBase.g, previewFrame.selectBase.b, 56 / 255)
+                            border.width: Math.max(1, previewFrame.unit)
+                            border.color: Qt.rgba(previewFrame.selectBorderBase.r, previewFrame.selectBorderBase.g, previewFrame.selectBorderBase.b, 143 / 255)
+                        }
+
+                        Image {
+                            width: 32 * previewFrame.unit
+                            height: 32 * previewFrame.unit
+                            source: parent.modelData.icon
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            cache: false
+                        }
 
                         QQC2.Label {
                             anchors.verticalCenter: parent.verticalCenter
-                            x: parent.height * 0.6
-                            text: parent.modelData
-                            color: "white"
-                            font.pixelSize: Math.max(6, parent.height * 0.42)
+                            x: (32 + 14) * previewFrame.unit
+                            text: parent.modelData.label
+                            color: index === 0 ? "#EDEEF0" : "#B4B5B9"
+                            font.pixelSize: Math.max(5, 16 * previewFrame.unit)
                         }
                     }
                 }
+            }
+
+            // Bottom help line: left 5 %, top 100%-60.
+            QQC2.Label {
+                x: previewFrame.width * 0.05
+                y: previewFrame.height - 60 * previewFrame.unit
+                text: i18nc("@info boot menu help", "Enter: boot     E: edit     C: command line")
+                color: "#B4B5B9"
+                font.pixelSize: Math.max(5, 16 * previewFrame.unit)
             }
         }
 
