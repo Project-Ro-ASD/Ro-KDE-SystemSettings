@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.4
+Version:        0.4.5
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,10 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.5-1.roasd1
+- Form rows without a title show their text again (Proxy, Window Behavior,
+  File Search); a check box no longer shows its text twice.
+
 * Mon Dec 21 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.4-1.roasd1
 - Combo boxes that are enabled no longer look disabled (grey text).
 
