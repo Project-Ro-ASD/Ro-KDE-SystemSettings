@@ -44,6 +44,8 @@ done
 echo "  [OK] Boot screen helper"
 grep -Fxq /usr/lib64/qt6/plugins/kf6/kded/ro_folder_accent.so <<< "$PAYLOAD" || { echo "Missing ro_folder_accent.so" >&2; exit 1; }
 echo "  [OK] Folder preview accent module"
+grep -Fxq /usr/lib64/qt6/plugins/kf6/kded/ro_splash_background.so <<< "$PAYLOAD" || { echo "Missing ro_splash_background.so" >&2; exit 1; }
+echo "  [OK] Splash background module"
 
 # 3. Ro skin: manifest and every file it names
 SKIN=/usr/share/ro-kde-systemsettings/skin
@@ -75,7 +77,7 @@ if grep -E '/systemsettings/categories/settings-ro\.desktop$' <<< "$PAYLOAD"; th
     echo 'The separate Ro category is back in the payload' >&2; exit 1
 fi
 if grep -E '\.so$' <<< "$PAYLOAD" | grep -vE '/kcm_ro_(secondarycolor|launcher|controlcenter|clock|weather|lockscreen|loginscreen|bootscreen)\.so$' \
-    | grep -vFx -e /usr/lib64/qt6/plugins/kf6/kded/ro_login_accent.so -e /usr/lib64/qt6/plugins/kf6/kded/ro_folder_accent.so; then
+    | grep -vFx -e /usr/lib64/qt6/plugins/kf6/kded/ro_login_accent.so -e /usr/lib64/qt6/plugins/kf6/kded/ro_folder_accent.so -e /usr/lib64/qt6/plugins/kf6/kded/ro_splash_background.so; then
     echo 'Unexpected shared library in payload' >&2; exit 1
 fi
 

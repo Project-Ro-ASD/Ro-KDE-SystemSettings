@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Description": "Prepares the blurred wallpaper and accent-coloured logo for the Ro login splash screen",
+        "Description[tr]": "Ro açılış ekranı için bulanık duvar kâğıdını ve vurgu renkli logoyu hazırlar",
+        "Name": "Ro Splash Background",
+        "Name[tr]": "Ro Açılış Ekranı Arka Planı"
+    },
+    "X-KDE-Kded-autoload": true,
+    "X-KDE-Kded-load-on-demand": false,
+    "X-KDE-Kded-phase": 1
+}
