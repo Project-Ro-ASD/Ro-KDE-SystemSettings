@@ -27,7 +27,7 @@ tarar ve şu başlıklarla issue açar:
 2. `packaging/fedora/plasma-systemsettings/plasma-systemsettings.spec.fedora`
    dosyasını yeni spec ile, `baseline.json`'u (NEVR, Source0 SHA256,
    `upstream_tag`, `qt_private_api`) yeni değerlerle değiştir.
-3. `patches/systemsettings/0001-ro-skin-hook.patch` yeni kaynağa uygulanıyor
+3. `patches/systemsettings/*.patch` yeni kaynağa uygulanıyor
    mu bak (`tests/build-plasma-systemsettings.sh` dener). Yama yalnız çağrı
    noktalarını içerir; uygulanmazsa satırları yeni kaynağa taşı.
 4. Plasma `major.minor` değiştiyse "Ekranları doğrulama"yı da yap.
