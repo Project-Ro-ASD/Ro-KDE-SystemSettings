@@ -234,11 +234,18 @@ private Q_SLOTS:
 private:
     QColor readAccentColor() const
     {
+        // plasma-apply-colorscheme -a updates [Colors:Selection] DecorationFocus
+        // without rewriting [General] AccentColor, so prefer DecorationFocus.
+        const KConfigGroup selection = m_config->group(u"Colors:Selection"_s);
+        const QColor focus = parseColour(selection.readEntry("DecorationFocus", QString()));
+        if (focus.isValid()) {
+            return focus;
+        }
         const QColor accent = parseColour(m_config->group(u"General"_s).readEntry("AccentColor", QString()));
         if (accent.isValid()) {
             return accent;
         }
-        return parseColour(m_config->group(u"Colors:Selection"_s).readEntry("BackgroundNormal", QString()));
+        return parseColour(selection.readEntry("BackgroundNormal", QString()));
     }
 
     QColor readSelectionColor() const
