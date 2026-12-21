@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.2
+Version:        0.4.3
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,13 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Mon Dec 21 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.3-1.roasd1
+- Boot screen: the accent colour tints only the waves, the menu selection, the
+  scroll bar and the Ro ring; the sky and the moon keep their colours.
+- New ro_second_screen KDED module: a newly connected screen gets the Ro panel
+  and the main screen's wallpaper, once per screen.
+- Splash rings follow the accent colour more closely.
+
 * Mon Dec 21 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.2-1.roasd1
 - New ro_splash_background KDED module: prepares the blurred current wallpaper and
   the logo in the accent colour for the Ro login splash screen (Ro-Theme 2.2.7).
