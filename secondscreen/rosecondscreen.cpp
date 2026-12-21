@@ -27,7 +27,7 @@
 using namespace Qt::StringLiterals;
 
 // %1: positions ("x,y") of the screens that were not set up yet. Prints the
-// positions it dealt with. A wallpaper or panel that is already there is kept.
+// number of desktops, then the positions it dealt with. A wallpaper or panel that is already there is kept.
 static const QString s_setUp = uR"(
 var wanted = [%1];
 var keys = {
@@ -82,7 +82,7 @@ if (main) {
         done.push(position(desktop.screen));
     });
 }
-print(done.join(";"));
+print([all.length].concat(done).join(";"));
 )"_s;
 
 class RoSecondScreen : public KDEDModule
@@ -167,13 +167,16 @@ private:
         message.setAutoStartService(false);
         message << s_setUp.arg(wanted.join(u','));
         auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
-        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, pending](QDBusPendingCallWatcher *call) {
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, pending, count = screens.size()](QDBusPendingCallWatcher *call) {
             call->deleteLater();
             const QDBusPendingReply<QString> reply = *call;
-            const QStringList done = reply.isError() ? QStringList() : reply.value().trimmed().split(u';', Qt::SkipEmptyParts);
-            if (done.isEmpty()) {
-                // The shell is still starting, or its desktop for the screen is not there yet.
+            QStringList done = reply.isError() ? QStringList() : reply.value().trimmed().split(u';', Qt::SkipEmptyParts);
+            const qsizetype ready = done.isEmpty() ? 0 : done.takeFirst().toInt();
+            if (ready < count) {
+                // The shell is still starting, or the desktop of a screen is not there yet.
                 retry();
+            }
+            if (done.isEmpty()) {
                 return;
             }
             KConfigGroup group = m_state->group(u"Screens"_s);
