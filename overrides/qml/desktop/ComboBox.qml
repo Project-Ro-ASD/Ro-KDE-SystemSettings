@@ -87,7 +87,9 @@ T.ComboBox {
 
         text: controlRoot.editable ? controlRoot.editText : elidedTextMetrics.elidedText
         font: controlRoot.font
-        color: controlRoot.enabled ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
+        // The field itself is disabled unless editable, so its own Kirigami.Theme is always the
+        // disabled palette; take the colours from the combo box.
+        color: controlRoot.enabled ? controlRoot.Kirigami.Theme.textColor : controlRoot.Kirigami.Theme.disabledTextColor
         verticalAlignment: Text.AlignVCenter
 
         enabled: controlRoot.editable

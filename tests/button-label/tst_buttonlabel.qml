@@ -26,6 +26,8 @@ Item {
         RoToolButton { id: toolButton; text: "&Tools"; property int hits: 0; onClicked: hits++ }
         RoToolButton { id: menuButton; text: "Menu"; Accessible.role: Accessible.ButtonMenu }
         RoToolButton { id: disabledTool; text: "Off"; Accessible.role: Accessible.ButtonMenu; enabled: false }
+        RoComboBox { id: combo; model: ["Image", "Color"] }
+        RoComboBox { id: disabledCombo; model: ["Image", "Color"]; enabled: false }
         // A narrowing layout, as DialogButtonBox does; must not loop on "width".
         RowLayout {
             width: 80
@@ -86,6 +88,16 @@ Item {
             tryCompare(plainButton, "hits", 1);
             press(toolButton);
             tryCompare(toolButton, "hits", 1);
+        }
+
+        function test_comboBoxTextColor() {
+            // An enabled, non-editable combo box must not look disabled. Its text field is
+            // disabled, and KDE's theme gives a disabled item other colours (Kirigami's
+            // built-in theme used here does not): simulate that.
+            combo.contentItem.Kirigami.Theme.inherit = false;
+            combo.contentItem.Kirigami.Theme.textColor = "#ff0000";
+            compare(combo.contentItem.color, combo.Kirigami.Theme.textColor);
+            compare(disabledCombo.contentItem.color, disabledCombo.Kirigami.Theme.disabledTextColor);
         }
 
         function test_colors() {

@@ -28,6 +28,7 @@ def main():
         work = Path(work)
         shutil.copy(ROOT / "overrides/qml/desktop/Button.qml", work / "RoButton.qml")
         shutil.copy(ROOT / "overrides/qml/desktop/ToolButton.qml", work / "RoToolButton.qml")
+        shutil.copy(ROOT / "overrides/qml/desktop/ComboBox.qml", work / "RoComboBox.qml")
         shutil.copy(ROOT / "tests/button-label/tst_buttonlabel.qml", work / "tst_buttonlabel.qml")
         env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
         result = subprocess.run([runner(), "-input", str(work)], env=env,

@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.3
+Version:        0.4.4
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,9 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Mon Dec 21 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.4-1.roasd1
+- Combo boxes that are enabled no longer look disabled (grey text).
+
 * Mon Dec 21 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.3-1.roasd1
 - Boot screen: the accent colour tints only the waves, the menu selection, the
   scroll bar and the Ro ring; the sky and the moon keep their colours.
