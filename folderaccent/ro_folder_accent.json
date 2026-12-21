@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Description": "Redraws folder previews on the desktop when the accent colour changes",
+        "Description[tr]": "Vurgu rengi değişince masaüstündeki klasör önizlemelerini yeniden çizer",
+        "Name": "Ro Folder Preview Accent",
+        "Name[tr]": "Ro Klasör Önizleme Vurgusu"
+    },
+    "X-KDE-Kded-autoload": true,
+    "X-KDE-Kded-load-on-demand": false,
+    "X-KDE-Kded-phase": 1
+}
