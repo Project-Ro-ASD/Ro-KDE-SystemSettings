@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.0
+Version:        0.4.1
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -117,6 +117,10 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Mon Dec 21 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.1-1.roasd1
+- Folders with files in them on the desktop follow the accent colour: the
+  ro_folder_accent KDED module redraws the previews when it changes (Ro-Theme #97).
+
 * Sun Dec 20 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.0-1.roasd1
 - Boot Screen page (Colors & Themes): background of the Ro GRUB theme, the Ro
   picture, tinted with the accent colour or the user's own picture, with a preview;
