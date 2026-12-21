@@ -58,17 +58,28 @@ provides `/usr/share/ro-plasma-login/preview/` (`LockScreenPreview.qml`,
 
 ## Boot screen
 
-`kcm_ro_bootscreen` sets the background of the Ro GRUB theme (ro-theme,
-`ro-grub-theme enable`): the Ro picture, the Ro picture tinted with the accent
-colour (the dark ramp of the Ro wallpaper tint) or the user's own picture, scaled
-and cropped to `GRUB_GFXMODE` (1920×1080 when unset). The page makes a baseline
-JPEG itself and Apply runs `org.projectro.bootscreen.apply` (administrator). The
-helper never decodes images and runs no commands; it checks the JPEG markers and
-the size (8 MiB) and writes only:
+`kcm_ro_bootscreen` sets the background and accent menu art of the Ro GRUB
+theme (ro-theme, `ro-grub-theme enable`): the Ro picture, the Ro picture with
+only the waves recoloured to the accent colour (OKLab, lightness kept, sky and
+moon untouched; warm gold lines preserved) or the user's own picture, scaled
+and cropped to `GRUB_GFXMODE` (1920×1080 when unset). In accent mode the page
+also recolours the selected-row box (`select_*.png`), the scrollbar thumb
+(`scrollbar_thumb_*.png`) and the Ro ring icons
+(`icons/{ro,fedora,gnu-linux,linux}.png`), raising the ring lightness when its
+contrast against the selected box over the sky is below 3:1. The page makes a
+baseline JPEG and 8-bit non-interlaced RGBA PNGs itself and Apply runs
+`org.projectro.bootscreen.apply` (administrator). The helper never decodes
+images and runs no commands; it checks the JPEG markers and size (8 MiB), checks
+each PNG against a fixed filename list (`MenuArtFiles`), structure and size
+(1–64 px, 32 KiB, allowed chunks only), refuses symlinked target files and
+sub-folders, and writes only:
 
-- `/boot/grub2/themes/ro/bg.jpg` (the file `theme.txt` names; no `grub2-mkconfig`),
-- `/var/lib/ro-boot-screen/background.jpg`, which `ro-grub-theme enable` puts back
-  after copying the packaged theme again (removed for the Ro picture),
+- `/var/lib/ro-boot-screen/background.jpg` and `/var/lib/ro-boot-screen/menu/`
+  (the fixed list), which `ro-grub-theme enable` puts back after copying the
+  packaged theme again (removed when switching back to Ro or custom modes),
+- `/boot/grub2/themes/ro/bg.jpg` (the file `theme.txt` names; no `grub2-mkconfig`)
+  and the fixed list of menu art PNGs (restored from the packaged theme in Ro
+  and custom modes),
 - `/etc/xdg/ro-boot-screenrc` `[Grub]` `Background=ro|accent|custom`, `AccentColor`.
 
 When the accent changes after the boot screen was tinted the page offers to apply

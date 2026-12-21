@@ -22,6 +22,10 @@ class RoBootScreenKcm : public KQuickConfigModule
     Q_PROPERTY(QString mode READ mode WRITE setMode NOTIFY changed)
     Q_PROPERTY(QUrl customImage READ customImage WRITE setCustomImage NOTIFY changed)
     Q_PROPERTY(QUrl preview READ preview NOTIFY previewChanged)
+    Q_PROPERTY(QColor accentColor READ accentColor NOTIFY previewChanged)
+    Q_PROPERTY(QUrl roIcon READ roIcon NOTIFY previewChanged)
+    Q_PROPERTY(QUrl recoveryIcon READ recoveryIcon CONSTANT)
+    Q_PROPERTY(QUrl uefiIcon READ uefiIcon CONSTANT)
     // A picture is chosen now or was applied before.
     Q_PROPERTY(bool hasCustomImage READ hasCustomImage NOTIFY changed)
     Q_PROPERTY(QSize screenSize READ screenSize CONSTANT)
@@ -39,6 +43,10 @@ public:
     QUrl customImage() const;
     void setCustomImage(const QUrl &url);
     QUrl preview() const;
+    QColor accentColor() const;
+    QUrl roIcon() const;
+    QUrl recoveryIcon() const;
+    QUrl uefiIcon() const;
     bool hasCustomImage() const;
     QSize screenSize() const;
     bool themeEnabled() const;
@@ -72,7 +80,9 @@ private:
     QUrl m_customImage;
     bool m_dirty = false;
     QImage m_rendered;
+    QColor m_previewAccent;
     QUrl m_preview;
+    QUrl m_roIcon;
     int m_previewSerial = 0;
     QString m_errorText;
     bool m_notAuthorized = false;

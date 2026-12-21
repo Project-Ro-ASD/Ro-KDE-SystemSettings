@@ -93,6 +93,26 @@ QUrl RoBootScreenKcm::preview() const
     return m_preview;
 }
 
+QColor RoBootScreenKcm::accentColor() const
+{
+    return m_previewAccent.isValid() ? m_previewAccent : currentAccent();
+}
+
+QUrl RoBootScreenKcm::roIcon() const
+{
+    return m_roIcon;
+}
+
+QUrl RoBootScreenKcm::recoveryIcon() const
+{
+    return QUrl::fromLocalFile(QString::fromLatin1(RoBootScreen::PackagedThemeDir) + u"/icons/recovery.png"_s);
+}
+
+QUrl RoBootScreenKcm::uefiIcon() const
+{
+    return QUrl::fromLocalFile(QString::fromLatin1(RoBootScreen::PackagedThemeDir) + u"/icons/uefi-firmware.png"_s);
+}
+
 bool RoBootScreenKcm::hasCustomImage() const
 {
     return !m_customImage.isEmpty() || (m_savedMode == u"custom"_s && QFile::exists(QString::fromLatin1(RoBootScreen::StateBackground)));
@@ -154,26 +174,47 @@ QImage RoBootScreenKcm::render() const
     }
     const QImage packaged = readImage(QString::fromLatin1(RoBootScreen::PackagedBackground));
     if (m_mode == u"accent"_s) {
-        return RoBootScreen::tinted(RoBootScreen::cover(packaged, size), currentAccent());
+        // Find horizon and recolour waves on the packaged picture before scaling.
+        return RoBootScreen::cover(RoBootScreen::accentWaves(packaged, currentAccent()), size);
     }
     return RoBootScreen::cover(packaged, size);
 }
 
 void RoBootScreenKcm::updatePreview()
 {
+    m_previewAccent = currentAccent();
     m_rendered = render();
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + u"/ro-boot-screen"_s;
     QDir().mkpath(dir);
     // A new name each time so the QML Image does not show its cached copy.
-    for (const QString &old : QDir(dir).entryList({u"preview-*.jpg"_s}, QDir::Files)) {
+    for (const QString &old : QDir(dir).entryList({u"preview-*.jpg"_s, u"icon-ro-*.png"_s}, QDir::Files)) {
         QFile::remove(dir + u'/' + old);
     }
+    const int serial = ++m_previewSerial;
     if (m_rendered.isNull()) {
         m_preview = QUrl();
     } else {
-        const QString path = u"%1/preview-%2.jpg"_s.arg(dir).arg(++m_previewSerial);
+        const QString path = u"%1/preview-%2.jpg"_s.arg(dir).arg(serial);
         m_rendered.scaledToWidth(960, Qt::SmoothTransformation).save(path, "jpeg", 85);
         m_preview = QUrl::fromLocalFile(path);
+    }
+    if (m_mode == u"accent"_s) {
+        const QByteArray iconBytes = RoBootScreen::menuArt(m_previewAccent).value(u"icons/ro.png"_s);
+        if (!iconBytes.isEmpty()) {
+            const QString iconPath = u"%1/icon-ro-%2.png"_s.arg(dir).arg(serial);
+            QFile file(iconPath);
+            if (file.open(QIODevice::WriteOnly)) {
+                file.write(iconBytes);
+                file.close();
+                m_roIcon = QUrl::fromLocalFile(iconPath);
+            } else {
+                m_roIcon = QUrl();
+            }
+        } else {
+            m_roIcon = QUrl();
+        }
+    } else {
+        m_roIcon = QUrl::fromLocalFile(QString::fromLatin1(RoBootScreen::PackagedThemeDir) + u"/icons/ro.png"_s);
     }
     Q_EMIT previewChanged();
 }
@@ -220,6 +261,17 @@ void RoBootScreenKcm::save()
     const QString accent = accentString(currentAccent());
     if (m_mode == u"accent"_s) {
         action.addArgument(u"accent"_s, accent);
+        const QMap<QString, QByteArray> art = RoBootScreen::menuArt(currentAccent());
+        QVariantMap artMap;
+        for (auto it = art.cbegin(); it != art.cend(); ++it) {
+            if (!RoBootScreen::looksLikeSmallPng(it.value())) {
+                setErrorText(i18ndc("kcm_ro_bootscreen", "@info:status", "The image could not be prepared for the boot screen."));
+                setNeedsSave(true);
+                return;
+            }
+            artMap.insert(it.key(), it.value());
+        }
+        action.addArgument(u"menuArt"_s, artMap);
     }
     if (m_mode != u"ro"_s) {
         const QByteArray jpeg = RoBootScreen::encodeJpeg(m_rendered);
