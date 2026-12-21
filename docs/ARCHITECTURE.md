@@ -18,6 +18,7 @@ without forking System Settings and without interposing on it.
 | Ro icons | `icons/hicolor/scalable/apps/ro-settings-*.svg` | Papirus-style icons for the Ro pages and for stock pages that had none of their own; installed to hicolor. `overrides/skin-groups.json` placement `icon` and the category files give every sidebar page its own picture; `tests/settings-tree/icon-duplicates.py` checks it on a Ro system. |
 | Boot screen background | `bootscreen/`, `kcm/bootscreen/` | KAuth helper `org.projectro.bootscreen` (administrator) writing only the Ro GRUB background; see `docs/RO-SETTINGS-PAGE.md`. |
 | Login screen accent sync | `loginscreen/` | KAuth helper `org.projectro.loginscreen` (save: admin; syncaccent: active session) and the `ro_login_accent` KDED module; see `docs/RO-SETTINGS-PAGE.md`. |
+| Folder preview accent | `folderaccent/` | `ro_folder_accent` KDED module: redraws the desktop's folder previews when the accent colour changes (Ro-Theme #97), through Plasma's scripting interface. |
 | Packaging | `packaging/fedora/` | `plasma-systemsettings` (Fedora name, `.roasdN` release) and `ro-kde-systemsettings`. |
 
 ## How the screens are loaded
