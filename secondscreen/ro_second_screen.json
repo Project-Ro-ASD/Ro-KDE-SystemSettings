@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Description": "Gives a newly connected screen the Ro panel and the wallpaper of the main screen",
+        "Description[tr]": "Yeni bağlanan ekrana Ro panelini ve ana ekranın duvar kâğıdını verir",
+        "Name": "Ro Second Screen",
+        "Name[tr]": "Ro İkinci Ekran"
+    },
+    "X-KDE-Kded-autoload": true,
+    "X-KDE-Kded-load-on-demand": false,
+    "X-KDE-Kded-phase": 1
+}

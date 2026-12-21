@@ -18,6 +18,7 @@ include(GNUInstallDirs)
 add_subdirectory(loginscreen)
 add_subdirectory(bootscreen)
 add_subdirectory(folderaccent)
+add_subdirectory(secondscreen)
 add_subdirectory(splashbackground)
 add_subdirectory(kcm)
 

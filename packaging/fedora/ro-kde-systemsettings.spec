@@ -103,6 +103,7 @@ done
 # Login screen accent sync (KAuth helper, polkit actions, KDED module)
 %{_libdir}/qt6/plugins/kf6/kded/ro_login_accent.so
 %{_libdir}/qt6/plugins/kf6/kded/ro_folder_accent.so
+%{_libdir}/qt6/plugins/kf6/kded/ro_second_screen.so
 %{_libdir}/qt6/plugins/kf6/kded/ro_splash_background.so
 %{_libexecdir}/kf6/kauth/ro_loginscreen_helper
 %{_datadir}/dbus-1/system.d/org.projectro.loginscreen.conf
