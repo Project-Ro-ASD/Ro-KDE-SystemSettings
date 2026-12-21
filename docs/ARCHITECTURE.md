@@ -19,6 +19,7 @@ without forking System Settings and without interposing on it.
 | Boot screen background | `bootscreen/`, `kcm/bootscreen/` | KAuth helper `org.projectro.bootscreen` (administrator) writing only the Ro GRUB background, the fixed list of accent menu art PNGs, their state copies in `/var/lib/ro-boot-screen/`, and `/etc/xdg/ro-boot-screenrc`; see `docs/RO-SETTINGS-PAGE.md`. |
 | Login screen accent sync | `loginscreen/` | KAuth helper `org.projectro.loginscreen` (save: admin; syncaccent: active session) and the `ro_login_accent` KDED module; see `docs/RO-SETTINGS-PAGE.md`. |
 | Folder preview accent | `folderaccent/` | `ro_folder_accent` KDED module: redraws the desktop's folder previews when the accent colour changes (Ro-Theme #97), through Plasma's scripting interface. |
+| Second screen | `secondscreen/` | `ro_second_screen` KDED module: on a Ro desktop, gives each newly connected screen the Ro panel (`org.ro.desktop` template) and the wallpaper of the main screen, once per screen, through Plasma's scripting interface. |
 | Splash background | `splashbackground/` | `ro_splash_background` KDED module: prepares the blurred/tinted background and accent-recoloured logo sheet under `<GenericCacheLocation>/ro-splash/` for the Ro login splash screen; `splashimages.{h,cpp}` contains plain Qt Core/Gui image helpers. |
 | Packaging | `packaging/fedora/` | `plasma-systemsettings` (Fedora name, `.roasdN` release) and `ro-kde-systemsettings`. |
 
