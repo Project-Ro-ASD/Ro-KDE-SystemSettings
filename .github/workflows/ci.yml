@@ -62,6 +62,9 @@ jobs:
       - name: Ro buttons (mnemonic label, Alt shortcuts, colours)
         run: python3 tests/test-button-label.py
 
+      - name: Ro forms (text of untitled entries, card width, focus line)
+        run: python3 tests/test-form-entry.py
+
       - name: Build RPM and SRPM
         run: bash tests/test-build-rpm.sh
 
