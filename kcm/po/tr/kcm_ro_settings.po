@@ -612,3 +612,7 @@ msgstr "Önyükleme ekranı arka planı değiştirilemedi."
 msgctxt "@info"
 msgid "Not applied: the password dialog was closed or authorization was refused. Press Apply to try again."
 msgstr "Uygulanmadı: parola penceresi kapatıldı ya da yetki verilmedi. Yeniden denemek için Uygula’ya basın."
+
+msgctxt "@info boot menu help"
+msgid "Enter: boot     E: edit     C: command line"
+msgstr "Enter: başlat     E: düzenle     C: komut satırı"
