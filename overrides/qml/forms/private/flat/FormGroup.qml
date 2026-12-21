@@ -15,7 +15,8 @@ FT.FormGroup {
 
     Layout.fillWidth: true
     default property alias entries: innerLayout.data
-    implicitWidth: layout.implicitWidth
+    // As in Kirigami: short entries still get a card of a readable width.
+    implicitWidth: Math.max(Platform.Units.gridUnit * 30, layout.implicitWidth)
     implicitHeight: layout.implicitHeight
 
     readonly property real __maxTextLabelWidth: 0

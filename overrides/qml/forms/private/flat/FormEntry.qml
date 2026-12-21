@@ -15,7 +15,20 @@ import org.kde.kirigami.forms.private.templates as FT
 FT.FormEntry {
     id: root
 
-    implicitWidth: mainRow.implicitWidth + Platform.Units.largeSpacing * 2
+    // The natural width of the row. It must not depend on the width the row was given:
+    // the control used to be capped at half of root.width and that cap was counted in
+    // implicitWidth, so a card of untitled entries shrank until no text was left (Proxy).
+    readonly property bool __hasTitle: titleText.text.length > 0
+    readonly property real __contentWidth: contentItem
+        ? Math.ceil(Math.max(contentItem.Layout.minimumWidth, contentItem.Layout.preferredWidth > 0 ? contentItem.Layout.preferredWidth : contentItem.implicitWidth))
+        : 0
+    readonly property real __sideItemsWidth: (leadingItemsRow.visible ? leadingItemsRow.implicitWidth + mainRow.columnSpacing : 0)
+        + (trailingItemsRow.visible ? trailingItemsRow.implicitWidth + mainRow.columnSpacing : 0)
+    readonly property real __naturalWidth: Platform.Units.largeSpacing * 2 + __sideItemsWidth
+        + (fullWidth ? Math.max(textColumn.implicitWidth, __contentWidth)
+                     : (__hasTitle ? textColumn.implicitWidth + mainRow.columnSpacing : 0) + __contentWidth)
+
+    implicitWidth: Math.max(__naturalWidth, Platform.Units.gridUnit * 20 + Platform.Units.largeSpacing * 2)
     implicitHeight: Math.max(Platform.Units.gridUnit * 2.8, mainRow.implicitHeight + Platform.Units.largeSpacing)
 
     Layout.fillWidth: true
@@ -91,10 +104,15 @@ FT.FormEntry {
         }
 
         // Sol Kolon: Başlık ve Açıklama Metni
+        // Başlık yoksa kontrol sola geçer: açıklama varsa altına iner, yoksa bu kolon
+        // kalan boşluğu doldurur.
         ColumnLayout {
-            Layout.row: 0
-            Layout.column: 1
-            Layout.fillWidth: true
+            id: textColumn
+            readonly property bool below: !root.__hasTitle && !root.fullWidth && subtitleText.text.length > 0
+            Layout.row: below ? 1 : 0
+            Layout.column: root.__hasTitle || root.fullWidth || below ? 1 : 2
+            Layout.columnSpan: below ? 2 : 1
+            Layout.fillWidth: root.__hasTitle || root.fullWidth || below || !contentItemWrapper.Layout.fillWidth
             spacing: 2
 
             QQC.Label {
@@ -106,9 +124,7 @@ FT.FormEntry {
                     if (root.contentItem && root.contentItem.KirigamiLayouts && root.contentItem.KirigamiLayouts.FormData.label) {
                         return root.contentItem.KirigamiLayouts.FormData.label;
                     }
-                    if (root.contentItem instanceof QQC.CheckBox && root.contentItem.text) {
-                        return root.contentItem.text;
-                    }
+                    // A check box draws its own text; copying it here showed it twice.
                     return "";
                 }
                 visible: text.length > 0
@@ -131,12 +147,28 @@ FT.FormEntry {
         // Sağ Kolon: Kontrol Bileşeni (Açılır kutu, kaydırıcı, anahtar/switch)
         QQC.Control {
             id: contentItemWrapper
+            // The style pads a Control by default, which would cut the text of the contentItem.
+            // It sets the four sides one by one, so "padding: 0" has no effect.
+            leftPadding: 0
+            rightPadding: 0
+            topPadding: 0
+            bottomPadding: 0
             Layout.row: root.fullWidth ? 1 : 0
-            Layout.column: root.fullWidth ? 0 : 2
+            Layout.column: root.fullWidth ? 0 : (root.__hasTitle ? 2 : 1)
             Layout.columnSpan: root.fullWidth ? 3 : 1
-            Layout.fillWidth: root.fullWidth
-            Layout.alignment: root.fullWidth ? Qt.AlignVCenter : (Qt.AlignRight | Qt.AlignVCenter)
-            Layout.preferredWidth: root.fullWidth ? -1 : (contentItem ? Math.min(contentItem.implicitWidth, root.width * 0.5) : 0)
+            Layout.fillWidth: root.fullWidth || (!root.__hasTitle && (root.contentItem?.Layout.fillWidth ?? false))
+            Layout.alignment: root.fullWidth || !root.__hasTitle ? (Qt.AlignLeft | Qt.AlignVCenter) : (Qt.AlignRight | Qt.AlignVCenter)
+            Layout.preferredWidth: {
+                if (root.fullWidth) {
+                    return -1;
+                }
+                const available = root.width - Platform.Units.largeSpacing * 2 - root.__sideItemsWidth;
+                // Next to a title: whatever the title leaves free, but never less than half.
+                const room = root.__hasTitle
+                    ? Math.max(root.width * 0.5, available - textColumn.implicitWidth - mainRow.columnSpacing)
+                    : available;
+                return Math.max(0, Math.min(root.__contentWidth, room));
+            }
             contentItem: root.contentItem
             visible: contentItem !== null
         }

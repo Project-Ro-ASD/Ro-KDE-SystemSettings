@@ -125,6 +125,7 @@ T.RadioButton {
             control: controlRoot
 
             anchors {
+                leftMargin: (controlRoot.mirrored ? contentLabel.rightPadding : contentLabel.leftPadding) - Kirigami.Units.smallSpacing / 2
                 top: parent.top
                 left: parent.left
                 bottom: parent.bottom
@@ -132,7 +133,8 @@ T.RadioButton {
                 bottomMargin: contentLabel.bottomPadding - 1
             }
 
-            width: contentLabel.implicitWidth + 2
+            width: contentLabel.paintedWidth + Kirigami.Units.smallSpacing
+            visible: controlRoot.activeFocus
         }
     }
 }
