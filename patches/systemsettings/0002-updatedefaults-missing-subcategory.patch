@@ -1,0 +1,25 @@
+Ro-ASD: do not crash after Apply when the remembered subcategory row is gone
+
+SidebarMode::updateDefaults() takes the MenuItem at activeSubCategoryRow and
+uses it without a check. Two core dumps (Apply on the Boot Screen page) ended
+there with activeCategoryRow 3, activeSubCategoryRow 8 and a null item: the
+subcategory model had no such row. Refresh all default indicators instead, as
+the function already does for the landing page. Why the model and the
+remembered row differ is not known yet.
+
+Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
+
+--- a/app/SidebarMode.cpp
++++ b/app/SidebarMode.cpp
+@@ -455,6 +455,11 @@ void SidebarMode::updateDefaults()
+         auto subCateogryIdx = d->subCategoryModel->index(d->activeSubCategoryRow, 0);
+         item = subCateogryIdx.data(Qt::UserRole).value<MenuItem *>();
+     }
++    // Ro-ASD: the subcategory model may no longer have the remembered row
++    if (!item) {
++        refreshDefaults();
++        return;
++    }
+     // In case we are updating a parent like LnF we refresh all defaults
+     if (item->isCategoryOwner() && item->parent() != rootItem()) {
+         refreshDefaults();
