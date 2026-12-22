@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.9
+Version:        0.5.0
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,10 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.5.0-1.roasd1
+- The last eight pages stay built after leaving them, so returning to them is
+  quick. Needs plasma-systemsettings roasd6; older builds ignore the setting.
+
 * Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.9-1.roasd1
 - A submenu such as Application Permissions is no longer empty when it is opened
   again after another category.
