@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.7
+Version:        0.4.8
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,12 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.8-1.roasd1
+- The clicked menu row is highlighted at once, before the page has loaded.
+- The Login Screen page opens about three times faster.
+- Search waits for a pause in typing instead of filtering on every key.
+- The Wi-Fi & Networking page loads faster (needs plasma-systemsettings roasd5).
+
 * Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.7-1.roasd1
 - Button icons no longer disappear in the dark colour scheme (Copy Text on the
   Sound page, Report a Problem).
