@@ -21,6 +21,7 @@
 #include <QString>
 #include <QStringList>
 
+class KCModule;
 class QQmlEngine;
 
 namespace RoSkin
@@ -58,6 +59,17 @@ public:
 private:
     QString m_sheet;
 };
+
+// How many left pages stay built, or 0 if this one must be closed: the skin
+// has no "pages" part, names the module in "pages.except", the module is not a
+// QML page on System Settings' own engine, or the user left it inside a
+// subpage (a new visit starts at the first page).
+int keptPages(KCModule *module);
+
+// Reads the settings of a kept page again. Not with KCModule::load(): for QML
+// pages that marks the page as "not at defaults" until the user changes
+// something.
+void returnToPage(KCModule *module);
 
 // Extra category directories, searched before the stock ones.
 QStringList categoryDirs();

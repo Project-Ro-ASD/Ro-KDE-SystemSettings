@@ -1,0 +1,149 @@
+Ro-ASD: keep left pages built
+
+System Settings destroys a page as soon as another one opens and builds it
+again on every visit. With this patch the pages allowed by the Ro skin
+manifest ("pages") stay built, hidden, up to a limit (oldest closed first). A
+kept page reads its settings again when the user returns to it.
+
+Pages are kept only on System Settings' own QML engine, see
+RoSkin::keptPages(). Without a "pages" part every page closes as in KDE.
+
+--- a/app/ModuleView.cpp
++++ b/app/ModuleView.cpp
+@@ -21,6 +21,7 @@
+ #include <QScrollArea>
+ #include <QScrollBar>
+ #include <QStyle>
++#include <QTimer>
+ #include <QVBoxLayout>
+ #include <QWhatsThis>
+ 
+@@ -126,6 +127,7 @@ public:
+     }
+     QMap<KPageWidgetItem *, KCModule *> mPages;
+     QMap<KPageWidgetItem *, QString> mPagesPluginIdMap;
++    QList<KPageWidgetItem *> mKept; // Ro-ASD: left pages that stay built, oldest first
+     KPageWidget *mPageWidget = nullptr;
+     CustomTitle *mCustomHeader = nullptr;
+     QVBoxLayout *mLayout = nullptr;
+@@ -253,15 +255,30 @@ void ModuleView::addModule(MenuItem *item, const QStringList &args)
+     const KPluginMetaData data = item->metaData();
+     if (!KAuthorized::authorizeControlModule(data.pluginId())) {
+         qWarning() << "Not authorised to load module";
++        closeModules(); // Ro-ASD: show no page, not the kept one
+         return;
+     }
+     if (data.isHidden()) {
++        closeModules();
+         return;
+     }
+ 
+     if (KPageWidgetItem *page = d->mPagesPluginIdMap.key(data.pluginId())) {
+-        activeModuleChanged(page, d->mPageWidget->currentPage());
+-        return;
++        // Ro-ASD: a kept page reads its settings again, like a new one would.
++        // Modules take arguments only when they are created.
++        if (d->mKept.removeOne(page)) {
++            if (args.isEmpty()) {
++                if (KCModule *kcm = d->mPages.value(page)) {
++                    RoSkin::returnToPage(kcm);
++                }
++                activeModuleChanged(page, nullptr);
++                return;
++            }
++            closePage(page);
++        } else {
++            activeModuleChanged(page, d->mPageWidget->currentPage());
++            return;
++        }
+     }
+ 
+     const RoSkin::StyleHold hold(data.pluginId()); // Ro-ASD: restyle some pages once, not per widget
+@@ -305,6 +322,10 @@ void ModuleView::addModule(MenuItem *item, const QStringList &args)
+     updatePageIconHeader(page);
+     // Add the new page
+     d->mPageWidget->addPage(page);
++    // Ro-ASD: with kept pages around, a new page is not selected by itself.
++    if (d->mPageWidget->currentPage() != page) {
++        activeModuleChanged(page, nullptr);
++    }
+ }
+ 
+ void ModuleView::updatePageIconHeader(KPageWidgetItem *page)
+@@ -397,8 +418,44 @@ bool ModuleView::resolveChanges(KCModule *kcm)
+     }
+ }
+ 
++void ModuleView::closePage(KPageWidgetItem *page)
++{
++    d->pageChangeSupressed = true;
++    d->mKept.removeOne(page);
++    // Delete the KCM first, see closeModules()
++    delete d->mPages.take(page);
++    d->mPagesPluginIdMap.remove(page);
++    d->mPageWidget->removePage(page);
++    d->pageChangeSupressed = false;
++}
++
++void ModuleView::leaveModule()
++{
++    KPageWidgetItem *current = d->mPageWidget->currentPage();
++    KCModule *kcm = current ? d->mPages.value(current) : nullptr;
++    const int limit = kcm ? RoSkin::keptPages(kcm) : 0;
++    if (limit <= 0) {
++        if (d->mKept.isEmpty()) {
++            closeModules();
++        } else if (current) {
++            d->authAction = KAuth::Action();
++            closePage(current);
++        }
++        return;
++    }
++    d->mKept.removeOne(current);
++    d->mKept.append(current);
++    // Closing a page takes time too: do it after the next one is on screen.
++    QTimer::singleShot(1500, this, [this, limit] {
++        while (d->mKept.size() > limit) {
++            closePage(d->mKept.constFirst());
++        }
++    });
++}
++
+ void ModuleView::closeModules()
+ {
++    d->mKept.clear();
+     d->pageChangeSupressed = true;
+     d->authAction = KAuth::Action();
+     for (auto page = d->mPagesPluginIdMap.cbegin(); page != d->mPagesPluginIdMap.cend(); ++page) {
+--- a/app/ModuleView.h
++++ b/app/ModuleView.h
+@@ -76,6 +76,10 @@ public:
+      */
+     void closeModules();
+ 
++    // Ro-ASD: leaves the active module. Pages named by the Ro skin stay built
++    // (hidden), so going back to them is quick; all others are closed.
++    void leaveModule();
++
+     void setFaceType(KPageView::FaceType type);
+ 
+     /**
+@@ -169,6 +173,7 @@ public Q_SLOTS:
+ private:
+     bool resolveChanges(KCModule *currentProxy);
+     void addModule(MenuItem *item, const QStringList &args);
++    void closePage(KPageWidgetItem *page);
+     void moduleSave(KCModule *module);
+     void updatePageIconHeader(KPageWidgetItem *page);
+     void updateButtons();
+--- a/app/SidebarMode.cpp
++++ b/app/SidebarMode.cpp
+@@ -318,7 +318,7 @@ void SidebarMode::loadModule(const QModelIndex &activeModule, const QStringList
+         return;
+     }
+ 
+-    d->moduleView->closeModules();
++    d->moduleView->leaveModule(); // Ro-ASD: some pages stay built
+ 
+     d->moduleView->loadModule(activeModule, args);
+ 

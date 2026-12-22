@@ -128,6 +128,11 @@ def main():
         if stylesheet.get("holdFor"):
             manifest["stylesheet"]["holdFor"] = stylesheet["holdFor"]
 
+    pages = config.get("pages")
+    if pages:
+        manifest["pages"] = {"keep": pages["keep"], "except": pages.get("except", []),
+                             "validated": dict(defaults, **pages.get("validated", {}))}
+
     placement = config.get("placement")
     if placement:
         manifest["placement"] = {"modules": placement["modules"],
