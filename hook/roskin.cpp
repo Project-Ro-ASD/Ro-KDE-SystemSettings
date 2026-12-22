@@ -20,12 +20,15 @@
 #include <QLoggingCategory>
 #include <QQmlAbstractUrlInterceptor>
 #include <QQmlEngine>
+#include <QQuickItem>
+#include <QQuickWidget>
 #include <QSet>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QUrl>
 
+#include <KCModule>
 #include <KLocalizedString>
 #include <kcoreaddons.h>
 
@@ -83,6 +86,7 @@ struct Manifest {
     QJsonObject categories;
     QJsonObject stylesheet;
     QJsonObject placement;
+    QJsonObject pages;
 };
 
 QString majorMinor(const QString &version)
@@ -215,8 +219,9 @@ Manifest &manifest(const QString &plasmaVersion = {})
     m.categories = root.value(QStringLiteral("categories")).toObject();
     m.stylesheet = root.value(QStringLiteral("stylesheet")).toObject();
     m.placement = root.value(QStringLiteral("placement")).toObject();
+    m.pages = root.value(QStringLiteral("pages")).toObject();
     // Optional parts are checked against the same running versions.
-    for (QJsonObject *part : {&m.translations, &m.categories, &m.stylesheet, &m.placement}) {
+    for (QJsonObject *part : {&m.translations, &m.categories, &m.stylesheet, &m.placement, &m.pages}) {
         if (!part->isEmpty()) {
             const QString reason = checkVersions(part->value(QStringLiteral("validated")).toObject(), running);
             part->insert(QStringLiteral("active"), reason.isEmpty());
@@ -521,6 +526,46 @@ StyleHold::~StyleHold()
     if (!m_sheet.isEmpty()) {
         qApp->setStyleSheet(m_sheet);
     }
+}
+
+namespace
+{
+QObject *qmlRoot(KCModule *module)
+{
+    const auto *view = module->widget()->findChild<QQuickWidget *>();
+    return view ? view->rootObject() : nullptr;
+}
+}
+
+void returnToPage(KCModule *module)
+{
+    const QObject *root = qmlRoot(module);
+    auto *page = root ? qobject_cast<KAbstractConfigModule *>(root->property("kcm").value<QObject *>()) : nullptr;
+    if (page) {
+        page->load();
+    } else {
+        module->load();
+    }
+}
+
+int keptPages(KCModule *module)
+{
+    const QJsonObject &part = manifest().pages;
+    if (!part.value(QStringLiteral("active")).toBool()
+        // Widget pages (kcm_networkmanagement) may bring their own QML engine. Qt's
+        // composite types are shared by the whole process: while such an engine
+        // lives, pages loaded later fail with "Cannot assign object of type ...".
+        || !module->inherits("KCModuleQml")
+        || part.value(QStringLiteral("except")).toArray().contains(module->metaData().pluginId())) {
+        return 0;
+    }
+    if (const QObject *root = qmlRoot(module)) {
+        const auto *stack = root->property("pageStack").value<QObject *>();
+        if (stack && stack->property("depth").toInt() > 1) {
+            return 0;
+        }
+    }
+    return part.value(QStringLiteral("keep")).toInt();
 }
 
 QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules)

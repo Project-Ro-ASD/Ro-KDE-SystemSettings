@@ -56,6 +56,11 @@
     "file": "overrides/theme/tabs.qss",
     "holdFor": ["kcm_networkmanagement"]
   },
+  "pages": {
+    "comment": "Left pages stay built so that returning to them is quick: at most \"keep\" pages, the oldest closes first. \"except\" names pages that are always built again: the landing page shows usage data that its load() does not refresh, and the default applications page shows needless file type warnings when it loads twice.",
+    "keep": 8,
+    "except": ["kcm_landingpage", "kcm_componentchooser"]
+  },
   "placement": {
     "comment": "Ro sidebar order (2026-12-15): Tez Ayarlar, Bağlantılar, Donanım, Görünüş ve Stil, Uygulamalar ve Pencereler, Çalışma Alanı, Erişilebilirlik, Güvenlik ve Gizlilik, Dil ve Zaman, Sistem. Modules listed here get this parent category and weight instead of the ones in their KDE metadata. \"icon\" (hook 2) gives a module a Ro icon so that no two pages in the sidebar share one.",
     "modules": {

@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[3]
 # roasd3: hook 2, Ro icons for modules in the placement part.
 # roasd4: patch 0002, no crash after Apply when the subcategory row is gone.
 # roasd5: style sheet lifted while the network page is built.
-RELEASE_TAG = "roasd5"
+# roasd6: patch 0003, left pages stay built and open quickly again.
+RELEASE_TAG = "roasd6"
 
 
 def hook_version():
@@ -86,7 +87,8 @@ def main():
              "- Ro-ASD rebuild: Ro skin hook (Ro-KDE-SystemSettings)\n"
              "- The Ro QML mirror is kept in ~/.cache, so pages are compiled once, not on every start\n"
              "- Hook 2: the Ro skin can give modules their own icon\n"
-             "- No crash after Apply when the remembered subcategory row is gone\n\n")
+             "- No crash after Apply when the remembered subcategory row is gone\n"
+             "- Pages stay built after leaving them, so returning to them is quick\n\n")
     spec = replace_once(spec, "%changelog\n", "%changelog\n" + entry)
 
     spec_path.write_text(spec)
