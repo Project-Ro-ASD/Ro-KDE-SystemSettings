@@ -64,8 +64,14 @@ KCM.SimpleKCM {
         && root.presetValues.indexOf(root.currentValue) === -1 && root.decode(root.currentValue) !== null
 
     Kirigami.FormLayout {
-        RowLayout {
+        // One line when there is room; wraps in a narrow window or at a high scale.
+        Flow {
+            readonly property int count: root.choices.length + 3
+
             Kirigami.FormData.label: i18nc("@label", "Secondary color:")
+            Layout.fillWidth: true
+            Layout.preferredWidth: count * root.colorCircleSize + (count - 1) * spacing
+            Layout.maximumWidth: Layout.preferredWidth
             spacing: Kirigami.Units.smallSpacing
 
             KCM.SettingStateBinding {

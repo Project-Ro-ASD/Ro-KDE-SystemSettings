@@ -139,6 +139,7 @@ KCM.SimpleKCM {
 
                 QQC2.Slider {
                     id: opacitySlider
+                    Accessible.name: i18nc("@label:slider", "Glass opacity:")
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 12
                     enabled: !root.opacityFollowsMenu
                     from: 20

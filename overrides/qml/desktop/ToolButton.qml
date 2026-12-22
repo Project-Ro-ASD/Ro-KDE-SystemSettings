@@ -32,7 +32,7 @@ T.ToolButton {
         implicitBackgroundWidth : implicitHeight) + leftInset + rightInset,
         implicitContentWidth + leftPadding + rightPadding))
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
-                             implicitContentHeight + topPadding + bottomPadding)
+                             Math.max(implicitContentHeight, __hasIcon ? icon.height : 0) + topPadding + bottomPadding)
 
     baselineOffset: contentItem ? contentItem.y + contentItem.baselineOffset : 0
 
@@ -94,30 +94,55 @@ T.ToolButton {
         }
     }
 
+    // Ro: IconLabel reads the theme's SVG as it is, so a monochrome icon without "-symbolic"
+    // in its name (edit-copy, list-add) kept its dark ink on dark buttons. Those names are
+    // drawn by Kirigami.Icon, which applies the colour scheme and leaves full-colour icons
+    // (Papirus) alone; IconLabel only keeps the room for them.
+    readonly property bool __hasIcon: display !== T.AbstractButton.TextOnly && icon.name !== ""
+        && !String(icon.name).endsWith("-symbolic") && Qt.colorEqual(icon.color, "transparent")
+    readonly property bool __iconAbove: display === T.AbstractButton.TextUnderIcon && text !== ""
+    readonly property real __iconRoom: !__hasIcon || __iconAbove ? 0
+        : icon.width + (display === T.AbstractButton.IconOnly || text === "" ? 0 : spacing)
+    readonly property real __iconRoomAbove: __hasIcon && __iconAbove ? icon.height + spacing : 0
+
     contentItem: QQC2Impl.IconLabel {
         spacing: controlRoot.spacing
         mirrored: controlRoot.mirrored
         display: controlRoot.display
+        // IconLabel's MnemonicLabel parses "&" itself: underlines the letter, "&&" is "&".
 
-        // Ro: field by field, so that only symbolic icons follow the text colour.
-        // Full-colour icons (Papirus) are never tinted, or they turn into a solid
-        // square; a symbolic icon kept its dark ink on dark buttons before
-        // ("Görünüşü Yapılandır…"). Writing the control's icon.color would loop
-        // with buttons that take their icon from an action.
-        icon.name: controlRoot.icon.name
-        icon.source: controlRoot.icon.source
+        // Ro: field by field; writing the control's icon.color would loop with buttons that
+        // take their icon from an action. Symbolic icons follow the text colour.
+        icon.name: controlRoot.__hasIcon ? "" : controlRoot.icon.name
+        icon.source: controlRoot.__hasIcon ? "" : controlRoot.icon.source
         icon.width: controlRoot.icon.width
         icon.height: controlRoot.icon.height
         icon.cache: controlRoot.icon.cache
         icon.color: Qt.colorEqual(controlRoot.icon.color, "transparent")
             ? (String(controlRoot.icon.name).endsWith("-symbolic") ? controlRoot.__contentColor : "transparent")
             : controlRoot.icon.color
-        // IconLabel's MnemonicLabel parses "&" itself: underlines the letter, "&&" is "&".
+
+        leftPadding: controlRoot.mirrored ? 0 : controlRoot.__iconRoom
+        rightPadding: controlRoot.mirrored ? controlRoot.__iconRoom : 0
+        topPadding: controlRoot.__iconRoomAbove
         text: controlRoot.text
         font: controlRoot.font
         color: controlRoot.__contentColor
-        // Ro: no defaultIconColor; tinting paints full-colour icons (e.g. Papirus preferences-desktop) as a solid square.
-        // Monochrome Ro icons already follow the colour scheme through the icon engine.
+
+        Kirigami.Icon {
+            // IconLabel centres its content; the icon goes in the room left before the text.
+            readonly property real start: Math.max(0, (parent.width - parent.implicitWidth) / 2)
+            visible: controlRoot.__hasIcon
+            width: controlRoot.icon.width
+            height: controlRoot.icon.height
+            x: Math.round(controlRoot.__iconAbove ? (parent.width - width) / 2
+                : controlRoot.mirrored ? parent.width - width - start : start)
+            y: Math.round(controlRoot.__iconAbove ? Math.max(0, (parent.height - parent.implicitHeight) / 2)
+                : (parent.height - height) / 2)
+            source: controlRoot.__hasIcon ? controlRoot.icon.name : ""
+            fallback: ""
+            color: controlRoot.__contentColor
+        }
     }
 
     indicator: Kirigami.Icon {

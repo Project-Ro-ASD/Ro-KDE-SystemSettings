@@ -28,6 +28,9 @@ Item {
         RoToolButton { id: disabledTool; text: "Off"; Accessible.role: Accessible.ButtonMenu; enabled: false }
         RoComboBox { id: combo; model: ["Image", "Color"] }
         RoComboBox { id: disabledCombo; model: ["Image", "Color"]; enabled: false }
+        RoButton { id: iconButton; text: "Copy"; icon.name: "edit-copy" }
+        RoButton { id: textButton; text: "Copy" }
+        RoToolButton { id: iconOnlyTool; text: "Copy"; icon.name: "edit-copy"; icon.width: 48; icon.height: 48; display: RoToolButton.IconOnly }
         // A narrowing layout, as DialogButtonBox does; must not loop on "width".
         RowLayout {
             width: 80
@@ -77,6 +80,25 @@ Item {
                    explicitButton.contentItem.implicitWidth + " < " + applyMetrics.advanceWidth);
             // Whole pixels: a layout never gives the button less than its text needs.
             compare(explicitButton.implicitWidth, Math.ceil(explicitButton.implicitWidth));
+        }
+
+        function iconOf(button) {
+            return Array.from(button.contentItem.children).find(child => child.hasOwnProperty("isMask"));
+        }
+
+        function test_icon() {
+            // A plain icon name follows the text colour through the colour scheme, not as a mask.
+            const icon = iconOf(iconButton);
+            verify(icon.visible);
+            compare(icon.source, "edit-copy");
+            verify(!icon.isMask);
+            compare(icon.color, iconButton.Kirigami.Theme.textColor);
+            verify(!iconOf(textButton).visible);
+            // Room for the icon and the gap; the icon does not cover the text.
+            compare(iconButton.contentItem.implicitWidth, textButton.contentItem.implicitWidth + iconButton.icon.width + iconButton.spacing);
+            verify(icon.x >= 0 && icon.x + icon.width + iconButton.spacing <= iconButton.contentItem.width);
+            // Icon only: as large as the icon asks for.
+            verify(iconOnlyTool.implicitHeight >= 48 && iconOnlyTool.contentItem.implicitWidth === 48);
         }
 
         function test_shortcuts() {
