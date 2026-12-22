@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.8
+Version:        0.4.9
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,12 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.9-1.roasd1
+- A submenu such as Application Permissions is no longer empty when it is opened
+  again after another category.
+- Forward no longer leads to a menu of the previous category.
+- Tabs on the Wi-Fi & Networking page have round corners.
+
 * Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.8-1.roasd1
 - The clicked menu row is highlighted at once, before the page has loaded.
 - The Login Screen page opens about three times faster.
