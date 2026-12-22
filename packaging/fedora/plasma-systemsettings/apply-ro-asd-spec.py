@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[3]
 # roasd2: QML mirror in a persistent cache (QML disk cache works across runs).
 # roasd3: hook 2, Ro icons for modules in the placement part.
 # roasd4: patch 0002, no crash after Apply when the subcategory row is gone.
-RELEASE_TAG = "roasd4"
+# roasd5: style sheet lifted while the network page is built.
+RELEASE_TAG = "roasd5"
 
 
 def hook_version():
