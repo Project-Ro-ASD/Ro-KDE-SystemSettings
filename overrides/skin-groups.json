@@ -53,7 +53,8 @@
     "dir": "overrides/metadata/categories"
   },
   "stylesheet": {
-    "file": "overrides/theme/tabs.qss"
+    "file": "overrides/theme/tabs.qss",
+    "holdFor": ["kcm_networkmanagement"]
   },
   "placement": {
     "comment": "Ro sidebar order (2026-12-15): Tez Ayarlar, Bağlantılar, Donanım, Görünüş ve Stil, Uygulamalar ve Pencereler, Çalışma Alanı, Erişilebilirlik, Güvenlik ve Gizlilik, Dil ve Zaman, Sistem. Modules listed here get this parent category and weight instead of the ones in their KDE metadata. \"icon\" (hook 2) gives a module a Ro icon so that no two pages in the sidebar share one.",

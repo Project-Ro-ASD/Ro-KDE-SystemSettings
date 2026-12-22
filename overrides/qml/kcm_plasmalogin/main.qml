@@ -21,6 +21,12 @@ import org.kde.private.kcms.plasmalogin
 KCM.SimpleKCM {
     id: root
 
+    // Ro: every kcm.settings and kcm.userModel read makes the KCM parse all
+    // plasmalogin configuration files again (plasma-login-manager 6.8.4).
+    // Both objects live as long as the KCM, so read them once.
+    readonly property var loginSettings: kcm.settings
+    readonly property var loginUsers: kcm.userModel
+
     implicitHeight: Kirigami.Units.gridUnit * 45
     implicitWidth: Kirigami.Units.gridUnit * 42
 
@@ -164,19 +170,19 @@ KCM.SimpleKCM {
 
                     QQC2.Switch {
                         id: autologinBox
-                        checked: kcm.settings.user != ""
+                        checked: root.loginSettings.user != ""
                         KCM.SettingHighlighter {
-                            highlight: (kcm.settings.user != "" && kcm.settings.defaultUser == "") ||
-                                        (kcm.settings.user == "" && kcm.settings.defaultUser != "")
+                            highlight: (root.loginSettings.user != "" && root.loginSettings.defaultUser == "") ||
+                                        (root.loginSettings.user == "" && root.loginSettings.defaultUser != "")
                         }
                         onToggled: {
                             if (checked) {
                                 // Plasma 6.8 (plasma-login-manager 5cbc989): store the user name, prefer the current user
-                                kcm.settings.user = autologinUser.indexOfValue(kcm.currentUser) !== -1 ? kcm.currentUser : autologinUser.valueAt(0)
-                                kcm.settings.session = autologinSession.valueAt(0)
+                                root.loginSettings.user = autologinUser.indexOfValue(kcm.currentUser) !== -1 ? kcm.currentUser : autologinUser.valueAt(0)
+                                root.loginSettings.session = autologinSession.valueAt(0)
                             } else {
-                                kcm.settings.user = ""
-                                kcm.settings.session = ""
+                                root.loginSettings.user = ""
+                                root.loginSettings.session = ""
                             }
                             autologinMessage.visible = checked && kcm.KDEWalletAvailable();
                         }
@@ -208,22 +214,22 @@ KCM.SimpleKCM {
                     QQC2.ComboBox {
                         id: autologinUser
                         implicitWidth: Kirigami.Units.gridUnit * 14
-                        model: kcm.userModel
+                        model: root.loginUsers
                         textRole: "display"
                         valueRole: "name"
-                        onActivated: kcm.settings.user = currentValue
+                        onActivated: root.loginSettings.user = currentValue
                         KCM.SettingStateBinding {
                             visible: autologinBox.checked
-                            configObject: kcm.settings
+                            configObject: root.loginSettings
                             settingName: "User"
                             extraEnabledConditions: autologinBox.checked
                         }
                         Component.onCompleted: updateSelectedUser()
                         function updateSelectedUser() {
-                            currentIndex = indexOfValue(kcm.settings.user);
+                            currentIndex = indexOfValue(root.loginSettings.user);
                         }
                         Connections {
-                            target: kcm.settings
+                            target: root.loginSettings
                             function onUserChanged() { autologinUser.updateSelectedUser(); }
                         }
                     }
@@ -257,19 +263,19 @@ KCM.SimpleKCM {
                         model: kcm.sessionModel
                         textRole: "display"
                         valueRole: "fileName"
-                        onActivated: kcm.settings.session = currentValue
+                        onActivated: root.loginSettings.session = currentValue
                         KCM.SettingStateBinding {
                             visible: autologinBox.checked
-                            configObject: kcm.settings
+                            configObject: root.loginSettings
                             settingName: "Session"
                             extraEnabledConditions: autologinBox.checked
                         }
                         Component.onCompleted: updateCurrentIndex()
                         function updateCurrentIndex() {
-                            currentIndex = indexOfValue(kcm.settings.session);
+                            currentIndex = indexOfValue(root.loginSettings.session);
                         }
                         Connections {
-                            target: kcm.settings
+                            target: root.loginSettings
                             function onSessionChanged() { autologinSession.updateCurrentIndex(); }
                         }
                     }
@@ -298,10 +304,10 @@ KCM.SimpleKCM {
                     }
 
                     QQC2.Switch {
-                        checked: kcm.settings.relogin
-                        onToggled: kcm.settings.relogin = checked
+                        checked: root.loginSettings.relogin
+                        onToggled: root.loginSettings.relogin = checked
                         KCM.SettingStateBinding {
-                            configObject: kcm.settings
+                            configObject: root.loginSettings
                             settingName: "Relogin"
                             extraEnabledConditions: autologinBox.checked
                         }
@@ -384,10 +390,10 @@ KCM.SimpleKCM {
                             QQC2.ButtonGroup.group: preselectedUserGroup
                             autoExclusive: false
                             text: i18nc("@option:radio", "Last logged-in user")
-                            checked: kcm.settings.preselectedUser == ""
-                            onToggled: { if (checked) kcm.settings.preselectedUser = ""; }
+                            checked: root.loginSettings.preselectedUser == ""
+                            onToggled: { if (checked) root.loginSettings.preselectedUser = ""; }
                             KCM.SettingHighlighter {
-                                highlight: kcm.settings.preselectedUser != kcm.settings.defaultPreselectedUser
+                                highlight: root.loginSettings.preselectedUser != root.loginSettings.defaultPreselectedUser
                             }
                         }
 
@@ -398,40 +404,40 @@ KCM.SimpleKCM {
                                 id: customPreselectedUserRadioButton
                                 QQC2.ButtonGroup.group: preselectedUserGroup
                                 autoExclusive: false
-                                checked: kcm.settings.preselectedUser != ""
+                                checked: root.loginSettings.preselectedUser != ""
                                 onToggled: {
                                     if (checked) {
-                                        kcm.settings.preselectedUser = customPreselectedUserComboBox.indexOfValue(kcm.currentUser) !== -1
+                                        root.loginSettings.preselectedUser = customPreselectedUserComboBox.indexOfValue(kcm.currentUser) !== -1
                                             ? kcm.currentUser
                                             : customPreselectedUserComboBox.valueAt(0)
                                     }
                                 }
                                 KCM.SettingHighlighter {
-                                    highlight: kcm.settings.preselectedUser != kcm.settings.defaultPreselectedUser
+                                    highlight: root.loginSettings.preselectedUser != root.loginSettings.defaultPreselectedUser
                                 }
                             }
 
                             QQC2.ComboBox {
                                 id: customPreselectedUserComboBox
                                 implicitWidth: Kirigami.Units.gridUnit * 13
-                                model: kcm.userModel
+                                model: root.loginUsers
                                 textRole: "display"
                                 valueRole: "name"
-                                onActivated: kcm.settings.preselectedUser = currentValue
+                                onActivated: root.loginSettings.preselectedUser = currentValue
 
                                 Component.onCompleted: updateSelectedUser()
                                 Connections {
-                                    target: kcm.settings
+                                    target: root.loginSettings
                                     function onPreselectedUserChanged() { customPreselectedUserComboBox.updateSelectedUser(); }
                                 }
 
                                 function updateSelectedUser() {
-                                    currentIndex = indexOfValue(kcm.settings.preselectedUser);
+                                    currentIndex = indexOfValue(root.loginSettings.preselectedUser);
                                 }
 
                                 KCM.SettingStateBinding {
                                     visible: customPreselectedUserRadioButton.checked
-                                    configObject: kcm.settings
+                                    configObject: root.loginSettings
                                     settingName: "PreselectedUser"
                                     extraEnabledConditions: customPreselectedUserRadioButton.checked
                                 }
@@ -476,10 +482,10 @@ KCM.SimpleKCM {
                             QQC2.ButtonGroup.group: preselectedSessionGroup
                             autoExclusive: false
                             text: i18nc("@option:radio", "Last logged-in session")
-                            checked: kcm.settings.preselectedSession == ""
-                            onToggled: { if (checked) kcm.settings.preselectedSession = ""; }
+                            checked: root.loginSettings.preselectedSession == ""
+                            onToggled: { if (checked) root.loginSettings.preselectedSession = ""; }
                             KCM.SettingHighlighter {
-                                highlight: kcm.settings.preselectedSession != kcm.settings.defaultPreselectedSession
+                                highlight: root.loginSettings.preselectedSession != root.loginSettings.defaultPreselectedSession
                             }
                         }
 
@@ -490,14 +496,14 @@ KCM.SimpleKCM {
                                 id: customPreselectedSessionRadioButton
                                 QQC2.ButtonGroup.group: preselectedSessionGroup
                                 autoExclusive: false
-                                checked: kcm.settings.preselectedSession != ""
+                                checked: root.loginSettings.preselectedSession != ""
                                 onToggled: {
                                     if (checked) {
-                                        kcm.settings.preselectedSession = customPreselectedSessionComboBox.valueAt(0);
+                                        root.loginSettings.preselectedSession = customPreselectedSessionComboBox.valueAt(0);
                                     }
                                 }
                                 KCM.SettingHighlighter {
-                                    highlight: kcm.settings.preselectedSession != kcm.settings.defaultPreselectedSession
+                                    highlight: root.loginSettings.preselectedSession != root.loginSettings.defaultPreselectedSession
                                 }
                             }
 
@@ -507,21 +513,21 @@ KCM.SimpleKCM {
                                 model: kcm.sessionModel
                                 textRole: "display"
                                 valueRole: "fileName"
-                                onActivated: kcm.settings.preselectedSession = currentValue
+                                onActivated: root.loginSettings.preselectedSession = currentValue
 
                                 Component.onCompleted: updateCurrentIndex()
                                 Connections {
-                                    target: kcm.settings
+                                    target: root.loginSettings
                                     function onPreselectedSessionChanged() { customPreselectedSessionComboBox.updateCurrentIndex(); }
                                 }
 
                                 function updateCurrentIndex() {
-                                    currentIndex = indexOfValue(kcm.settings.preselectedSession);
+                                    currentIndex = indexOfValue(root.loginSettings.preselectedSession);
                                 }
 
                                 KCM.SettingStateBinding {
                                     visible: customPreselectedSessionRadioButton.checked
-                                    configObject: kcm.settings
+                                    configObject: root.loginSettings
                                     settingName: "PreselectedSession"
                                     extraEnabledConditions: customPreselectedSessionRadioButton.checked
                                 }

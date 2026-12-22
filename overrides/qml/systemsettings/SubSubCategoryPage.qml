@@ -47,7 +47,7 @@ Kirigami.ScrollablePage {
 
             onClicked: {
                 subSubCategoryColumn.moduleRow = index;
-                systemsettings.loadModule(childModules.modelIndex(index));
+                pendingLoad.restart();
             }
             Keys.onEnterPressed: clicked()
             Keys.onReturnPressed: clicked()
@@ -65,11 +65,19 @@ Kirigami.ScrollablePage {
         }
     }
 
+    // Ro: let the new selection show before the page load (see CategoriesPage).
+    Timer {
+        id: pendingLoad
+        interval: 32
+        onTriggered: systemsettings.loadModule(childModules.modelIndex(subSubCategoryColumn.moduleRow))
+    }
+
     // Opening a subcategory loads its first module (or its own page).
     property int moduleRow: 0
     Connections {
         target: SettingsNav
         function onLevel2IndexChanged() {
+            pendingLoad.stop();
             subSubCategoryColumn.moduleRow = 0;
         }
     }

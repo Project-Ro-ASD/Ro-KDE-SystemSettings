@@ -95,6 +95,34 @@ Kirigami.ScrollablePage {
         }
     }
 
+    // Ro: show the clicked row as selected first, then load (see CategoriesPage).
+    Timer {
+        id: pendingLoad
+        property int row: -1
+        property string title: ""
+        property bool isAccess: false
+        property bool drills: false
+        property bool firstChild: false
+        interval: 32
+        onTriggered: {
+            const modelIndex = subCategoryView.model.index(row, 0);
+            if (drills) {
+                SettingsNav.level2Title = title;
+                SettingsNav.level2IsAccess = isAccess;
+                SettingsNav.level2Index = isAccess ? null : modelIndex;
+                SettingsNav.activeSubCategoryIndex = row;
+                SettingsNav.maxReachedLevel = 2;
+                SettingsNav.goToLevel(2);
+            } else {
+                SettingsNav.maxReachedLevel = 1;
+                SettingsNav.goToLevel(1);
+            }
+            // A subcategory without its own page opens its first module.
+            systemsettings.loadModule(firstChild ? subCategoryView.model.index(0, 0, modelIndex) : modelIndex);
+            row = -1;
+        }
+    }
+
     ListView {
         id: subCategoryView
 
@@ -168,27 +196,15 @@ Kirigami.ScrollablePage {
             // own list, like the stock sidebar does.
             showArrow: isAccess || hasChildren
 
-            highlighted: ListView.isCurrentItem
+            highlighted: pendingLoad.row >= 0 ? pendingLoad.row === index : ListView.isCurrentItem
 
             onClicked: {
-                const modelIndex = subCategoryView.model.index(index, 0);
-                if (showArrow) {
-                    SettingsNav.level2Title = model.display;
-                    SettingsNav.level2IsAccess = isAccess;
-                    SettingsNav.level2Index = isAccess ? null : modelIndex;
-                    SettingsNav.activeSubCategoryIndex = index;
-                    SettingsNav.maxReachedLevel = 2;
-                    SettingsNav.goToLevel(2);
-                } else {
-                    SettingsNav.maxReachedLevel = 1;
-                    SettingsNav.goToLevel(1);
-                }
-                // A subcategory without its own page opens its first module.
-                if (hasChildren && !model.isKCM) {
-                    systemsettings.loadModule(subCategoryView.model.index(0, 0, modelIndex));
-                } else {
-                    systemsettings.loadModule(modelIndex);
-                }
+                pendingLoad.title = model.display;
+                pendingLoad.isAccess = isAccess;
+                pendingLoad.drills = showArrow;
+                pendingLoad.firstChild = hasChildren && !model.isKCM;
+                pendingLoad.row = index;
+                pendingLoad.restart();
             }
             onFocusChanged: {
                 if (focus) {
