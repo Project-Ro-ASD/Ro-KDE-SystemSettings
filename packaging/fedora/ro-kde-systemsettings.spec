@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           ro-kde-systemsettings
-Version:        0.4.5
+Version:        0.4.6
 Release:        1.roasd1%{?dist}
 Summary:        Ro page and Ro screens for KDE Plasma System Settings
 # Ro page: GPL-3.0-or-later. Ro screens are derived from KDE QML files and keep
@@ -119,6 +119,10 @@ done
 %{_datadir}/plasma/systemsettings/externalmodules/ro-kdeconnect.desktop
 
 %changelog
+* Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.6-1.roasd1
+- The Control Center page can switch the Show Desktop button between the filled
+  and the outline icon. An icon chosen by hand is kept.
+
 * Tue Dec 22 2026 Ro-ASD Maintainers <maintainers@project-ro-asd.org> - 0.4.5-1.roasd1
 - Form rows without a title show their text again (Proxy, Window Behavior,
   File Search); a check box no longer shows its text twice.
