@@ -541,6 +541,18 @@ msgctxt "@option:inlistbox keyboard layout click action"
 msgid "Opens the layout list"
 msgstr "Düzen listesini açar"
 
+msgctxt "@label:listbox"
+msgid "Show desktop button in the panel:"
+msgstr "Paneldeki masaüstünü göster düğmesi:"
+
+msgctxt "@option:inlistbox show desktop button icon"
+msgid "Filled icon"
+msgstr "Dolu simge"
+
+msgctxt "@option:inlistbox show desktop button icon"
+msgid "Outline icon"
+msgstr "Çizgi simge"
+
 msgctxt "@info"
 msgid "The Ro boot screen theme is off. Turn it on with “sudo ro-grub-theme enable” to use these settings."
 msgstr "Ro önyükleme ekranı teması kapalı. Bu ayarları kullanmak için “sudo ro-grub-theme enable” ile açın."

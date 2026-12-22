@@ -80,6 +80,10 @@
       <label>Keyboard layout click action in panel: switch = next layout, page = open layout list</label>
       <default>switch</default>
     </entry>
+    <entry name="showDesktopIcon" type="String">
+      <label>Icon of the Show Desktop button in the panel: filled, outline</label>
+      <default>filled</default>
+    </entry>
   </group>
 
   <group name="Clock">

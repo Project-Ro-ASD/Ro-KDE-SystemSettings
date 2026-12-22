@@ -38,6 +38,15 @@ KCM.SimpleKCM {
             ]
         }
 
+        SettingComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Show desktop button in the panel:")
+            settingName: "showDesktopIcon"
+            model: [
+                { value: "filled", text: i18nc("@option:inlistbox show desktop button icon", "Filled icon") },
+                { value: "outline", text: i18nc("@option:inlistbox show desktop button icon", "Outline icon") }
+            ]
+        }
+
         QQC2.Button {
             Kirigami.FormData.label: i18nc("@label", "Tiles:")
             text: i18nc("@action:button", "Reset tile order")

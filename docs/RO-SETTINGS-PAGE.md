@@ -118,6 +118,7 @@ plasmashell is not running the D-Bus call is ignored.
 | Weather | `temperatureUnit` | Int | `0` (0 Celsius, 1 Fahrenheit) |
 | ControlCenter | `layout` | String | `tray` (`tray`, `ro`, `kartlar`, `halka`, `sekmeler`) |
 | ControlCenter | `keyboardClick` | String | `switch` (`switch`, `page`) |
+| ControlCenter | `showDesktopIcon` | String | `filled` (`filled`, `outline`); Apply writes it to the panel's Show Desktop button unless that has an icon of its own |
 | Clock | `use24hFormat` | Int | `2` (0 12-hour, 1 locale, 2 24-hour) |
 | Clock | `showSeconds` | Bool | `false` |
 | Clock | `showDate` | Bool | `false` |
