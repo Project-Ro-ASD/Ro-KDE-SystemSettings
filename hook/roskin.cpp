@@ -507,6 +507,22 @@ void install(QQmlEngine *engine)
     }
 }
 
+StyleHold::StyleHold(const QString &pluginId)
+{
+    const QJsonArray modules = manifest().stylesheet.value(QStringLiteral("holdFor")).toArray();
+    if (modules.contains(pluginId) && !qApp->styleSheet().isEmpty()) {
+        m_sheet = qApp->styleSheet();
+        qApp->setStyleSheet({});
+    }
+}
+
+StyleHold::~StyleHold()
+{
+    if (!m_sheet.isEmpty()) {
+        qApp->setStyleSheet(m_sheet);
+    }
+}
+
 QList<KPluginMetaData> placeModules(QList<KPluginMetaData> modules)
 {
     const QJsonObject &part = manifest().placement;

@@ -2,7 +2,8 @@ Ro-ASD: Ro skin hook for System Settings
 
 Calls hook/roskin.cpp (copied into app/ by the Ro-ASD spec): reads the Ro
 skin manifest and binds Ro catalogs in main(), installs a QQmlAbstractUrlInterceptor
-on the System Settings QML engine, applies the Ro module placement and searches
+on the System Settings QML engine, lifts the Ro style sheet while the network
+page is built, applies the Ro module placement and searches
 Ro category files first.
 Inert unless ro-kde-systemsettings installs a skin manifest.
 
@@ -29,11 +30,10 @@ Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
  #include "kcmmetadatahelpers.h"
  
  int main(int argc, char *argv[])
-@@ -50,6 +51,8 @@
+@@ -50,6 +51,7 @@
      QCoreApplication::setApplicationName(binaryName);
  
      QApplication application(argc, argv);
-+    // Ro-ASD: read the Ro skin manifest and bind its catalogs before any i18n() call.
 +    RoSkin::init(QStringLiteral(PROJECT_VERSION));
      // The ki18n application domain must be set before we make any i18n() calls.
      KLocalizedString::setApplicationDomain(QByteArrayLiteral("systemsettings"));
@@ -63,6 +63,24 @@ Upstream: https://invent.kde.org/plasma/systemsettings v6.8.4
      categories = KFileUtils::findAllUniqueFiles(dirs, QStringList(QStringLiteral("*.desktop")));
  
      rootModule = new MenuItem(true, nullptr);
+--- a/app/ModuleView.cpp
++++ b/app/ModuleView.cpp
+@@ -9,6 +9,7 @@
+ #include "ModuleView.h"
+ #include "ExternalAppModule.h"
+ #include "MenuItem.h"
++#include "roskin.h"
+ 
+ #include <QDesktopServices>
+ #include <QDialogButtonBox>
+@@ -263,6 +264,7 @@
+         return;
+     }
+ 
++    const RoSkin::StyleHold hold(data.pluginId()); // Ro-ASD: restyle some pages once, not per widget
+     // Create the scroller
+     auto moduleScroll = new QScrollArea(this);
+     // Prepare the scroll area
 --- a/app/SidebarMode.cpp
 +++ b/app/SidebarMode.cpp
 @@ -34,6 +34,7 @@

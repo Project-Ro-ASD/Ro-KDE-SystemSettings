@@ -83,8 +83,27 @@ Kirigami.ScrollablePage {
 
                 focus: !Kirigami.InputMethod.willShowOnActive
                 Layout.fillWidth: true
-                onTextChanged: {
+                // Ro: filter once typing pauses, not on every key; each filter run
+                // rebuilds the whole list. The first letter and clearing apply at
+                // once because they also switch the list's model.
+                property string appliedFilter: ""
+                function applyFilter() {
+                    searchDelay.stop();
+                    appliedFilter = text;
                     systemsettings.searchModel.filterRegExp = text;
+                }
+                onTextChanged: {
+                    if (text.length === 0 || appliedFilter.length === 0) {
+                        applyFilter();
+                    } else {
+                        searchDelay.restart();
+                    }
+                }
+                onAccepted: applyFilter()
+                Timer {
+                    id: searchDelay
+                    interval: 120
+                    onTriggered: searchField.applyFilter()
                 }
 
                 KeyNavigation.right: hamburgerMenuButton
@@ -92,7 +111,10 @@ Kirigami.ScrollablePage {
                 KeyNavigation.backtab: KeyNavigation.left
                 KeyNavigation.tab: KeyNavigation.right
 
-                Keys.onDownPressed: event => rowLayout.Keys.downPressed(event)
+                Keys.onDownPressed: event => {
+                    applyFilter();
+                    rowLayout.Keys.downPressed(event);
+                }
                 onActiveFocusChanged: {
                     if (activeFocus) {
                         systemsettings.giveFocus();
@@ -142,8 +164,47 @@ Kirigami.ScrollablePage {
             : systemsettings.activeCategoryRow
     }
 
+    // Ro: a page loads on the main thread and freezes the window until it is
+    // done. Show the clicked row as selected first, then load the page.
+    Timer {
+        id: pendingLoad
+        property int row: -1
+        property string title: ""
+        property bool drills: false
+        interval: 32
+        onTriggered: {
+            mainColumn.openRow(row, title, drills);
+            row = -1;
+        }
+    }
+
+    function openRow(row: int, title: string, drills: bool): void {
+        const activationBefore = mainColumn.categoryActivationSerial;
+        // Clicking the category that is already active again (after
+        // Back) does not change activeCategoryRow; open it anyway.
+        const alreadyActive = systemsettings.activeCategoryRow === row;
+        systemsettings.loadModule(categoryView.model.index(row, 0));
+        // loadModule() may return after native unsaved-changes Cancel.
+        // A startup subcategory row can equal another top-level row;
+        // only a new native activation confirms this selection.
+        if (!mainColumn.searchMode && drills
+            && (alreadyActive || mainColumn.categoryActivationSerial !== activationBefore)
+            && systemsettings.activeCategoryRow === row) {
+            SettingsNav.level1Title = title;
+            SettingsNav.activeCategoryIndex = row;
+            SettingsNav.maxReachedLevel = 1;
+            SettingsNav.goToLevel(1);
+        }
+    }
+
     ListView {
         id: categoryView
+
+        // The clicked row belongs to the old model.
+        onModelChanged: {
+            pendingLoad.stop();
+            pendingLoad.row = -1;
+        }
 
         model: mainColumn.searchMode ? systemsettings.searchModel : systemsettings.categoryModel
 
@@ -197,26 +258,14 @@ Kirigami.ScrollablePage {
             hoverEnabled: !isCategory || !mainColumn.searchMode
             enabled: !isCategory || !mainColumn.searchMode
 
-            highlighted: ListView.isCurrentItem
+            highlighted: pendingLoad.row >= 0 ? pendingLoad.row === index : ListView.isCurrentItem
 
             onClicked: {
                 if (!enabled) { return; }
-                const activationBefore = mainColumn.categoryActivationSerial;
-                // Clicking the category that is already active again (after
-                // Back) does not change activeCategoryRow; open it anyway.
-                const alreadyActive = systemsettings.activeCategoryRow === index;
-                systemsettings.loadModule(categoryView.model.index(index, 0));
-                // loadModule() may return after native unsaved-changes Cancel.
-                // A startup subcategory row can equal another top-level row;
-                // only a new native activation confirms this selection.
-                if (!mainColumn.searchMode && (showArrow || isCategory)
-                    && (alreadyActive || mainColumn.categoryActivationSerial !== activationBefore)
-                    && systemsettings.activeCategoryRow === index) {
-                    SettingsNav.level1Title = model.display;
-                    SettingsNav.activeCategoryIndex = index;
-                    SettingsNav.maxReachedLevel = 1;
-                    SettingsNav.goToLevel(1);
-                }
+                pendingLoad.title = model.display;
+                pendingLoad.drills = showArrow || isCategory;
+                pendingLoad.row = index;
+                pendingLoad.restart();
             }
             onFocusChanged: {
                 if (isCategory && mainColumn.searchMode) {

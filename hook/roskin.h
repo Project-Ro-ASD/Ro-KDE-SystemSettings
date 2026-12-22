@@ -43,6 +43,22 @@ void init(const QString &plasmaVersion);
 // interceptor for active groups and the Ro style sheet.
 void install(QQmlEngine *engine);
 
+// Lifts the application style sheet while a page is built and puts it back when
+// it goes out of scope. With an application style sheet Qt restyles the whole
+// subtree each time a widget gets a new parent; pages that move many widgets
+// around while loading (kcm_networkmanagement) spend most of their time on it.
+// Only for the modules in the manifest's "stylesheet.holdFor"; others do not change.
+class StyleHold
+{
+public:
+    explicit StyleHold(const QString &pluginId);
+    ~StyleHold();
+    Q_DISABLE_COPY_MOVE(StyleHold)
+
+private:
+    QString m_sheet;
+};
+
 // Extra category directories, searched before the stock ones.
 QStringList categoryDirs();
 

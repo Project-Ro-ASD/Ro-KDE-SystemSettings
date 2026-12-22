@@ -125,6 +125,8 @@ def main():
         shutil.copy2(source, out / source.name)
         manifest["stylesheet"] = {"file": source.name,
                                   "validated": dict(defaults, **stylesheet.get("validated", {}))}
+        if stylesheet.get("holdFor"):
+            manifest["stylesheet"]["holdFor"] = stylesheet["holdFor"]
 
     placement = config.get("placement")
     if placement:
