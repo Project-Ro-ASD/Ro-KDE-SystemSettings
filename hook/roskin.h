@@ -44,6 +44,10 @@ void init(const QString &plasmaVersion);
 // interceptor for active groups and the Ro style sheet.
 void install(QQmlEngine *engine);
 
+// Call after a page is loaded: removes the file selector it added to the
+// engine. The interceptor from install() does the same work and remembers it.
+void dropPageSelectors(QQmlEngine *engine);
+
 // Lifts the application style sheet while a page is built and puts it back when
 // it goes out of scope. With an application style sheet Qt restyles the whole
 // subtree each time a widget gets a new parent; pages that move many widgets
