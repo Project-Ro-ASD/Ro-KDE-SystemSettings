@@ -22,6 +22,9 @@ Kirigami.ScrollablePage {
         target: systemsettings
         function onActiveCategoryRowChanged() {
             mainColumn.categoryActivationSerial += 1;
+            // Ro: Forward must not lead to the menus of the previous category
+            // (a search result can switch the category).
+            SettingsNav.maxReachedLevel = SettingsNav.navLevel;
         }
     }
 
