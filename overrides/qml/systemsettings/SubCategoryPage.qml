@@ -109,6 +109,9 @@ Kirigami.ScrollablePage {
             if (drills) {
                 SettingsNav.level2Title = title;
                 SettingsNav.level2IsAccess = isAccess;
+                // Ro: another category in between emptied the list, but the new
+                // index can equal the old one and then nothing would refill it.
+                SettingsNav.level2Index = null;
                 SettingsNav.level2Index = isAccess ? null : modelIndex;
                 SettingsNav.activeSubCategoryIndex = row;
                 SettingsNav.maxReachedLevel = 2;
