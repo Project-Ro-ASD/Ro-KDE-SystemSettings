@@ -152,11 +152,24 @@ QString RoSettings::widgetConfigScript() const
     configs.insert(u"org.ro.controlcenter"_s, controlCenter);
     configs.insert(u"org.ro.clock"_s, clock);
 
+    // Plasma's own Show Desktop widget has no icon chooser; the outline icon comes from ro-theme.
+    const QString showDesktopIcon = rorcSettings()->showDesktopIcon() == u"outline"_s ? u"show-desktop-symbolic"_s : u"show-desktop"_s;
+
     const QString json = QString::fromUtf8(QJsonDocument(configs).toJson(QJsonDocument::Compact));
 
     return QStringLiteral(
                "const configs = %1;\n"
+               "const showDesktopIcon = \"%2\";\n"
+               "const showDesktopIcons = [\"\", \"user-desktop\", \"user-desktop-symbolic\", \"show-desktop\", \"show-desktop-symbolic\"];\n"
                "function applyToWidget(widget) {\n"
+               "    if (widget.type === \"org.kde.plasma.showdesktop\") {\n"
+               "        widget.currentConfigGroup = [\"General\"];\n"
+               "        // An icon that someone set by hand stays.\n"
+               "        if (showDesktopIcons.includes(widget.readConfig(\"icon\", \"\"))) {\n"
+               "            widget.writeConfig(\"icon\", showDesktopIcon);\n"
+               "        }\n"
+               "        return;\n"
+               "    }\n"
                "    const values = configs[widget.type];\n"
                "    if (!values) {\n"
                "        return;\n"
@@ -176,7 +189,7 @@ QString RoSettings::widgetConfigScript() const
                "        applyToWidget(widget);\n"
                "    }\n"
                "}\n")
-        .arg(json);
+        .arg(json, showDesktopIcon);
 }
 
 QString RoSettings::resetTileOrderScript() const
