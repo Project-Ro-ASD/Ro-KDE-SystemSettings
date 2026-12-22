@@ -1,0 +1,17 @@
+Ro-ASD: drop the file selector each page adds to the shared QML engine
+
+KQuickConfigModule creates a QQmlFileSelector for every page. All of them
+intercept every URL of the engine, so with several pages kept each type lookup
+checks the same paths several times. The hook's own interceptor does this work
+once and remembers it, see CachingInterceptor in roskin.cpp.
+
+--- a/app/ModuleView.cpp
++++ b/app/ModuleView.cpp
+@@ -304,6 +304,7 @@ void ModuleView::addModule(MenuItem *item, const QStringList &args)
+         page->setName(QString());
+     } else { // It must be a normal module then
+         auto kcm = KCModuleLoader::loadModule(data, moduleScroll, QVariantList(args.begin(), args.end()), d->engine);
++        RoSkin::dropPageSelectors(d->engine.get()); // Ro-ASD
+         moduleScroll->setWidget(kcm->widget());
+         kcm->widget()->setAutoFillBackground(false);
+         kcm->load();

@@ -13,11 +13,13 @@
 #include <QEvent>
 #include <QFile>
 #include <QFileInfo>
+#include <QFileSelector>
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLoggingCategory>
+#include <QMutex>
 #include <QQmlAbstractUrlInterceptor>
 #include <QQmlEngine>
 #include <QQuickItem>
@@ -271,11 +273,6 @@ public:
         }
     }
 
-    bool hasOverrides() const
-    {
-        return !m_overrides.isEmpty();
-    }
-
     QUrl intercept(const QUrl &url, DataType type) override
     {
         // qmldir files are never redirected: module and plugin registration stay stock.
@@ -465,6 +462,46 @@ private:
     bool m_pruned = false;
     std::unique_ptr<QTemporaryDir> m_tempRoot;
 };
+
+/*
+ * The only URL interceptor on the engine. It applies the Ro overrides and Qt's
+ * file selectors ("+dark/File.qml") and remembers the answers.
+ *
+ * KQuickConfigModule adds a QQmlFileSelector to the shared engine for every
+ * page, and QML asks the interceptors each time it looks up a type, also from
+ * running JavaScript. Every selector then checks the same set of paths again;
+ * with a few pages kept this took a sixth of the time to open a page.
+ * dropPageSelectors() removes them, this class does their work once per file.
+ */
+class CachingInterceptor : public QQmlAbstractUrlInterceptor
+{
+public:
+    QUrl intercept(const QUrl &url, DataType type) override
+    {
+        // Same rule as Qt's file selector: qmldir files stay as they are.
+        if (type == QmldirFile) {
+            return url;
+        }
+        // Called from the GUI thread and from the QML type loader's thread.
+        const QMutexLocker lock(&m_mutex);
+        if (type == UrlString) {
+            return m_selector.select(url); // images and other data: may change
+        }
+        const auto key = std::pair(url, int(type));
+        if (const auto it = m_known.constFind(key); it != m_known.constEnd()) {
+            return it.value();
+        }
+        const QUrl result = m_selector.select(m_overrides.intercept(url, type));
+        m_known.insert(key, result);
+        return result;
+    }
+
+private:
+    QMutex m_mutex;
+    Interceptor m_overrides;
+    QFileSelector m_selector;
+    QHash<std::pair<QUrl, int>, QUrl> m_known;
+};
 }
 
 namespace RoSkin
@@ -488,13 +525,8 @@ void install(QQmlEngine *engine)
     if (!m.loaded || !engine) {
         return;
     }
-    static Interceptor *interceptor = nullptr;
-    if (!interceptor) {
-        interceptor = new Interceptor; // lives for the process, like the engine
-    }
-    if (interceptor->hasOverrides()) {
-        engine->addUrlInterceptor(interceptor);
-    }
+    static auto *const interceptor = new CachingInterceptor; // lives for the process, like the engine
+    engine->addUrlInterceptor(interceptor);
     for (const Group &group : m.groups) {
         if (group.active) {
             for (const QString &path : group.importPaths) {
@@ -508,6 +540,21 @@ void install(QQmlEngine *engine)
             qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
             static auto *const refresh = new PaletteRefresh(qApp);
             Q_UNUSED(refresh)
+        }
+    }
+}
+
+void dropPageSelectors(QQmlEngine *engine)
+{
+    if (!manifest().loaded) {
+        return;
+    }
+    const auto interceptors = engine->urlInterceptors();
+    for (QQmlAbstractUrlInterceptor *interceptor : interceptors) {
+        // How QQmlFileSelector::get() recognises its own interceptors.
+        const QUrl answer = interceptor->intercept(QUrl(QStringLiteral(":")), QQmlAbstractUrlInterceptor::UrlString);
+        if (answer == QUrl(QStringLiteral("type:fileselector"))) {
+            engine->removeUrlInterceptor(interceptor); // its page still owns it
         }
     }
 }
